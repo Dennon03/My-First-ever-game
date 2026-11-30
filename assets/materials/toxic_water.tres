@@ -1,0 +1,51 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/toxic_water.gdshader" id="1_dsacf"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jqagi"]
+seed = 1
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ntcuy"]
+noise = SubResource("FastNoiseLite_jqagi")
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tnqoa"]
+seed = 2
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i1dca"]
+noise = SubResource("FastNoiseLite_tnqoa")
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0iyb1"]
+seed = 3
+frequency = 0.008
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ab7xf"]
+noise = SubResource("FastNoiseLite_0iyb1")
+seamless = true
+bump_strength = 6.0
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dsacf")
+shader_parameter/deep_color = null
+shader_parameter/film_color = null
+shader_parameter/glow_color = null
+shader_parameter/glow_strength = null
+shader_parameter/pulse_speed = null
+shader_parameter/ripple_a = SubResource("NoiseTexture2D_ntcuy")
+shader_parameter/ripple_b = SubResource("NoiseTexture2D_i1dca")
+shader_parameter/scum_noise = SubResource("NoiseTexture2D_ab7xf")
+shader_parameter/ripple_scale = null
+shader_parameter/flow_a = null
+shader_parameter/flow_b = null
+shader_parameter/ripple_depth = null

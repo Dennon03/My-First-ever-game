@@ -1,13 +1,30 @@
-# Godot 4+ specific ignores
+# Godot cache and exports
 .godot/
 /android/
-
-# Exports
 /builds/
 /export/
 *.tmp
+*.TMP
 
 # OS / editor junk
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Blender backups
+*.blend1
+
+# Generators: virtualenv, caches and intermediate maps (all reproducible)
+.venv/
+__pycache__/
+tools/world_gen/out/
+
+# Terrain3D: the editor's temporary DLL copies, and libraries for platforms we don't
+# build for. Remove a line to commit that platform (reinstall Terrain3D if missing).
+addons/terrain_3d/bin/~*
+addons/terrain_3d/bin/*android*
+addons/terrain_3d/bin/*ios*
+addons/terrain_3d/bin/*linux*
+addons/terrain_3d/bin/*macos*
+addons/terrain_3d/bin/*web*
+addons/terrain_3d/bin/*arm64.dll
