@@ -1,18 +1,37 @@
-[gd_resource type="Terrain3DAssets" format=3]
+[gd_resource type="Terrain3DAssets" format=3 uid="uid://gcorsgh4a4r2"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/irradiated_grass_alb_ht.png" id="1_grass_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/irradiated_grass_nrm_rgh.png" id="2_grass_nrm"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/scorched_dirt_alb_ht.png" id="3_dirt_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/scorched_dirt_nrm_rgh.png" id="4_dirt_nrm"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/rock023_alb_ht.png" id="5_rock_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/rock023_nrm_rgh.png" id="6_rock_nrm"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/toxic_sludge_alb_ht.png" id="7_sludge_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/toxic_sludge_nrm_rgh.png" id="8_sludge_nrm"]
+[ext_resource type="Texture2D" uid="uid://mb6r4idff2s8" path="res://assets/textures/terrain/irradiated_grass_alb_ht.png" id="1_grass_alb"]
+[ext_resource type="Texture2D" uid="uid://djpe6bs0qen5j" path="res://assets/textures/terrain/irradiated_grass_nrm_rgh.png" id="2_grass_nrm"]
+[ext_resource type="Texture2D" uid="uid://blokpq07njaue" path="res://assets/textures/terrain/scorched_dirt_alb_ht.png" id="3_dirt_alb"]
+[ext_resource type="Texture2D" uid="uid://dfeiut4xv5ksh" path="res://assets/textures/terrain/scorched_dirt_nrm_rgh.png" id="4_dirt_nrm"]
+[ext_resource type="Texture2D" uid="uid://dvj77ki80nxit" path="res://assets/textures/terrain/rock023_alb_ht.png" id="5_rock_alb"]
+[ext_resource type="Texture2D" uid="uid://do3wfhk54d8wu" path="res://assets/textures/terrain/rock023_nrm_rgh.png" id="6_rock_nrm"]
+[ext_resource type="Texture2D" uid="uid://0cwwi248helk" path="res://assets/textures/terrain/toxic_sludge_alb_ht.png" id="7_sludge_alb"]
+[ext_resource type="Texture2D" uid="uid://cmwbhwbue41ay" path="res://assets/textures/terrain/toxic_sludge_nrm_rgh.png" id="8_sludge_nrm"]
+[ext_resource type="Texture2D" uid="uid://de1vn6ffxtqnu" path="res://assets/textures/terrain/broken_asphalt_alb_ht.png" id="9_asphalt_alb"]
+[ext_resource type="Texture2D" uid="uid://cntdppii2lfkj" path="res://assets/textures/terrain/broken_asphalt_nrm_rgh.png" id="10_asphalt_nrm"]
+[ext_resource type="Texture2D" uid="uid://d1ktec2qhe4qx" path="res://assets/textures/terrain/city_concrete_alb_ht.png" id="11_concrete_alb"]
+[ext_resource type="Texture2D" uid="uid://dnaul8564lkdx" path="res://assets/textures/terrain/city_concrete_nrm_rgh.png" id="12_concrete_nrm"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/broken_asphalt_alb_ht.png" id="9_asphalt_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/broken_asphalt_nrm_rgh.png" id="10_asphalt_nrm"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/city_concrete_alb_ht.png" id="11_concrete_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/terrain/city_concrete_nrm_rgh.png" id="12_concrete_nrm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rukyu"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_ff6md"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_rukyu")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
 
 [sub_resource type="Terrain3DTextureAsset" id="Tex_grass"]
 name = "Irradiated Grass"
@@ -20,7 +39,6 @@ albedo_texture = ExtResource("1_grass_alb")
 normal_texture = ExtResource("2_grass_nrm")
 normal_depth = 1.2
 ao_strength = 1.0
-roughness = 0.0
 displacement_scale = 0.2
 detiling_rotation = 0.2
 
@@ -31,7 +49,6 @@ albedo_texture = ExtResource("3_dirt_alb")
 normal_texture = ExtResource("4_dirt_nrm")
 normal_depth = 1.4
 ao_strength = 1.0
-roughness = 0.0
 displacement_scale = 0.35
 detiling_rotation = 0.15
 
@@ -52,8 +69,6 @@ id = 3
 albedo_texture = ExtResource("7_sludge_alb")
 normal_texture = ExtResource("8_sludge_nrm")
 normal_depth = 0.6
-ao_strength = 0.5
-roughness = 0.0
 displacement_scale = 0.05
 
 [sub_resource type="Terrain3DTextureAsset" id="Tex_asphalt"]
@@ -63,7 +78,6 @@ albedo_texture = ExtResource("9_asphalt_alb")
 normal_texture = ExtResource("10_asphalt_nrm")
 normal_depth = 1.3
 ao_strength = 1.0
-roughness = 0.0
 displacement_scale = 0.25
 detiling_rotation = 0.1
 
@@ -74,9 +88,9 @@ albedo_texture = ExtResource("11_concrete_alb")
 normal_texture = ExtResource("12_concrete_nrm")
 normal_depth = 0.8
 ao_strength = 1.0
-roughness = 0.0
 displacement_scale = 0.05
 uv_scale = 0.06
 
 [resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_ff6md")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Tex_grass"), SubResource("Tex_dirt"), SubResource("Tex_rock"), SubResource("Tex_sludge"), SubResource("Tex_asphalt"), SubResource("Tex_concrete")])

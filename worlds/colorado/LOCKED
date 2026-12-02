@@ -1,0 +1,4 @@
+This map is permanent. It is edited by hand (Terrain3D brushes) or with
+tools/world_gen/edit_area.gd, never regenerated. While this file exists,
+generate_colorado.py and build_world.gd refuse to run for this world.
+Deleting it allows a rebuild, which ERASES every edit made since.

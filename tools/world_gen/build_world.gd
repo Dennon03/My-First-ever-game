@@ -31,6 +31,10 @@ func _build() -> void:
 		push_error("Pass -- --preset=<%s>" % "|".join(PRESETS.keys()))
 		quit(1)
 		return
+	if FileAccess.file_exists("res://worlds/%s/LOCKED" % preset):
+		printerr("This map is permanent (see worlds/%s/LOCKED). Use edit_area.gd instead." % preset)
+		quit(1)
+		return
 	var cfg: Dictionary = PRESETS[preset]
 	var maps: String = cfg.maps
 	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(maps + "world.json"))

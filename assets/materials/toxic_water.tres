@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dgkinqx5pl63a"]
 
-[ext_resource type="Shader" path="res://assets/shaders/toxic_water.gdshader" id="1_dsacf"]
+[ext_resource type="Shader" uid="uid://bejp3f61183bh" path="res://assets/shaders/toxic_water.gdshader" id="1_dsacf"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jqagi"]
 seed = 1
@@ -37,15 +37,15 @@ bump_strength = 6.0
 [resource]
 render_priority = 0
 shader = ExtResource("1_dsacf")
-shader_parameter/deep_color = null
-shader_parameter/film_color = null
-shader_parameter/glow_color = null
-shader_parameter/glow_strength = null
-shader_parameter/pulse_speed = null
+shader_parameter/deep_color = Color(0.05, 0.09, 0.02, 1)
+shader_parameter/film_color = Color(0.22, 0.24, 0.07, 1)
+shader_parameter/glow_color = Color(0.35, 0.8, 0.08, 1)
+shader_parameter/glow_strength = 0.18
+shader_parameter/pulse_speed = 0.6
 shader_parameter/ripple_a = SubResource("NoiseTexture2D_ntcuy")
 shader_parameter/ripple_b = SubResource("NoiseTexture2D_i1dca")
 shader_parameter/scum_noise = SubResource("NoiseTexture2D_ab7xf")
-shader_parameter/ripple_scale = null
-shader_parameter/flow_a = null
-shader_parameter/flow_b = null
-shader_parameter/ripple_depth = null
+shader_parameter/ripple_scale = 0.04
+shader_parameter/flow_a = Vector2(0.006, 0.004)
+shader_parameter/flow_b = Vector2(-0.004, 0.005)
+shader_parameter/ripple_depth = 0.35

@@ -1,8 +1,8 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://by8ch2cfh8w1q"]
 
-[ext_resource type="Terrain3DAssets" path="res://assets/textures/terrain/wasteland_terrain_assets.tres" id="1_i2y4t"]
-[ext_resource type="Material" path="res://assets/materials/toxic_water.tres" id="2_kp8ro"]
-[ext_resource type="Script" path="res://scripts/fly_camera.gd" id="3_sc8tn"]
+[ext_resource type="Terrain3DAssets" uid="uid://gcorsgh4a4r2" path="res://assets/textures/terrain/wasteland_terrain_assets.tres" id="1_i2y4t"]
+[ext_resource type="Material" uid="uid://dgkinqx5pl63a" path="res://assets/materials/toxic_water.tres" id="2_kp8ro"]
+[ext_resource type="Script" uid="uid://b0mnt2epm8ndw" path="res://scripts/fly_camera.gd" id="3_sc8tn"]
 [ext_resource type="PackedScene" path="res://assets/characters/salvage_bot/player.tscn" id="4_robot"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_nuipp"]
@@ -13,11 +13,9 @@ _shader_parameters = {
 &"distant_normal_scale": null,
 &"flat_terrain_normals": null,
 &"general_uniforms": null,
-&"ground_level": null,
 &"mipmap_bias": null,
 &"mipmaps": null,
-&"private": null,
-&"region_blend": null
+&"private": null
 }
 world_background = 0
 
@@ -130,5 +128,5 @@ current = true
 far = 3000.0
 script = ExtResource("3_sc8tn")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1926101127 instance=ExtResource("4_robot")]
+[node name="Player" parent="." unique_id=1926101127 instance=ExtResource("4_robot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280, 12.5, 460)

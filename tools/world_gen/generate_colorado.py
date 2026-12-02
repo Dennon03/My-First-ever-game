@@ -654,6 +654,8 @@ def lake_strips(ox, oz, step=2):
 
 
 def main():
+    if (OUT.parents[3] / "worlds" / "colorado" / "LOCKED").exists():
+        raise SystemExit("The Colorado map is permanent (see worlds/colorado/LOCKED). Use edit_area.gd instead.")
     OUT.mkdir(parents=True, exist_ok=True)
     mtn = front_range()
     h = plains() + mtn
