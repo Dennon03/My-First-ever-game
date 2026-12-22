@@ -1,7 +1,8 @@
 ## Third-person controller for the salvage bot.
 ##   WASD: run    Shift: sprint    Ctrl: walk    Space: jump
 ##   Mouse: look (click to capture, Esc to release)    Wheel: zoom
-##   F1: switch between the robot and the world's fly camera
+##   E: interact (pick up trinkets, use the shelf)    F1: robot / fly camera
+## Starts on the "player_spawn" marker (the charging pad in the home base) if there is one.
 extends CharacterBody3D
 
 @export var walk_speed := 1.6
@@ -36,6 +37,7 @@ var _zoom := 3.4
 
 
 func _ready() -> void:
+	add_to_group("player")
 	_arm.add_excluded_object(get_rid())
 	_arm.spring_length = _zoom
 	_model.rotation.y = PI  # the model faces +Z; start facing away from the camera
@@ -43,12 +45,24 @@ func _ready() -> void:
 		# Terrain3D only builds collision near its target, which otherwise is whichever
 		# camera it found first (the fly camera), leaving the robot with no ground.
 		_terrain.set_collision_target(self)
+	_go_to_spawn()
 	var h := _ground_height()
 	if not is_nan(h):
-		global_position.y = h + 0.1
+		global_position.y = maxf(global_position.y, h + 0.1)   # may start on a floor above the terrain
 	_anim.play("Idle")
 	# Deferred because the fly camera makes itself current in its own _ready().
 	_set_controlling.call_deferred(true)
+
+
+func _go_to_spawn() -> void:
+	var spawn := get_tree().get_first_node_in_group("player_spawn") as Node3D
+	if spawn == null:
+		return
+	global_position = spawn.global_position
+	# Face where the marker looks (its -Z): the camera pivot looks that way, the model too.
+	var yaw := spawn.global_rotation.y
+	_pivot.rotation.y = yaw
+	_model.rotation.y = yaw + PI
 
 
 func _set_controlling(on: bool) -> void:

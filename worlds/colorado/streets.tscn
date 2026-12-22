@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://worlds/colorado/streets_markings.res" id="1_klmgt"]
+
+[node name="Streets" type="Node3D" unique_id=564778440]
+
+[node name="RoadMarkings" type="MeshInstance3D" parent="." unique_id=1250506542]
+cast_shadow = 0
+mesh = ExtResource("1_klmgt")

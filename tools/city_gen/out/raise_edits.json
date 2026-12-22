@@ -1,0 +1,1724 @@
+[
+ {
+  "op": "flatten",
+  "x": 259.0,
+  "z": -397.5,
+  "half_x": 41.5,
+  "half_z": 57.0,
+  "height": 11.052369709014892,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 338.0,
+  "z": -397.5,
+  "half_x": 29.5,
+  "half_z": 57.0,
+  "height": 10.745877380371093,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 423.0,
+  "z": -379.5,
+  "half_x": 45.5,
+  "half_z": 39.0,
+  "height": 10.415219898223876,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 506.5,
+  "z": -379.5,
+  "half_x": 30.0,
+  "half_z": 39.0,
+  "height": 10.083406562805175,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 511.0,
+  "z": -275.5,
+  "half_x": 41.5,
+  "half_z": 55.0,
+  "height": 10.13971960067749,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 269.0,
+  "z": -299.0,
+  "half_x": 51.5,
+  "half_z": 31.5,
+  "height": 11.050415630340575,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 356.5,
+  "z": -299.0,
+  "half_x": 28.0,
+  "half_z": 31.5,
+  "height": 10.70745241165161,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 426.0,
+  "z": -299.0,
+  "half_x": 33.5,
+  "half_z": 31.5,
+  "height": 10.431505317687987,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 160.5,
+  "z": -235.5,
+  "half_x": 47.0,
+  "half_z": 59.0,
+  "height": 11.55132972717285,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 269.0,
+  "z": -232.0,
+  "half_x": 51.5,
+  "half_z": 27.5,
+  "height": 11.096526260375976,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 356.5,
+  "z": -232.0,
+  "half_x": 28.0,
+  "half_z": 27.5,
+  "height": 10.757506008148193,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 426.0,
+  "z": -232.0,
+  "half_x": 33.5,
+  "half_z": 27.5,
+  "height": 10.477616424560546,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 497.0,
+  "z": -167.0,
+  "half_x": 27.5,
+  "half_z": 43.5,
+  "height": 10.250212306976318,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 273.0,
+  "z": -157.0,
+  "half_x": 55.5,
+  "half_z": 37.5,
+  "height": 11.12896644592285,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 398.0,
+  "z": -167.0,
+  "half_x": 61.5,
+  "half_z": 27.5,
+  "height": 10.636904830932616,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 364.5,
+  "z": -84.0,
+  "half_x": 28.0,
+  "half_z": 47.5,
+  "height": 10.82041513442993,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 430.0,
+  "z": -84.0,
+  "half_x": 29.5,
+  "half_z": 47.5,
+  "height": 10.568116302490234,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 410.0,
+  "z": 1.0,
+  "half_x": 41.5,
+  "half_z": 27.5,
+  "height": 10.698009128570556,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 410.0,
+  "z": 66.0,
+  "half_x": 41.5,
+  "half_z": 29.5,
+  "height": 10.709715480804443,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 268.5,
+  "z": 137.0,
+  "half_x": 51.0,
+  "half_z": 31.5,
+  "height": 11.338236446380614,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "flatten",
+  "x": 359.0,
+  "z": 141.0,
+  "half_x": 29.5,
+  "half_z": 35.5,
+  "height": 10.982579345703124,
+  "falloff": 0,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 259.0,
+  "z": -451.75,
+  "half_x": 41.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 259.0,
+  "z": -343.25,
+  "half_x": 41.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 220.25,
+  "z": -397.5,
+  "half_x": 2.75,
+  "half_z": 51.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 298.25,
+  "z": -397.5,
+  "half_x": 2.25,
+  "half_z": 51.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 338.0,
+  "z": -451.75,
+  "half_x": 29.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 338.0,
+  "z": -343.25,
+  "half_x": 29.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 310.75,
+  "z": -397.5,
+  "half_x": 2.25,
+  "half_z": 51.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 364.75,
+  "z": -397.5,
+  "half_x": 2.75,
+  "half_z": 51.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 423.0,
+  "z": -416.25,
+  "half_x": 45.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 423.0,
+  "z": -343.25,
+  "half_x": 45.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 380.25,
+  "z": -380.0,
+  "half_x": 2.75,
+  "half_z": 34.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 465.75,
+  "z": -380.0,
+  "half_x": 2.75,
+  "half_z": 34.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 506.5,
+  "z": -415.75,
+  "half_x": 30.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 506.5,
+  "z": -343.25,
+  "half_x": 30.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 478.75,
+  "z": -379.5,
+  "half_x": 2.25,
+  "half_z": 33.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 533.75,
+  "z": -379.5,
+  "half_x": 2.75,
+  "half_z": 33.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 511.0,
+  "z": -328.25,
+  "half_x": 41.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 511.0,
+  "z": -222.75,
+  "half_x": 41.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 471.75,
+  "z": -275.5,
+  "half_x": 2.25,
+  "half_z": 50.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 550.25,
+  "z": -275.5,
+  "half_x": 2.25,
+  "half_z": 50.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 269.0,
+  "z": -327.75,
+  "half_x": 51.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 269.0,
+  "z": -269.75,
+  "half_x": 51.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 220.25,
+  "z": -298.5,
+  "half_x": 2.75,
+  "half_z": 26.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 317.75,
+  "z": -298.5,
+  "half_x": 2.75,
+  "half_z": 26.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 356.5,
+  "z": -327.75,
+  "half_x": 28.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 356.5,
+  "z": -270.25,
+  "half_x": 28.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 331.25,
+  "z": -299.0,
+  "half_x": 2.75,
+  "half_z": 26.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 381.75,
+  "z": -299.0,
+  "half_x": 2.75,
+  "half_z": 26.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 426.0,
+  "z": -327.75,
+  "half_x": 33.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 426.0,
+  "z": -270.25,
+  "half_x": 33.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 395.25,
+  "z": -299.0,
+  "half_x": 2.75,
+  "half_z": 26.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 457.25,
+  "z": -299.0,
+  "half_x": 2.25,
+  "half_z": 26.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 160.5,
+  "z": -291.75,
+  "half_x": 47.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 160.5,
+  "z": -179.25,
+  "half_x": 47.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 116.25,
+  "z": -235.5,
+  "half_x": 2.75,
+  "half_z": 53.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 204.75,
+  "z": -235.5,
+  "half_x": 2.75,
+  "half_z": 53.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 269.0,
+  "z": -257.25,
+  "half_x": 51.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 269.0,
+  "z": -207.25,
+  "half_x": 51.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 220.25,
+  "z": -232.5,
+  "half_x": 2.75,
+  "half_z": 22.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 317.75,
+  "z": -232.5,
+  "half_x": 2.75,
+  "half_z": 22.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 356.5,
+  "z": -257.25,
+  "half_x": 28.0,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 356.5,
+  "z": -207.25,
+  "half_x": 28.0,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 330.75,
+  "z": -232.5,
+  "half_x": 2.25,
+  "half_z": 22.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 381.75,
+  "z": -232.5,
+  "half_x": 2.75,
+  "half_z": 22.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 426.0,
+  "z": -256.75,
+  "half_x": 33.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 426.0,
+  "z": -207.25,
+  "half_x": 33.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 395.25,
+  "z": -232.0,
+  "half_x": 2.75,
+  "half_z": 22.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 456.75,
+  "z": -232.0,
+  "half_x": 2.75,
+  "half_z": 22.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 497.0,
+  "z": -207.75,
+  "half_x": 27.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 497.0,
+  "z": -126.25,
+  "half_x": 27.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 471.75,
+  "z": -167.0,
+  "half_x": 2.25,
+  "half_z": 38.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 521.75,
+  "z": -167.0,
+  "half_x": 2.75,
+  "half_z": 38.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 273.0,
+  "z": -192.25,
+  "half_x": 55.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 273.0,
+  "z": -122.25,
+  "half_x": 55.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 220.25,
+  "z": -157.5,
+  "half_x": 2.75,
+  "half_z": 32.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 326.25,
+  "z": -157.5,
+  "half_x": 2.25,
+  "half_z": 32.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 398.0,
+  "z": -192.25,
+  "half_x": 61.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 398.0,
+  "z": -141.75,
+  "half_x": 61.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 338.75,
+  "z": -167.0,
+  "half_x": 2.25,
+  "half_z": 23.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 457.25,
+  "z": -167.0,
+  "half_x": 2.25,
+  "half_z": 23.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 364.5,
+  "z": -130.75,
+  "half_x": 28.0,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 364.5,
+  "z": -37.25,
+  "half_x": 28.0,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 337.25,
+  "z": -84.0,
+  "half_x": 0.75,
+  "half_z": 46.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 391.75,
+  "z": -84.0,
+  "half_x": 0.75,
+  "half_z": 46.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 430.0,
+  "z": -128.75,
+  "half_x": 29.5,
+  "half_z": 2.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 430.0,
+  "z": -38.75,
+  "half_x": 29.5,
+  "half_z": 2.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 402.75,
+  "z": -83.5,
+  "half_x": 2.25,
+  "half_z": 42.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 456.75,
+  "z": -83.5,
+  "half_x": 2.75,
+  "half_z": 42.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 410.0,
+  "z": -25.75,
+  "half_x": 41.5,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 410.0,
+  "z": 27.75,
+  "half_x": 41.5,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 369.25,
+  "z": 1.0,
+  "half_x": 0.75,
+  "half_z": 26.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 450.75,
+  "z": 1.0,
+  "half_x": 0.75,
+  "half_z": 26.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 410.0,
+  "z": 37.25,
+  "half_x": 41.5,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 410.0,
+  "z": 94.75,
+  "half_x": 41.5,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 369.25,
+  "z": 66.0,
+  "half_x": 0.75,
+  "half_z": 28.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 450.75,
+  "z": 66.0,
+  "half_x": 0.75,
+  "half_z": 28.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 268.5,
+  "z": 106.25,
+  "half_x": 51.0,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 268.5,
+  "z": 167.75,
+  "half_x": 51.0,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 218.25,
+  "z": 137.0,
+  "half_x": 0.75,
+  "half_z": 30.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 318.75,
+  "z": 137.0,
+  "half_x": 0.75,
+  "half_z": 30.0,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 359.0,
+  "z": 106.75,
+  "half_x": 29.5,
+  "half_z": 1.25,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 359.0,
+  "z": 175.75,
+  "half_x": 29.5,
+  "half_z": 0.75,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 330.25,
+  "z": 141.5,
+  "half_x": 0.75,
+  "half_z": 33.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 387.75,
+  "z": 141.5,
+  "half_x": 0.75,
+  "half_z": 33.5,
+  "texture": "concrete",
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 221.75,
+  "z": -421.25,
+  "half_x": 6.25,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 217.5,
+  "z": -421.25,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.923042297363281,
+  "h1": 11.052369709014892,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 221.75,
+  "z": -373.75,
+  "half_x": 6.25,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 217.5,
+  "z": -373.75,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.953996658325195,
+  "h1": 11.052369709014892,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 312.0,
+  "z": -416.5,
+  "half_x": 6.0,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 308.0,
+  "z": -416.5,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.600008964538574,
+  "h1": 10.745877380371093,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 312.0,
+  "z": -378.5,
+  "half_x": 6.0,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 308.0,
+  "z": -378.5,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.625777244567871,
+  "h1": 10.745877380371093,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 405.0,
+  "z": -345.25,
+  "half_x": 3.5,
+  "half_z": 5.75,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 405.0,
+  "z": -341.5,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.415219898223876,
+  "h1": 10.201857566833496,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 441.0,
+  "z": -345.25,
+  "half_x": 3.5,
+  "half_z": 5.75,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 441.0,
+  "z": -341.5,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.415219898223876,
+  "h1": 10.059941291809082,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 493.4,
+  "z": -345.25,
+  "half_x": 3.5,
+  "half_z": 5.75,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 493.4,
+  "z": -341.5,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.083406562805175,
+  "h1": 9.854952812194824,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 518.6,
+  "z": -345.25,
+  "half_x": 3.5,
+  "half_z": 5.75,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 518.6,
+  "z": -341.5,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.083406562805175,
+  "h1": 9.752462387084961,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 532.0,
+  "z": -379.5,
+  "half_x": 6.0,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 536.0,
+  "z": -379.5,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.083406562805175,
+  "h1": 9.715784072875977,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 473.25,
+  "z": -294.1,
+  "half_x": 5.75,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 469.5,
+  "z": -294.1,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 9.984697341918945,
+  "h1": 10.13971960067749,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 473.25,
+  "z": -242.95,
+  "half_x": 5.75,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 469.5,
+  "z": -242.95,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.019280433654785,
+  "h1": 10.13971960067749,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 256.4,
+  "z": -271.5,
+  "half_x": 3.5,
+  "half_z": 5.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 256.4,
+  "z": -268.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 11.050415630340575,
+  "h1": 10.898829460144043,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 294.2,
+  "z": -271.5,
+  "half_x": 3.5,
+  "half_z": 5.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 294.2,
+  "z": -268.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 11.050415630340575,
+  "h1": 10.749029159545898,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 349.1,
+  "z": -272.0,
+  "half_x": 3.5,
+  "half_z": 6.0,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 349.1,
+  "z": -268.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.70745241165161,
+  "h1": 10.532214164733887,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 365.75,
+  "z": -272.0,
+  "half_x": 3.5,
+  "half_z": 6.0,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 365.75,
+  "z": -268.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.70745241165161,
+  "h1": 10.465197563171387,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 443.0,
+  "z": -272.0,
+  "half_x": 3.5,
+  "half_z": 6.0,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 443.0,
+  "z": -268.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.431505317687987,
+  "h1": 10.161656379699707,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 202.75,
+  "z": -210.75,
+  "half_x": 5.75,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 206.5,
+  "z": -210.75,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 11.55132972717285,
+  "h1": 11.095926284790039,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 202.75,
+  "z": -260.25,
+  "half_x": 5.75,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 206.5,
+  "z": -260.25,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 11.55132972717285,
+  "h1": 11.062698364257812,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 277.4,
+  "z": -256.0,
+  "half_x": 3.5,
+  "half_z": 6.0,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 277.4,
+  "z": -260.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.818758010864258,
+  "h1": 11.096526260375976,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 221.75,
+  "z": -242.78999996185303,
+  "half_x": 6.25,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 217.5,
+  "z": -242.78999996185303,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 11.042693138122559,
+  "h1": 11.096526260375976,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 496.5,
+  "z": -126.75,
+  "half_x": 3.5,
+  "half_z": 4.75,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 496.5,
+  "z": -124.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.250212306976318,
+  "h1": 10.050408363342285,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 266.20999908447266,
+  "z": -125.46000003814697,
+  "half_x": 3.5,
+  "half_z": 7.460000038146973,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 266.20999908447266,
+  "z": -120.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 11.12896644592285,
+  "h1": 10.95976734161377,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 227.47999954223633,
+  "z": -147.67000007629395,
+  "half_x": 11.979999542236328,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 217.5,
+  "z": -147.67000007629395,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 11.107111930847168,
+  "h1": 11.12896644592285,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 426.98999977111816,
+  "z": -143.5,
+  "half_x": 3.5,
+  "half_z": 5.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 426.98999977111816,
+  "z": -140.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.636904830932616,
+  "h1": 10.31152629852295,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 338.5,
+  "z": -100.8,
+  "half_x": 4.5,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 336.0,
+  "z": -100.8,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.703231811523438,
+  "h1": 10.82041513442993,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 338.5,
+  "z": -67.2,
+  "half_x": 4.5,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 336.0,
+  "z": -67.2,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.726287841796875,
+  "h1": 10.82041513442993,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 454.75,
+  "z": -64.0,
+  "half_x": 5.75,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 458.5,
+  "z": -64.0,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.568116302490234,
+  "h1": 10.17219352722168,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 454.75,
+  "z": -105.0,
+  "half_x": 5.75,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 458.5,
+  "z": -105.0,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.568116302490234,
+  "h1": 10.14439582824707,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 389.0,
+  "z": 26.0,
+  "half_x": 3.5,
+  "half_z": 4.0,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 389.0,
+  "z": 28.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.698009128570556,
+  "h1": 10.575247764587402,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 430.0,
+  "z": 26.0,
+  "half_x": 3.5,
+  "half_z": 4.0,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 430.0,
+  "z": 28.0,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.698009128570556,
+  "h1": 10.411046028137207,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 370.5,
+  "z": 54.0,
+  "half_x": 4.5,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 368.0,
+  "z": 54.0,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.68218994140625,
+  "h1": 10.709715480804443,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 370.5,
+  "z": 78.0,
+  "half_x": 4.5,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 368.0,
+  "z": 78.0,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.698432922363281,
+  "h1": 10.709715480804443,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 286.7,
+  "z": 107.75,
+  "half_x": 3.5,
+  "half_z": 4.25,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 286.7,
+  "z": 105.5,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 10.968104362487793,
+  "h1": 11.338236446380614,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 237.16499996185303,
+  "z": 107.74999999999999,
+  "half_x": 3.5,
+  "half_z": 4.25,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 237.16499996185303,
+  "z": 105.49999999999999,
+  "half_x": 3.5,
+  "half_z": 2.0,
+  "axis": "z",
+  "h0": 11.224589347839355,
+  "h1": 11.338236446380614,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 331.75,
+  "z": 126.0,
+  "half_x": 4.25,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 329.5,
+  "z": 126.0,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.821393966674805,
+  "h1": 10.982579345703124,
+  "falloff": 0.8,
+  "allow_slabs": true
+ },
+ {
+  "op": "paint",
+  "x": 331.75,
+  "z": 156.0,
+  "half_x": 4.25,
+  "half_z": 3.5,
+  "texture": "asphalt",
+  "allow_slabs": true
+ },
+ {
+  "op": "ramp",
+  "x": 329.5,
+  "z": 156.0,
+  "half_x": 2.0,
+  "half_z": 3.5,
+  "axis": "x",
+  "h0": 10.841732025146484,
+  "h1": 10.982579345703124,
+  "falloff": 0.8,
+  "allow_slabs": true
+ }
+]

@@ -1,0 +1,346 @@
+{
+ "brick_red": [
+  2,
+  2
+ ],
+ "brick_tan": [
+  2,
+  2
+ ],
+ "brick_brown": [
+  2,
+  2
+ ],
+ "concrete": [
+  4.8,
+  4.8
+ ],
+ "concrete_plain": [
+  4,
+  4
+ ],
+ "stucco_beige": [
+  3,
+  3
+ ],
+ "stucco_white": [
+  3,
+  3
+ ],
+ "stucco_sage": [
+  3,
+  3
+ ],
+ "metal_siding": [
+  2,
+  2
+ ],
+ "painted_metal": [
+  2,
+  2
+ ],
+ "roof": [
+  6,
+  6
+ ],
+ "roof_gravel": [
+  3,
+  3
+ ],
+ "shingles": [
+  2,
+  2
+ ],
+ "brick_red_win": [
+  6.0,
+  7.0
+ ],
+ "brick_tan_win": [
+  6.0,
+  7.0
+ ],
+ "brick_brown_win": [
+  6.0,
+  7.0
+ ],
+ "stucco_win": [
+  6.0,
+  6.0
+ ],
+ "stucco_white_win": [
+  6.0,
+  6.0
+ ],
+ "concrete_win": [
+  6.0,
+  7.2
+ ],
+ "concrete_ribbon": [
+  6.0,
+  7.2
+ ],
+ "glass_curtain": [
+  6,
+  7.2
+ ],
+ "storefront": [
+  8,
+  4
+ ],
+ "garage_door": [
+  4,
+  4.5
+ ],
+ "chainlink": [
+  1,
+  1
+ ],
+ "awning_red": [
+  2,
+  2
+ ],
+ "awning_green": [
+  2,
+  2
+ ],
+ "awning_blue": [
+  2,
+  2
+ ],
+ "awning_tan": [
+  2,
+  2
+ ],
+ "signs/fresh_mart": [
+  14,
+  2.2
+ ],
+ "signs/summit_hardware": [
+  18,
+  2.4
+ ],
+ "signs/front_range_bank": [
+  12,
+  1.4
+ ],
+ "signs/mile_high_motel": [
+  12,
+  1.8
+ ],
+ "signs/vacancy": [
+  4,
+  0.8
+ ],
+ "signs/medical_center": [
+  16,
+  1.6
+ ],
+ "signs/emergency": [
+  7,
+  1.2
+ ],
+ "signs/city_hall": [
+  9,
+  1.2
+ ],
+ "signs/corner_drug": [
+  11,
+  1.8
+ ],
+ "signs/pharmacy": [
+  6,
+  1.0
+ ],
+ "signs/diner": [
+  9,
+  1.6
+ ],
+ "signs/prairie_fuel": [
+  10,
+  1.2
+ ],
+ "signs/quik_stop": [
+  8,
+  1.4
+ ],
+ "signs/burger_barn": [
+  9,
+  1.6
+ ],
+ "signs/cinema": [
+  14,
+  2.4
+ ],
+ "signs/marquee": [
+  14,
+  1.6
+ ],
+ "signs/fire_station": [
+  10,
+  1.1
+ ],
+ "signs/police": [
+  6,
+  1.1
+ ],
+ "signs/auto_repair": [
+  14,
+  1.6
+ ],
+ "signs/halversons": [
+  14,
+  2.6
+ ],
+ "signs/summit_tower": [
+  7,
+  0.9
+ ],
+ "signs/alpine_plaza": [
+  7,
+  0.9
+ ],
+ "signs/blue_spruce": [
+  10,
+  1.0
+ ],
+ "signs/aspen_court": [
+  12,
+  1.0
+ ],
+ "signs/platte_logistics": [
+  16,
+  2.0
+ ],
+ "signs/mesa_center": [
+  6.4,
+  3.2
+ ],
+ "signs/parking": [
+  2,
+  2.0
+ ],
+ "signs/garage_rates": [
+  10,
+  1.2
+ ],
+ "signs/defense_command": [
+  14,
+  1.3
+ ],
+ "signs/restricted": [
+  6,
+  0.9
+ ],
+ "signs/nails": [
+  5,
+  1.0
+ ],
+ "signs/pizza": [
+  5,
+  1.0
+ ],
+ "signs/laundry": [
+  7,
+  1.0
+ ],
+ "signs/pawn": [
+  7,
+  1.0
+ ],
+ "signs/video": [
+  7,
+  1.0
+ ],
+ "signs/thrift": [
+  5,
+  1.0
+ ],
+ "signs/liquor": [
+  5,
+  1.0
+ ],
+ "signs/donuts": [
+  5,
+  1.0
+ ],
+ "signs/tacos": [
+  5,
+  1.0
+ ],
+ "signs/barber": [
+  5,
+  1.0
+ ],
+ "signs/books": [
+  5,
+  1.0
+ ],
+ "signs/phones": [
+  7,
+  1.0
+ ],
+ "signs/bakery": [
+  5,
+  1.0
+ ],
+ "signs/cafe": [
+  4,
+  1.0
+ ],
+ "signs/flowers": [
+  5,
+  1.0
+ ],
+ "signs/jewelry": [
+  5,
+  1.0
+ ],
+ "signs/shoes": [
+  6,
+  1.0
+ ],
+ "signs/tailor": [
+  5,
+  1.0
+ ],
+ "signs/depot_07": [
+  7.2,
+  1.0
+ ],
+ "tread_plate": [
+  1,
+  1
+ ],
+ "hazard_chevron": [
+  1,
+  1
+ ],
+ "cladding": [
+  4,
+  4
+ ],
+ "epoxy_floor": [
+  4,
+  4
+ ],
+ "signs/blast_door": [
+  4.0,
+  0.5
+ ],
+ "signs/toxic_exterior": [
+  5.0,
+  0.45
+ ],
+ "signs/unit_dock": [
+  2.6,
+  0.42
+ ],
+ "signs/bay_07": [
+  1.6,
+  1.6
+ ],
+ "signs/items_of_interest": [
+  3.2,
+  0.42
+ ]
+}

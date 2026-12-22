@@ -1,2 +1,3 @@
 numpy
 pillow
+scikit-image  # street tracing (tools/city_gen/plan_streets.py)

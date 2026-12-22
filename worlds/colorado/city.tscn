@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/buildings/grocery_store/grocery_store.gltf" id="1_130di"]
+[ext_resource type="PackedScene" path="res://assets/buildings/strip_mall/strip_mall.gltf" id="2_3dnto"]
+[ext_resource type="PackedScene" path="res://assets/buildings/department_store/department_store.gltf" id="3_c0moh"]
+[ext_resource type="PackedScene" path="res://assets/buildings/gas_station/gas_station.gltf" id="4_34hio"]
+[ext_resource type="PackedScene" path="res://assets/buildings/medical_center/medical_center.gltf" id="5_pgpkt"]
+[ext_resource type="PackedScene" path="res://assets/buildings/motel/motel.gltf" id="6_iawjk"]
+[ext_resource type="PackedScene" path="res://assets/buildings/bank/bank.gltf" id="7_sc5q1"]
+[ext_resource type="PackedScene" path="res://assets/buildings/office_tower/office_tower.gltf" id="8_b68uy"]
+[ext_resource type="PackedScene" path="res://assets/buildings/hardware_store/hardware_store.gltf" id="9_qu0v5"]
+[ext_resource type="PackedScene" path="res://assets/buildings/main_street_shops/main_street_shops.gltf" id="10_qdrrj"]
+[ext_resource type="PackedScene" path="res://assets/buildings/office_tower_b/office_tower_b.gltf" id="11_xtwbo"]
+[ext_resource type="PackedScene" path="res://assets/buildings/city_hall/city_hall.gltf" id="12_sgqpg"]
+[ext_resource type="PackedScene" path="res://assets/buildings/military_base/military_base.gltf" id="13_hr45s"]
+[ext_resource type="PackedScene" path="res://assets/buildings/shopping_center/shopping_center.gltf" id="14_40xvc"]
+[ext_resource type="PackedScene" path="res://assets/buildings/office_midrise/office_midrise.gltf" id="15_65luc"]
+[ext_resource type="PackedScene" path="res://assets/buildings/apartments/apartments.gltf" id="16_gy511"]
+[ext_resource type="PackedScene" path="res://assets/buildings/pharmacy/pharmacy.gltf" id="17_s1pps"]
+[ext_resource type="PackedScene" path="res://assets/buildings/diner/diner.gltf" id="18_jhah3"]
+[ext_resource type="PackedScene" path="res://assets/buildings/fire_station/fire_station.gltf" id="19_g8l8s"]
+[ext_resource type="PackedScene" path="res://assets/buildings/police_station/police_station.gltf" id="20_xmj7r"]
+[ext_resource type="PackedScene" path="res://assets/buildings/movie_theater/movie_theater.gltf" id="21_ijsvf"]
+[ext_resource type="PackedScene" path="res://assets/buildings/warehouse/warehouse.gltf" id="22_pfv86"]
+[ext_resource type="PackedScene" path="res://assets/buildings/auto_repair/auto_repair.gltf" id="23_qc74a"]
+[ext_resource type="PackedScene" path="res://assets/buildings/fast_food/fast_food.gltf" id="24_olmfd"]
+[ext_resource type="ArrayMesh" path="res://worlds/colorado/city_parking_stripes.res" id="25_tfl7w"]
+[ext_resource type="PackedScene" path="res://assets/buildings/lot_light/lot_light.gltf" id="26_jne3k"]
+
+[node name="City" type="Node3D" unique_id=2021079983]
+
+[node name="Buildings" type="Node3D" parent="." unique_id=1397784440]
+
+[node name="GroceryStore" type="Node3D" parent="Buildings" unique_id=991548343 instance=ExtResource("1_130di")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 271.5, 11.05237, -397.5)
+
+[node name="StripMall" type="Node3D" parent="Buildings" unique_id=1482542023 instance=ExtResource("2_3dnto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 349.5, 10.745877, -397.6)
+
+[node name="DepartmentStore" type="Node3D" parent="Buildings" unique_id=300176646 instance=ExtResource("3_c0moh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 423, 10.41522, -391.5)
+
+[node name="GasStation" type="Node3D" parent="Buildings" unique_id=1377390732 instance=ExtResource("4_34hio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 504.5, 10.083406, -392.92)
+
+[node name="MedicalCenter" type="Node3D" parent="Buildings" unique_id=1814697620 instance=ExtResource("5_pgpkt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 524, 10.13972, -295.9)
+
+[node name="Motel" type="Node3D" parent="Buildings" unique_id=1570025974 instance=ExtResource("6_iawjk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273.75, 11.050416, -313)
+
+[node name="Bank" type="Node3D" parent="Buildings" unique_id=1961793770 instance=ExtResource("7_sc5q1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352.225, 10.707453, -311.55)
+
+[node name="OfficeTower" type="Node3D" parent="Buildings" unique_id=541623030 instance=ExtResource("8_b68uy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 417.25, 10.431505, -300.25)
+
+[node name="HardwareStore" type="Node3D" parent="Buildings" unique_id=1071664849 instance=ExtResource("9_qu0v5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 145.1, 11.55133, -236.525)
+
+[node name="MainStreetShops" type="Node3D" parent="Buildings" unique_id=1710462798 instance=ExtResource("10_qdrrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 268.55, 11.096526, -225)
+
+[node name="OfficeTowerB" type="Node3D" parent="Buildings" unique_id=1358652761 instance=ExtResource("11_xtwbo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356, 10.757506, -232.5)
+
+[node name="CityHall" type="Node3D" parent="Buildings" unique_id=210930882 instance=ExtResource("12_sgqpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 426, 10.477616, -238.4)
+
+[node name="MilitaryBase" type="Node3D" parent="Buildings" unique_id=690406875 instance=ExtResource("13_hr45s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 496.605, 10.250213, -167.18)
+
+[node name="ShoppingCenter" type="Node3D" parent="Buildings" unique_id=1363797156 instance=ExtResource("14_40xvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278.46, 11.128966, -176.92)
+
+[node name="OfficeMidrise" type="Node3D" parent="Buildings" unique_id=1855375329 instance=ExtResource("15_65luc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370.4, 10.636905, -175.6)
+
+[node name="Apartments" type="Node3D" parent="Buildings" unique_id=74047415 instance=ExtResource("16_gy511")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 378.6, 10.8204155, -84)
+
+[node name="Pharmacy" type="Node3D" parent="Buildings" unique_id=417557655 instance=ExtResource("17_s1pps")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 421.08, 10.568116, -61.3)
+
+[node name="Diner" type="Node3D" parent="Buildings" unique_id=1830168733 instance=ExtResource("18_jhah3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 414.15, 10.568116, -101.15)
+
+[node name="FireStation" type="Node3D" parent="Buildings" unique_id=1546162781 instance=ExtResource("19_g8l8s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 390.7, 10.6980095, -9.6)
+
+[node name="PoliceStation" type="Node3D" parent="Buildings" unique_id=1654437306 instance=ExtResource("20_xmj7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 431.5, 10.6980095, 1)
+
+[node name="MovieTheater" type="Node3D" parent="Buildings" unique_id=656616139 instance=ExtResource("21_ijsvf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 428.92, 10.709716, 66)
+
+[node name="Warehouse" type="Node3D" parent="Buildings" unique_id=802223383 instance=ExtResource("22_pfv86")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 283.95, 11.338237, 144.92)
+
+[node name="AutoRepair" type="Node3D" parent="Buildings" unique_id=1885291279 instance=ExtResource("23_qc74a")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 375.92, 10.982579, 125)
+
+[node name="FastFood" type="Node3D" parent="Buildings" unique_id=1228572200 instance=ExtResource("24_olmfd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 373.6, 10.982579, 157)
+
+[node name="ParkingStripes" type="MeshInstance3D" parent="." unique_id=1917033056]
+cast_shadow = 0
+mesh = ExtResource("25_tfl7w")
+
+[node name="LotLights" type="Node3D" parent="." unique_id=1607089990]
+
+[node name="LotLight1" type="Node3D" parent="LotLights" unique_id=340066710 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.675, 11.05237, -427.2)
+
+[node name="LotLight2" type="Node3D" parent="LotLights" unique_id=1242469948 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.675, 11.05237, -397.5)
+
+[node name="LotLight3" type="Node3D" parent="LotLights" unique_id=244551764 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.675, 11.05237, -367.8)
+
+[node name="LotLight4" type="Node3D" parent="LotLights" unique_id=1514351503 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.675, 11.05237, -427.2)
+
+[node name="LotLight5" type="Node3D" parent="LotLights" unique_id=1962457449 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.675, 11.05237, -397.5)
+
+[node name="LotLight6" type="Node3D" parent="LotLights" unique_id=1289846522 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.675, 11.05237, -367.8)
+
+[node name="LotLight7" type="Node3D" parent="LotLights" unique_id=1281627264 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.25, 10.745877, -427.2)
+
+[node name="LotLight8" type="Node3D" parent="LotLights" unique_id=382247166 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.25, 10.745877, -397.5)
+
+[node name="LotLight9" type="Node3D" parent="LotLights" unique_id=258337149 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.25, 10.745877, -367.8)
+
+[node name="LotLight10" type="Node3D" parent="LotLights" unique_id=360340354 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335.25, 10.745877, -427.2)
+
+[node name="LotLight11" type="Node3D" parent="LotLights" unique_id=2014463056 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335.25, 10.745877, -397.5)
+
+[node name="LotLight12" type="Node3D" parent="LotLights" unique_id=1191635467 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335.25, 10.745877, -367.8)
+
+[node name="LotLight13" type="Node3D" parent="LotLights" unique_id=2091328180 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 405.45, 10.41522, -352)
+
+[node name="LotLight14" type="Node3D" parent="LotLights" unique_id=1027098258 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 440.55, 10.41522, -352)
+
+[node name="LotLight15" type="Node3D" parent="LotLights" unique_id=933791620 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 479.5, 10.13972, -292.75)
+
+[node name="LotLight16" type="Node3D" parent="LotLights" unique_id=289467211 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 496.15, 10.13972, -252.65)
+
+[node name="LotLight17" type="Node3D" parent="LotLights" unique_id=564404534 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 525.85, 10.13972, -252.65)
+
+[node name="LotLight18" type="Node3D" parent="LotLights" unique_id=159178352 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 496.15, 10.13972, -234.65)
+
+[node name="LotLight19" type="Node3D" parent="LotLights" unique_id=146517731 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 525.85, 10.13972, -234.65)
+
+[node name="LotLight20" type="Node3D" parent="LotLights" unique_id=2075617114 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.4, 11.050416, -278.26)
+
+[node name="LotLight21" type="Node3D" parent="LotLights" unique_id=81294950 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.9, 11.050416, -278.26)
+
+[node name="LotLight22" type="Node3D" parent="LotLights" unique_id=407145179 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.5, 10.707453, -279.385)
+
+[node name="LotLight23" type="Node3D" parent="LotLights" unique_id=1634966085 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 436.75, 10.431505, -297.65)
+
+[node name="LotLight24" type="Node3D" parent="LotLights" unique_id=1564950048 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.55, 11.55133, -204.45)
+
+[node name="LotLight25" type="Node3D" parent="LotLights" unique_id=1557104320 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.55, 11.55133, -236.85)
+
+[node name="LotLight26" type="Node3D" parent="LotLights" unique_id=935773341 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.55, 11.55133, -266.55)
+
+[node name="LotLight27" type="Node3D" parent="LotLights" unique_id=2033206941 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.55, 11.55133, -204.45)
+
+[node name="LotLight28" type="Node3D" parent="LotLights" unique_id=1016219985 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.55, 11.55133, -236.85)
+
+[node name="LotLight29" type="Node3D" parent="LotLights" unique_id=1814408788 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.55, 11.55133, -266.55)
+
+[node name="LotLight30" type="Node3D" parent="LotLights" unique_id=315654031 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.4, 11.096526, -236.54)
+
+[node name="LotLight31" type="Node3D" parent="LotLights" unique_id=1058239623 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.9, 11.096526, -236.54)
+
+[node name="LotLight32" type="Node3D" parent="LotLights" unique_id=2067790523 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 267.56, 11.128966, -150.42)
+
+[node name="LotLight33" type="Node3D" parent="LotLights" unique_id=1874138379 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 425.64, 10.636905, -167)
+
+[node name="LotLight34" type="Node3D" parent="LotLights" unique_id=909437148 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.45, 10.8204155, -105.6)
+
+[node name="LotLight35" type="Node3D" parent="LotLights" unique_id=1009636861 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.45, 10.8204155, -65.1)
+
+[node name="LotLight36" type="Node3D" parent="LotLights" unique_id=1269814010 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.45, 10.8204155, -105.6)
+
+[node name="LotLight37" type="Node3D" parent="LotLights" unique_id=30115817 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.45, 10.8204155, -65.1)
+
+[node name="LotLight38" type="Node3D" parent="LotLights" unique_id=271007693 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 449.69, 10.568116, -62.8)
+
+[node name="LotLight39" type="Node3D" parent="LotLights" unique_id=1189813921 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 446.925, 10.568116, -104.175)
+
+[node name="LotLight40" type="Node3D" parent="LotLights" unique_id=507272998 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 428.925, 10.568116, -104.175)
+
+[node name="LotLight41" type="Node3D" parent="LotLights" unique_id=546030617 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 391.925, 10.709716, 64.65)
+
+[node name="LotLight42" type="Node3D" parent="LotLights" unique_id=1788036269 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.165, 11.338237, 137)
+
+[node name="LotLight43" type="Node3D" parent="LotLights" unique_id=161842081 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.165, 11.338237, 137)
+
+[node name="LotLight44" type="Node3D" parent="LotLights" unique_id=1467158889 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.53, 10.982579, 116.775)
+
+[node name="LotLight45" type="Node3D" parent="LotLights" unique_id=445094136 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.53, 10.982579, 134.775)
+
+[node name="LotLight46" type="Node3D" parent="LotLights" unique_id=1179725742 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337.875, 10.982579, 155.9)
+
+[node name="LotLight47" type="Node3D" parent="LotLights" unique_id=770656040 instance=ExtResource("26_jne3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.875, 10.982579, 155.9)

@@ -1,0 +1,18 @@
+[
+ {
+  "op": "flatten",
+  "x": 182.48,
+  "z": 325.68,
+  "radius": 28,
+  "falloff": 7,
+  "height": 12.95
+ },
+ {
+  "op": "paint",
+  "x": 182.48,
+  "z": 325.68,
+  "radius": 24,
+  "falloff": 4,
+  "texture": "dirt"
+ }
+]
