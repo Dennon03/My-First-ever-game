@@ -52,9 +52,6 @@ def build():
         plate(x - 0.1, x + 0.1, 0.25, L - 0.7, 0.07, steel)
     box("Door", -HW, out - 0.1, 0.0, HW, out, 0.25, chev, bottom=True)
     box("Door", -HW, out - 0.1, 4.3, HW, out, 4.6, chev, bottom=True)
-    # Stencilled bay number.
-    face("Door", [(-0.75, out - 0.081, 1.6), (0.75, out - 0.081, 1.6), (0.75, out - 0.081, 3.1),
-                  (-0.75, out - 0.081, 3.1)], sign_mat("bay_07"))
     # Cable lugs near the top (Godot runs the winch cables to these).
     for s in (-1, 1):
         x = s * 3.2

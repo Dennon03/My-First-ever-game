@@ -32,16 +32,6 @@ def build():
     mass(x0 - 10, y0 - 2, x0 - 1.6, y1, 3.6, mat("stucco_beige"))
     box("Details", x0 - 9.5, y0 - 2.12, 0, x0 - 2.5, y0 - 2, 3.0, M("metal_dark"), sides={"-y": M("storefront")})
     box("Walls", x0 - 10.3, y0 - 2.3, 3.6, x0 - 1.3, y1 + 0.3, 4.2, mat("painted_metal", (0.55, 0.2, 0.15)), M("roof"), bottom=True)
-    sign("vacancy", x0 - 6, y0 - 2.3, 2.9, w=3.2, h=0.6)
-    # Roadside sign on two poles.
-    px = x0 - 6
-    py = y0 - 12
-    for dx in (-2.5, 2.5):
-        box("Details", px + dx - 0.2, py - 0.2, -0.5, px + dx + 0.2, py + 0.2, 7.2, M("metal_dark"))
-        collider(px + dx - 0.2, py - 0.2, 0, px + dx + 0.2, py + 0.2, 7.2)
-    box("Signs", px - 6.5, py - 0.3, 7.2, px + 6.5, py + 0.3, 9.4, mat("painted_metal", (0.7, 0.2, 0.15)),
-        sides={"-y": sign_mat("mile_high_motel"), "+y": sign_mat("mile_high_motel")}, bottom=True)
-    sign("vacancy", px, py - 0.3, 6.5, w=4, h=0.8)
     # Ice and vending machines under the stairs.
     box("Details", x1 + 2, y0 + 1, 0, x1 + 3, y0 + 2, 1.9, mat("painted_metal", (0.15, 0.35, 0.7)))
     return {"label": "Motel"}

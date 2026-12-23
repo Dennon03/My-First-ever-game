@@ -457,6 +457,74 @@ def depot():
     save("epoxy_floor", alb, fine * 0.1 - joint * 0.6, 2.0, 0.3 + scuff * 0.3 + fine * 0.1 - oil * 0.15, None, (4, 4))
 
 
+# ------------------------------------------------------------------ salvage (trash, cubes, camp leftovers)
+
+def salvage():
+    """Surfaces for the salvage loop: cardboard, stained mattress ticking, weathered crate
+    wood and the compacted-trash pattern of the cubes."""
+    # Cardboard: faint flute ridges, a strip of packing tape, water stains and scuffs.
+    x, y, shape = grid(1, 1, 256)
+    flute = 0.5 + 0.5 * np.cos(y * 2 * np.pi / 0.008)
+    tape = (np.abs(y - 0.5) < 0.03)
+    stain = ss(0.68, 0.9, noise(shape, 300, 2, 12, 2.0))
+    ring = ss(0.02, 0.0, np.abs(noise(shape, 301, 2, 8, 2.0) - 0.6))
+    alb = col(168, 128, 82)[None, None] * (0.92 + 0.08 * noise(shape, 302, 20, 200, 0.8))[..., None]
+    alb = np.where(tape[..., None], col(196, 170, 120) * 1.05, alb)
+    alb = alb * (1 - stain[..., None] * 0.18) - ring[..., None] * 0.04
+    alb *= 1 - grime(shape, 303, 0.3)[..., None] * 0.35
+    save("cardboard", alb, flute * 0.15 + tape * 0.2, 2.0, 0.85 - tape * 0.4, None, (1, 1))
+
+    # Mattress / sleeping bag ticking: quilted diamonds, yellowed stains, grime.
+    x, y, shape = grid(2, 2, 128)
+    d1, d2 = ((x + y) / 0.18) % 1.0, ((x - y) / 0.18) % 1.0
+    seam = (np.minimum(d1, 1 - d1) < 0.05) | (np.minimum(d2, 1 - d2) < 0.05)
+    puff = np.sin(d1 * np.pi) * np.sin(d2 * np.pi)
+    stain = ss(0.6, 0.85, noise(shape, 310, 1, 8, 2.0))
+    alb = col(214, 206, 186)[None, None] * (0.85 + 0.15 * puff[..., None])
+    alb = np.where(seam[..., None], alb * 0.7, alb)
+    alb = alb * (1 - stain[..., None] * 0.45) + col(150, 120, 60) * stain[..., None] * 0.3
+    alb *= 1 - grime(shape, 311, 0.4)[..., None] * 0.4
+    save("mattress", alb, puff * 0.6 - seam * 0.4, 3.0, None, None, (2, 2))
+
+    # Crate wood: 15 cm boards with gaps, stretched grain, grey weathering.
+    x, y, shape = grid(1, 1, 256)
+    board = (y % 0.15) / 0.15
+    gap = np.minimum(board, 1 - board) < 0.03
+    grain = noise(shape, 320, 2, 80, 1.2, stretch=(4.0, 0.15))
+    tone = np.floor(y / 0.15)
+    shade = 0.85 + 0.15 * np.sin(tone * 12.9898) ** 2
+    alb = col(150, 118, 80)[None, None] * (shade * (0.8 + 0.3 * grain))[..., None]
+    alb = alb * 0.7 + col(120, 118, 110) * 0.3
+    alb = np.where(gap[..., None], alb * 0.3, alb)
+    alb *= 1 - grime(shape, 321, 0.3)[..., None] * 0.3
+    save("crate_wood", alb, grain * 0.4 - gap * 1.0, 4.0, None, None, (1, 1))
+
+    # Compacted trash: crushed fragments of metal, plastic, paper and cardboard pressed
+    # into one block, dark creases between them.
+    from scipy.spatial import cKDTree
+    x, y, shape = grid(1, 1, 256)
+    r = np.random.default_rng(330)
+    pts = r.random((260, 2))
+    pts = np.vstack([pts + [dx, dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)])      # tileable
+    pts[:, 1] *= 1.0
+    tree = cKDTree(pts * [1.0, 1.8])                                                  # squashed flat
+    dist, idx = tree.query(np.dstack([x, y * 1.8]).reshape(-1, 2), k=2)
+    cell = (idx[:, 0] % 260).reshape(shape)
+    edge = (dist[:, 1] - dist[:, 0]).reshape(shape)
+    palette = np.array([col(120, 118, 112), col(150, 90, 50), col(60, 80, 110), col(170, 40, 30),
+                        col(60, 100, 60), col(210, 205, 190), col(165, 125, 80), col(30, 30, 32),
+                        col(200, 170, 40), col(140, 140, 150), col(95, 70, 50), col(180, 175, 160)])
+    pick = r.integers(0, len(palette), 260)
+    metalish = np.isin(pick, [0, 9]).astype(float)
+    muted = palette * 0.6 + palette.mean(axis=1, keepdims=True) * 0.4         # faded, dirty
+    alb = muted[pick][cell] * (0.65 + 0.3 * noise(shape, 331, 10, 120, 1.0))[..., None]
+    crease = ss(0.012, 0.0, edge)
+    alb *= 1 - crease[..., None] * 0.75
+    alb *= 1 - grime(shape, 332, 0.4)[..., None] * 0.35
+    ht = r.random(260)[cell] * 0.5 + noise(shape, 333, 20, 200, 0.8) * 0.3 - crease
+    save("trash_cube", alb, ht, 6.0, np.clip(0.75 - metalish[cell] * 0.35, 0, 1), metalish[cell] * 0.7, (1, 1))
+
+
 # ------------------------------------------------------------------ signs
 
 FONTS = "C:/Windows/Fonts/"

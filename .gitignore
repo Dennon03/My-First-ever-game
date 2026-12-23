@@ -32,6 +32,7 @@ addons/terrain_3d/bin/*arm64.dll
 # City generator: exported terrain maps and terrain backups (reproducible / local only)
 tools/city_gen/out/maps/
 tools/city_gen/out/maps_before_city/
+tools/city_gen/out/maps_before_home_base/
 tools/city_gen/backup/
 # Building previews rendered by build.py --preview
 tools/building_gen/previews/

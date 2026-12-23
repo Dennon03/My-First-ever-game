@@ -27,7 +27,6 @@ def build():
         collider(x - 0.55, qy + 0.35, 1.2, x + 0.55, qy + 1.45, 9.2)
     box("Details", px0 - 0.5, qy, 9.2, px1 + 0.5, py0, 10.4, M("concrete_plain"), bottom=True)
     extrude("Details", [(px0 - 0.7, 10.4), (px1 + 0.7, 10.4), (0, 13.0)], "y", qy, py0, M("concrete_plain"))
-    sign("city_hall", 0, qy, 9.8, w=8, h=0.9, depth=0.05)
     door(0, py0, 3.0, 3.8)
     for x in (-4.5, 4.5):
         box("Details", x - 1.0, py0 - 0.1, 2.0, x + 1.0, py0, 7.0, M("metal_dark"), sides={"-y": M("glass")})

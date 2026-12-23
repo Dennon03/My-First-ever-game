@@ -27,7 +27,6 @@ def build():
         for px in (ex - 2.2, ex + 2.2):
             cyl("Details", px, y0 - 2.7, 0.3, 3.0, 0.15, M("metal_white"), 8)
         extrude("Details", [(y0 - 3.2, 3.0), (y0, 3.0), (y0, 4.4)], "x", ex - 2.7, ex + 2.7, M("shingles"))
-    sign("aspen_court", 0, y0, 2.0, w=10, h=0.85, depth=0.1)
     for x in (-20, 0, 20):
         door(x, y1, 1.1, 2.3, "+y")
     return {"label": "Apartments"}

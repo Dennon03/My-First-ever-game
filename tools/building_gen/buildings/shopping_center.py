@@ -13,7 +13,6 @@ def stores(names, a0, length, front):
     for i, (name, awn) in enumerate(names):
         a, b = a0 + i * bay, a0 + (i + 1) * bay
         box("Details", a + 0.5, front - 0.12, 0, b - 0.5, front, 3.6, M("metal_dark"), sides={"-y": M("storefront")})
-        sign(name, (a + b) / 2, front - 4.3, 4.9, w=bay * 0.55, h=0.9, depth=0.1)
 
 
 def build():
@@ -32,7 +31,6 @@ def build():
     for i, (name, awn) in enumerate(SHORT):
         a, b = sy0 + i * bay, sy0 + (i + 1) * bay
         box("Details", sx0 - 0.12, a + 0.5, 0, sx0, b - 0.5, 3.6, M("metal_dark"), sides={"-x": M("storefront")})
-        sign(name, sx0 - 4.3, (a + b) / 2, 4.9, w=bay * 0.55, h=0.9, facing="-x", depth=0.1)
     roof_units(lx0, ly0, lx1, ly1, 5.5, 5, seed=91)
     roof_units(sx0, sy0, sx1, ly0, 5.5, 3, seed=92)
     # Arcade: mansard-style canopy on posts along both fronts.
@@ -49,13 +47,4 @@ def build():
         door(x, ly1, 1.1, 2.3, "+y")
     for y in range(int(sy0) + 6, int(sy1) - 6, 12):
         door(sx1, y, 1.1, 2.3, "+x")
-    # Pylon sign beside the west end of the long wing, by the court entrance.
-    px, py = lx0 - 4.5, ly0 - 1.5
-    for dx in (-2.2, 2.2):
-        box("Details", px + dx - 0.3, py - 0.3, -0.5, px + dx + 0.3, py + 0.3, 8.0, roofc)
-        collider(px + dx - 0.3, py - 0.3, -0.5, px + dx + 0.3, py + 0.3, 8.0)
-    box("Signs", px - 3.2, py - 0.4, 8.0, px + 3.2, py + 0.4, 11.2, roofc,
-        sides={"-y": sign_mat("mesa_center"), "+y": sign_mat("mesa_center")}, bottom=True)
-    box("Signs", px - 3.5, py - 0.6, 11.2, px + 3.5, py + 0.6, 11.7, M("metal_dark"), bottom=True)
-    collider(px - 3.2, py - 0.4, 8.0, px + 3.2, py + 0.4, 11.7)
     return {"label": "Shopping center"}

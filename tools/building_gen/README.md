@@ -31,6 +31,13 @@ Every building is its own Blender file, so each can be detailed by hand later.
 | (prop) | lot_light | parking lot light pole |
 | Reclamation Depot 07 | home_base_1 | the player's home base, level 1: sealed hangar on a podium (placed by `worlds/colorado/home_base.tscn`) |
 | (prop) | home_base_door | the depot's blast door leaf, origin on the hinge; animated by `scripts/base/bay_door.gd` |
+| (prop) | trash_grinder | grinds junk into large trash cubes; `scripts/salvage/grinder.gd` adds rollers, gauge, dust |
+| (prop) | incinerator | burns trash cubes for money, flue through the depot roof; `scripts/salvage/incinerator.gd` |
+| (prop) | trash_cart | push cart for junk; `scripts/salvage/cart.gd` |
+| (prop) | salvage_backpack | the bot's vacuum backpack (hose outlet low on the right); `scripts/salvage/backpack.gd` |
+| (prop) | vacuum_wand | the hand-held vacuum wand (origin at the grip); `scripts/salvage/vacuum_wand.gd` |
+| (prop) | trash_cube_small, trash_cube_large | compacted trash cubes (origin at the centre) |
+| (prop) | junk_* | leftovers of the depot's last residents (mattress, table, chair, crate, cardboard box, tyre, suitcase, cooler, TV, sleeping bag, jerrycan, camp stove, bucket, drum); `scripts/salvage/junk_catalog.gd` |
 | (prop) | river_bridge | steel truss bridge over the river, south-west of the city |
 
 ## Files

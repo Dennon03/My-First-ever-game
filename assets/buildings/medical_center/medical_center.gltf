@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -250,28 +245,6 @@
      "index": 29
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/medical_center",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 30
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/emergency",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 31
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -435,46 +408,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 61,
-      "NORMAL": 62,
-      "TEXCOORD_0": 63
-     },
-     "indices": 60,
-     "material": 12
-    },
-    {
-     "attributes": {
-      "POSITION": 64,
-      "NORMAL": 65,
-      "TEXCOORD_0": 66
-     },
-     "indices": 67,
-     "material": 6
-    },
-    {
-     "attributes": {
-      "POSITION": 68,
-      "NORMAL": 69,
-      "TEXCOORD_0": 70
-     },
-     "indices": 60,
-     "material": 13
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 71,
-      "NORMAL": 72
+      "POSITION": 61,
+      "NORMAL": 62
      },
-     "indices": 73
+     "indices": 63
     }
    ]
   }
@@ -599,14 +540,6 @@
   {
    "sampler": 0,
    "source": 14
-  },
-  {
-   "sampler": 0,
-   "source": 15
-  },
-  {
-   "sampler": 0,
-   "source": 16
   }
  ],
  "images": [
@@ -684,16 +617,6 @@
    "mimeType": "image/png",
    "name": "painted_metal_rm",
    "uri": "../textures/painted_metal_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "medical_center",
-   "uri": "../textures/signs/medical_center.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "emergency",
-   "uri": "../textures/signs/emergency.png"
   }
  ],
  "accessors": [
@@ -1226,96 +1149,6 @@
   {
    "bufferView": 61,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    2.5,
-    8.149999618530273,
-    24.229999542236328
-   ],
-   "min": [
-    -8.5,
-    7.050000190734863,
-    24.229999542236328
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 62,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 63,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 64,
-   "componentType": 5126,
-   "count": 40,
-   "max": [
-    35.099998474121094,
-    8.149999618530273,
-    24.229999542236328
-   ],
-   "min": [
-    -8.5,
-    4.699999809265137,
-    -13
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 65,
-   "componentType": 5126,
-   "count": 40,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 66,
-   "componentType": 5126,
-   "count": 40,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 67,
-   "componentType": 5123,
-   "count": 60,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 68,
-   "componentType": 5126,
-   "count": 4,
-   "max": [
-    35.099998474121094,
-    5.300000190734863,
-    -7
-   ],
-   "min": [
-    35.099998474121094,
-    4.699999809265137,
-    -13
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 69,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 70,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 71,
-   "componentType": 5126,
    "count": 216,
    "max": [
     34.68000030517578,
@@ -1330,13 +1163,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 72,
+   "bufferView": 62,
    "componentType": 5126,
    "count": 216,
    "type": "VEC3"
   },
   {
-   "bufferView": 73,
+   "bufferView": 63,
    "componentType": 5123,
    "count": 324,
    "type": "SCALAR"
@@ -1711,80 +1544,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 2592,
    "byteOffset": 42608,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 42656,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 42704,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 480,
-   "byteOffset": 42736,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 480,
-   "byteOffset": 43216,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 320,
-   "byteOffset": 43696,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 120,
-   "byteOffset": 44016,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 44136,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 44184,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 44232,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 2592,
-   "byteOffset": 44264,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 2592,
-   "byteOffset": 46856,
+   "byteOffset": 45200,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 648,
-   "byteOffset": 49448,
+   "byteOffset": 47792,
    "target": 34963
   }
  ],
@@ -1796,7 +1569,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 50096,
+   "byteLength": 48440,
    "uri": "medical_center.bin"
   }
  ]

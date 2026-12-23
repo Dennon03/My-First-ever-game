@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -209,17 +204,6 @@
      "index": 26
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/police",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 27
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -356,37 +340,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 51,
-      "NORMAL": 52,
-      "TEXCOORD_0": 53
-     },
-     "indices": 23,
-     "material": 10
-    },
-    {
-     "attributes": {
-      "POSITION": 54,
-      "NORMAL": 55,
-      "TEXCOORD_0": 56
-     },
-     "indices": 57,
-     "material": 6
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 58,
-      "NORMAL": 59
+      "POSITION": 51,
+      "NORMAL": 52
      },
-     "indices": 60
+     "indices": 53
     }
    ]
   }
@@ -499,10 +460,6 @@
   {
    "sampler": 0,
    "source": 17
-  },
-  {
-   "sampler": 0,
-   "source": 18
   }
  ],
  "images": [
@@ -595,11 +552,6 @@
    "mimeType": "image/png",
    "name": "garage_door_rm",
    "uri": "../textures/garage_door_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "police",
-   "uri": "../textures/signs/police.png"
   }
  ],
  "accessors": [
@@ -1042,68 +994,6 @@
   {
    "bufferView": 51,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    2.5,
-    5.349999904632568,
-    12.680000305175781
-   ],
-   "min": [
-    -2.5,
-    4.449999809265137,
-    12.680000305175781
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 52,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 53,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 54,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    2.5,
-    5.349999904632568,
-    12.680000305175781
-   ],
-   "min": [
-    -2.5,
-    4.449999809265137,
-    12.5
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 55,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 56,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 57,
-   "componentType": 5123,
-   "count": 30,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 58,
-   "componentType": 5126,
    "count": 192,
    "max": [
     14,
@@ -1118,13 +1008,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 59,
+   "bufferView": 52,
    "componentType": 5126,
    "count": 192,
    "type": "VEC3"
   },
   {
-   "bufferView": 60,
+   "bufferView": 53,
    "componentType": 5123,
    "count": 288,
    "type": "SCALAR"
@@ -1439,62 +1329,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 2304,
    "byteOffset": 64468,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 64516,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 64564,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 64596,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 64836,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 65076,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 60,
-   "byteOffset": 65236,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
    "byteLength": 2304,
-   "byteOffset": 65296,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 2304,
-   "byteOffset": 67600,
+   "byteOffset": 66772,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 576,
-   "byteOffset": 69904,
+   "byteOffset": 69076,
    "target": 34963
   }
  ],
@@ -1506,7 +1354,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 70480,
+   "byteLength": 69652,
    "uri": "police_station.bin"
   }
  ]

@@ -33,13 +33,7 @@ def build():
     # Entry vestibule at the front.
     box("Walls", -2, -R - 2.5, -0.6, 2, -R, 3.4, M("metal_dark"), M("roof"), sides={"-y": M("storefront")}, fit_from=0)
     collider(-2, -R - 2.5, -0.6, 2, -R, 3.4)
-    sign("diner", 0, -R - 0.15, H + 0.8, w=8, h=1.4)
     box("Details", -4.2, -R - 0.15, H - 0.2, 4.2, -R + 0.3, H + 0.1, steel)
-    # Pole sign.
-    box("Details", L / 2 + R + 3, -R - 4, -0.5, L / 2 + R + 3.4, -R - 3.6, 6.5, M("metal_dark"))
-    box("Signs", L / 2 + R + 3.2 - 3, -R - 4.2, 6.5, L / 2 + R + 3.2 + 3, -R - 3.4, 8.5, teal,
-        sides={"-y": sign_mat("diner"), "+y": sign_mat("diner")}, bottom=True)
-    collider(L / 2 + R + 3, -R - 4, 0, L / 2 + R + 3.4, -R - 3.6, 8.5)
     hvac(-3, 1, H); hvac(3, 1, H, 1.6, 1.2)
     door(4, R, 1.0, 2.2, "+y")
     return {"label": "Diner"}

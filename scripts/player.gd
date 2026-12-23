@@ -1,7 +1,8 @@
 ## Third-person controller for the salvage bot.
 ##   WASD: run    Shift: sprint    Ctrl: walk    Space: jump
 ##   Mouse: look (click to capture, Esc to release)    Wheel: zoom
-##   E: interact (pick up trinkets, use the shelf)    F1: robot / fly camera
+##   E: interact    Q: set down / let go    F (or left mouse): vacuum    C: compact
+##   F1: robot / fly camera    (salvage controls: scripts/salvage/salvage_tool.gd)
 ## Starts on the "player_spawn" marker (the charging pad in the home base) if there is one.
 extends CharacterBody3D
 
@@ -24,6 +25,11 @@ const WALK_CLIP_SPEED := 1.17
 const RUN_CLIP_SPEED := 5.0
 
 var controlling := true
+## Carrying slows the bot down (set by the salvage tool).
+var speed_scale := 1.0
+## Which clip family plays: "" (hands free), "Carry" (item at the chest) or "Overhead".
+var carry_style := ""
+var _action_time := 0.0          # a one-shot clip (pickup / set down) is playing: no moving
 var _air_time := 0.0
 var _zoom := 3.4
 
@@ -102,7 +108,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	var input := Vector2.ZERO
 	var speed := run_speed
-	if controlling:
+	if _action_time > 0.0:
+		_action_time -= delta
+	elif controlling:
 		if Input.is_physical_key_pressed(KEY_W): input.y -= 1
 		if Input.is_physical_key_pressed(KEY_S): input.y += 1
 		if Input.is_physical_key_pressed(KEY_A): input.x -= 1
@@ -112,6 +120,7 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_key_pressed(KEY_CTRL):
 			speed = walk_speed
 
+	speed *= speed_scale
 	var dir := (_pivot.global_basis * Vector3(input.x, 0, input.y)).normalized()
 	var accel := acceleration if is_on_floor() else air_acceleration
 	var flat := Vector3(velocity.x, 0, velocity.z).move_toward(dir * speed, accel * delta)
@@ -134,7 +143,20 @@ func _physics_process(delta: float) -> void:
 	if dir != Vector3.ZERO:
 		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-turn_speed * delta))
 	_arm.spring_length = lerpf(_arm.spring_length, _zoom, 1.0 - exp(-10.0 * delta))
-	_animate()
+	if _action_time <= 0.0:
+		_animate()
+
+
+## The way the bot faces, flat on the ground.
+func facing() -> Vector3:
+	var f := _model.global_basis.z
+	f.y = 0.0
+	return f.normalized() if f.length() > 0.01 else Vector3.FORWARD
+
+
+## Turns the bot to face a world yaw (the model looks along +Z).
+func face_yaw(yaw: float) -> void:
+	_model.global_rotation.y = yaw
 
 
 func _keep_in_world() -> void:
@@ -151,16 +173,39 @@ func _ground_height() -> float:
 	return _terrain.data.get_height(global_position) if _terrain else NAN
 
 
+## Plays a one-shot clip (forwards or backwards) and holds the bot still until it ends.
+## Returns the clip's length in seconds.
+func play_action(clip: String, backwards := false, speed := 1.0) -> float:
+	var length := _anim.get_animation(clip).length / speed
+	_anim.speed_scale = 1.0
+	_anim.play(clip, 0.15, speed if not backwards else -speed, backwards)
+	_action_time = length
+	velocity.x = 0.0
+	velocity.z = 0.0
+	return length
+
+
+func busy() -> bool:
+	return _action_time > 0.0
+
+
+## Progress (0..1) through the clip that is playing (backwards clips run 1 -> 0).
+func anim_phase() -> float:
+	var a := _anim.get_animation(_anim.current_animation) if _anim.current_animation != "" else null
+	return clampf(_anim.current_animation_position / a.length, 0.0, 1.0) if a else 1.0
+
+
 func _animate() -> void:
 	var ground_speed := Vector2(velocity.x, velocity.z).length()
+	var style := carry_style
 	if _air_time > 0.15:
-		_play("Jump", 1.0)
+		_play("Jump" if style == "" else style + "Idle", 1.0)
 	elif ground_speed < 0.2:
-		_play("Idle", 1.0)
-	elif ground_speed < 2.5:
-		_play("Walk", ground_speed / WALK_CLIP_SPEED)
+		_play(style + "Idle", 1.0)
+	elif ground_speed < 2.5 or style == "Overhead":
+		_play(style + "Walk", ground_speed / WALK_CLIP_SPEED)
 	else:
-		_play("Run", ground_speed / RUN_CLIP_SPEED)
+		_play(style + "Run", ground_speed / RUN_CLIP_SPEED)
 
 
 func _play(clip: String, rate: float) -> void:

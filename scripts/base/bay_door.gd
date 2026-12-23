@@ -62,24 +62,14 @@ func toggle() -> String:
 	match state:
 		State.SEALED:
 			_enter(State.UNSEALING)
-			return "Unsealing blast door..."
 		State.OPEN:
-			if _player_on_ramp():
-				return "Ramp obstructed. Clear the ramp to close the door."
-			_enter(State.CLOSING)
-			return "Closing blast door..."
+			if not _player_on_ramp():      # never close on the bot
+				_enter(State.CLOSING)
 	return ""
 
 
 func panel_prompt() -> String:
-	match state:
-		State.SEALED: return "[E] Open blast door   (sealed)"
-		State.OPEN: return "[E] Close and seal blast door"
-		State.UNSEALING: return "Blast door: releasing locks..."
-		State.OPENING: return "Blast door: lowering ramp..."
-		State.CLOSING: return "Blast door: raising..."
-		State.SEALING: return "Blast door: sealing, decontaminating..."
-	return ""
+	return ""                              # no on-screen text for now
 
 
 func status_color() -> Color:

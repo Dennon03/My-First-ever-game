@@ -14,7 +14,9 @@
 ##   {"op": "maps",    "x": -100, "z": -200, "w": 300, "d": 400, "heights": "<file.f32>", "textures": "<file.u8>"}
 ##       (writes precomputed maps over a w x d block of vertices starting at (x, z), row-major
 ##       by z: float32 heights, NaN = keep; texture ids as bytes, 255 = keep; "textures" is
-##       optional. Paths are absolute or res://. Ignores slab protection.)
+##       optional. "controls" instead gives 3 bytes per vertex: base id, overlay id, blend
+##       0-255 (base 255 = keep), as export_maps.gd writes them. Paths are absolute or
+##       res://. Ignores slab protection.)
 ## Use "half_x" and "half_z" instead of "radius" for a rectangle. "falloff" (metres, default
 ## 8 for height edits) softens the edge inward. Building slabs are never touched unless an
 ## edit sets "allow_slabs": true.
@@ -148,13 +150,15 @@ func _on_slab(c: Vector2i) -> bool:
 func _apply_maps(e: Dictionary) -> void:
 	var hs := FileAccess.get_file_as_bytes(e.heights).to_float32_array()
 	var ts := FileAccess.get_file_as_bytes(e.textures) if e.has("textures") else PackedByteArray()
+	var cs := FileAccess.get_file_as_bytes(e.controls) if e.has("controls") else PackedByteArray()
 	var w := int(e.w)
 	for j in int(e.d):
 		for i in w:
 			var k := j * w + i
 			var hv := hs[k]
 			var tv := ts[k] if not ts.is_empty() else 255
-			if is_nan(hv) and tv == 255:
+			var cv := cs[k * 3] if not cs.is_empty() else 255
+			if is_nan(hv) and tv == 255 and cv == 255:
 				continue
 			var c := Vector2i(int(e.x) + i, int(e.z) + j)
 			var p := _pos(c)
@@ -167,6 +171,10 @@ func _apply_maps(e: Dictionary) -> void:
 			if tv != 255:
 				data.set_control_base_id(p, tv)
 				data.set_control_blend(p, 0.0)
+			if cv != 255:
+				data.set_control_base_id(p, cv)
+				data.set_control_overlay_id(p, cs[k * 3 + 1])
+				data.set_control_blend(p, cs[k * 3 + 2] / 255.0)
 
 
 func _apply_edit(e: Dictionary) -> void:

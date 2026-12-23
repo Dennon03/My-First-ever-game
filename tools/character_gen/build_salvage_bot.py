@@ -5,7 +5,10 @@ including any edits made by hand in Blender):
   "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe" -b --factory-startup -P tools/character_gen/build_salvage_bot.py
 
 The robot faces -Y in Blender, which is +Z in Godot. L is the robot's own left (+X).
-Walk covers 1.17 m/s and Run 5 m/s at normal playback speed, without foot sliding.
+Walk covers 1.17 m/s and Run 5 m/s at normal playback speed, without foot sliding
+(the carry clips use the same gaits). Pickup (from the floor), PickupMid (from table
+height) and PickupOverhead play once; the hands close on the item at 45%, 45% and 33%.
+While carrying, Godot's arm IK puts the hands on the item (scripts/salvage/salvage_tool.gd).
 """
 import bpy, math, os, random
 from mathutils import Vector, Matrix, Quaternion
@@ -422,7 +425,9 @@ def leg(n, f, lift, pitch, hip_z):
     rot("thigh_" + n, math.degrees(a)); rot("shin_" + n, -math.degrees(knee))
     rot("foot_" + n, pitch - math.degrees(a - knee))
 
-def smooth(t): return t * t * (3 - 2 * t)
+def smooth(t):
+    t = min(1.0, max(0.0, t))           # clamped: an unclamped cubic runs away past 1
+    return t * t * (3 - 2 * t)
 def arm_pose(n, fwd, elbow, out=6):
     s = 1 if n == "L" else -1
     rot("upper_arm_" + n, fwd, 0, -s * out); rot("forearm_" + n, elbow); rot("hand_" + n, 0)
@@ -477,17 +482,128 @@ def jump(ph):   # airborne pose, looped with a little sway
     rot("spine", -8 + a); rot("head", 6 - a); rot("antenna", -8 + a * 5)
     arm_pose("L", -20 + a * 4, 40, 32); arm_pose("R", 28 - a * 4, 50, 32)
 
+# --- Carrying (scripts/salvage/salvage_tool.gd). The held item sits between the hands. ---
+# HOLD: both arms forward with elbows bent, hands at chest height in front of the body.
+# OVERHEAD: arms straight up, hands above the head (beds and tables ride up there).
+HOLD = (62, 58, 16)          # upper arm fwd, elbow, out
+OVERHEAD = (168, 18, 15)
+REACH = (2, 12, 14)          # hands down in front of the feet, at the bottom of a crouch
+REST = (1, 12, 6)
+
+def hold_arms(pose, bob=0.0):
+    for n in ("L", "R"):
+        arm_pose(n, pose[0] + bob, pose[1] - bob * 0.5, pose[2])
+
+def mix(a, b, k):
+    return tuple(x + (y - x) * k for x, y in zip(a, b))
+
+def carry_idle(ph):
+    a = math.sin(2 * math.pi * ph)
+    z = 0.89 + 0.004 * a
+    move("hips", (0, 0, z - HIP))
+    leg("L", 0.04, 0, 0, z); leg("R", -0.04, 0, 0, z)
+    rot("spine", 4 + a * 0.6); rot("head", -2 - a * 0.5)          # leans back a little under the load
+    rot("antenna", math.sin(4 * math.pi * ph) * 2)
+    hold_arms(HOLD, a * 1.2)
+
+def carry_walk(ph):
+    c = math.cos(2 * math.pi * ph); b = math.cos(4 * math.pi * ph)
+    z = 0.87 - 0.012 * b
+    move("hips", (0, 0, z - HIP))
+    gait(ph, 0.6, 0.26, -0.30, 0.07, 28, 14, z)
+    rot("spine", 3, c * 2.5, c * 2); rot("head", -1 + b * 1.2, -c * 2)
+    rot("antenna", b * 6)
+    hold_arms(HOLD, b * 2.5)
+
+def carry_run(ph):
+    c = math.cos(2 * math.pi * (ph - 0.03)); b = math.cos(4 * math.pi * (ph - 0.15))
+    z = 0.835 - 0.022 * b
+    move("hips", (0, 0, z - HIP))
+    gait(ph, 0.3, 0.31, -0.49, 0.22, 48, 8, z)
+    rot("spine", -6 + b * 1.5, c * 4, c * 2); rot("head", 6 - b * 1.5, -c * 4)
+    rot("antenna", 12 + b * 10)
+    hold_arms(HOLD, b * 4)
+
+def overhead_idle(ph):
+    a = math.sin(2 * math.pi * ph)
+    z = 0.875 + 0.004 * a                                         # knees a bit bent under the weight
+    move("hips", (0, 0, z - HIP))
+    leg("L", 0.06, 0, 0, z); leg("R", -0.06, 0, 0, z)
+    rot("spine", 2 + a * 0.5); rot("head", 6)                     # looks up at the load a little
+    rot("antenna", -6 + math.sin(4 * math.pi * ph) * 2)
+    hold_arms(OVERHEAD, a * 1.5)
+
+def overhead_walk(ph):
+    c = math.cos(2 * math.pi * ph); b = math.cos(4 * math.pi * ph)
+    z = 0.86 - 0.014 * b
+    move("hips", (0, 0, z - HIP))
+    gait(ph, 0.62, 0.24, -0.28, 0.06, 24, 12, z)
+    rot("spine", 2, c * 2, c * 3); rot("head", 5 + b * 1.5, -c * 2)
+    rot("antenna", -6 + b * 6)
+    hold_arms(OVERHEAD, c * 3)
+
+def crouch(d, z_rest=0.895, depth=0.33):
+    """Feet planted, hips lowered by d (0..1 of depth), body leaning over the item."""
+    z = z_rest - depth * d
+    move("hips", (0, 0, z - HIP))
+    leg("L", 0.09, 0, 0, z); leg("R", -0.07, 0, 0, z)
+    rot("spine", -34 * d); rot("head", -6 * d)
+    rot("antenna", 10 * d)
+
+def pickup(ph):
+    """Crouch, grab at GRAB, stand up with the item at the chest (played backwards to set
+    something down)."""
+    down = smooth(min(1, ph / 0.42)); up = smooth(max(0, (ph - 0.5) / 0.5))
+    crouch(down - up)
+    if ph < 0.5:
+        hold_arms(mix(REST, REACH, down))
+    else:
+        hold_arms(mix(REACH, HOLD, up))
+
+def pickup_mid(ph):
+    """Picking something up from table height: a small knee bend and a lean, no crouch."""
+    down = smooth(min(1, ph / 0.42)); up = smooth(max(0, (ph - 0.5) / 0.5))
+    d = down - up
+    z = 0.895 - 0.1 * d
+    move("hips", (0, 0, z - HIP))
+    leg("L", 0.07, 0, 0, z); leg("R", -0.05, 0, 0, z)
+    rot("spine", -30 * d); rot("head", 6 * d)
+    rot("antenna", 5 * d)
+    if ph < 0.5:
+        hold_arms(mix(REST, (55, 20, 14), down))
+    else:
+        hold_arms(mix((55, 20, 14), HOLD, up))
+
+def pickup_overhead(ph):
+    """Crouch and grab, stand up with it at the chest, then press it up over the head."""
+    down = smooth(min(1, ph / 0.3)); up = smooth(max(0, (ph - 0.36) / 0.26))
+    press = smooth(max(0, (ph - 0.62) / 0.3))
+    dip = math.sin(math.pi * max(0, min(1, (ph - 0.58) / 0.2))) * 0.12     # knee dip to push it up
+    crouch(down - up + dip)
+    if ph < 0.36:
+        hold_arms(mix(REST, REACH, down))
+    elif ph < 0.62:
+        hold_arms(mix(REACH, HOLD, up))
+    else:
+        hold_arms(mix(HOLD, OVERHEAD, press))
+        rot("head", 6 * press)
+
 arm.animation_data_create()
-for name, fn, frames in (("Idle", idle, 150), ("Walk", walk, 24), ("Run", run, 16), ("Jump", jump, 20)):
-    act = bpy.data.actions.new(name + "-loop"); act.use_fake_user = True
+CLIPS = (("Idle", idle, 150, True), ("Walk", walk, 24, True), ("Run", run, 16, True), ("Jump", jump, 20, True),
+         ("CarryIdle", carry_idle, 120, True), ("CarryWalk", carry_walk, 24, True), ("CarryRun", carry_run, 16, True),
+         ("OverheadIdle", overhead_idle, 120, True), ("OverheadWalk", overhead_walk, 24, True),
+         ("Pickup", pickup, 21, False), ("PickupMid", pickup_mid, 18, False),
+         ("PickupOverhead", pickup_overhead, 39, False))
+for name, fn, frames, loop in CLIPS:
+    act = bpy.data.actions.new(name + ("-loop" if loop else "")); act.use_fake_user = True
     arm.animation_data.action = act
     for f in range(frames + 1):
         for p in PB: p.rotation_quaternion = (1, 0, 0, 0); p.location = (0, 0, 0)
-        fn((f / frames) % 1)
+        fn((f / frames) % 1 if loop else f / frames)
         for p in PB:
             p.keyframe_insert("rotation_quaternion", frame=f)
             if p.name == "hips": p.keyframe_insert("location", frame=f)
-    act.use_frame_range = True; act.frame_start, act.frame_end = 0, frames; act.use_cyclic = True
+    act.use_frame_range = True; act.frame_start, act.frame_end = 0, frames; act.use_cyclic = loop
 arm.animation_data.action = bpy.data.actions["Idle-loop"]
 scene.frame_start, scene.frame_end = 0, 150
 scene.frame_set(0)

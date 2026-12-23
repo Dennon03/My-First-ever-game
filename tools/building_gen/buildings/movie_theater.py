@@ -22,18 +22,10 @@ def build():
     mz = 4.2
     box("Details", -13, y0 - 5, mz, 13, y0, mz + 2.0, mat("painted_metal", (0.6, 0.15, 0.15)), M("roof"), bottom=True)
     collider(-13, y0 - 5, mz, 13, y0, mz + 2.0)
-    sign("marquee", 0, y0 - 5, mz + 1.0, w=24, h=1.6, depth=0.06)
     for x in (-13, 13):
         s = -1 if x < 0 else 1
-        sign("marquee", x, y0 - 2.5, mz + 1.0, w=4.6, h=1.6, facing="-x" if x < 0 else "+x", depth=0.06)
     for y in (y0 - 5.02,):
         box("Details", -13, y - 0.05, mz - 0.12, 13, y, mz, M("light"))
-    sign("cinema", 0, y0 - 0.02, mz + 3.4 + 0.2, w=12, h=1.4, depth=0.1)
-    # Vertical blade sign at the corner.
-    bx = x1 - 2
-    box("Signs", bx - 0.3, y0 - 1.6, 7.5, bx + 0.3, y0 + 0.4, 18.5, mat("painted_metal", (0.12, 0.12, 0.14)),
-        sides={"-x": sign_mat("cinema"), "+x": sign_mat("cinema")}, bottom=True)
-    collider(bx - 0.3, y0 - 1.6, 7.5, bx + 0.3, y0 + 0.4, 18.5)
     for x in (-12, 12):
         door(x, y1, 1.6, 2.4, "+y")
     return {"label": "Movie theater"}

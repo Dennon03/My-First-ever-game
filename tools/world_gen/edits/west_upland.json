@@ -1,0 +1,11 @@
+[
+ {
+  "op": "maps",
+  "x": -250,
+  "z": 80,
+  "w": 310,
+  "d": 540,
+  "heights": "C:/Users/alpha/Godot Projects/First Game/tools/world_gen/edits/west_upland_heights.f32",
+  "controls": "C:/Users/alpha/Godot Projects/First Game/tools/world_gen/edits/west_upland_controls.u8"
+ }
+]

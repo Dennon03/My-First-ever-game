@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -187,17 +182,6 @@
      "index": 20
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/blue_spruce",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 21
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -334,37 +318,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 49,
-      "NORMAL": 50,
-      "TEXCOORD_0": 51
-     },
-     "indices": 36,
-     "material": 9
-    },
-    {
-     "attributes": {
-      "POSITION": 52,
-      "NORMAL": 53,
-      "TEXCOORD_0": 54
-     },
-     "indices": 32,
-     "material": 5
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 55,
-      "NORMAL": 56
+      "POSITION": 49,
+      "NORMAL": 50
      },
-     "indices": 57
+     "indices": 51
     }
    ]
   }
@@ -453,10 +414,6 @@
   {
    "sampler": 0,
    "source": 14
-  },
-  {
-   "sampler": 0,
-   "source": 15
   }
  ],
  "images": [
@@ -534,11 +491,6 @@
    "mimeType": "image/png",
    "name": "painted_metal_rm",
    "uri": "../textures/painted_metal_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "blue_spruce",
-   "uri": "../textures/signs/blue_spruce.png"
   }
  ],
  "accessors": [
@@ -969,62 +921,6 @@
   {
    "bufferView": 49,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    4,
-    4.550000190734863,
-    17.049999237060547
-   ],
-   "min": [
-    -4,
-    3.950000047683716,
-    17.049999237060547
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 50,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 51,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 52,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    4,
-    4.550000190734863,
-    17.049999237060547
-   ],
-   "min": [
-    -4,
-    3.950000047683716,
-    17
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 53,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 54,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 55,
-   "componentType": 5126,
    "count": 120,
    "max": [
     30,
@@ -1039,13 +935,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 56,
+   "bufferView": 50,
    "componentType": 5126,
    "count": 120,
    "type": "VEC3"
   },
   {
-   "bufferView": 57,
+   "bufferView": 51,
    "componentType": 5123,
    "count": 180,
    "type": "SCALAR"
@@ -1348,56 +1244,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 1440,
    "byteOffset": 31016,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 31064,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 31112,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 31144,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 31384,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 31624,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 1440,
-   "byteOffset": 31784,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 1440,
-   "byteOffset": 33224,
+   "byteOffset": 32456,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 360,
-   "byteOffset": 34664,
+   "byteOffset": 33896,
    "target": 34963
   }
  ],
@@ -1409,7 +1269,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 35024,
+   "byteLength": 34256,
    "uri": "office_midrise.bin"
   }
  ]

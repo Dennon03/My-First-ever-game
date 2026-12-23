@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -179,17 +174,6 @@
     "metallicFactor": 0,
     "roughnessFactor": 0.800000011920929
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/aspen_court",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 19
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -308,37 +292,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 43,
-      "NORMAL": 44,
-      "TEXCOORD_0": 45
-     },
-     "indices": 7,
-     "material": 9
-    },
-    {
-     "attributes": {
-      "POSITION": 46,
-      "NORMAL": 47,
-      "TEXCOORD_0": 48
-     },
-     "indices": 49,
-     "material": 4
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 50,
-      "NORMAL": 51
+      "POSITION": 43,
+      "NORMAL": 44
      },
-     "indices": 52
+     "indices": 45
     }
    ]
   }
@@ -419,10 +380,6 @@
   {
    "sampler": 0,
    "source": 15
-  },
-  {
-   "sampler": 0,
-   "source": 16
   }
  ],
  "images": [
@@ -505,11 +462,6 @@
    "mimeType": "image/png",
    "name": "brick_brown",
    "uri": "../textures/brick_brown.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "aspen_court",
-   "uri": "../textures/signs/aspen_court.png"
   }
  ],
  "accessors": [
@@ -884,68 +836,6 @@
   {
    "bufferView": 43,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    5,
-    2.424999952316284,
-    8.100000381469727
-   ],
-   "min": [
-    -5,
-    1.5750000476837158,
-    8.100000381469727
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 44,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 45,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 46,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    5,
-    2.424999952316284,
-    8.100000381469727
-   ],
-   "min": [
-    -5,
-    1.5750000476837158,
-    8
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 47,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 48,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 49,
-   "componentType": 5123,
-   "count": 30,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 50,
-   "componentType": 5126,
    "count": 1376,
    "max": [
     30,
@@ -960,13 +850,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 51,
+   "bufferView": 44,
    "componentType": 5126,
    "count": 1376,
    "type": "VEC3"
   },
   {
-   "bufferView": 52,
+   "bufferView": 45,
    "componentType": 5123,
    "count": 2064,
    "type": "SCALAR"
@@ -1233,62 +1123,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 16512,
    "byteOffset": 350752,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 350800,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 350848,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 350880,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 351120,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 351360,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 60,
-   "byteOffset": 351520,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
    "byteLength": 16512,
-   "byteOffset": 351580,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 16512,
-   "byteOffset": 368092,
+   "byteOffset": 367264,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 4128,
-   "byteOffset": 384604,
+   "byteOffset": 383776,
    "target": 34963
   }
  ],
@@ -1300,7 +1148,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 388732,
+   "byteLength": 387904,
    "uri": "apartments.bin"
   }
  ]

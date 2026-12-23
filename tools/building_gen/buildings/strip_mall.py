@@ -20,7 +20,6 @@ def build():
         top = 7.2 if i % 2 == 0 else 6.6
         box("Walls", a, y0 - 0.6, 3.9, b, y0 + 0.3, top, fascia, M("metal_dark"), bottom=True)
         collider(a, y0 - 0.6, 3.9, b, y0 + 0.3, top)
-        sign(name, (a + b) / 2, y0 - 0.6, (3.9 + top) / 2, w=bay * 0.62, h=min(1.2, top - 4.4))
         box("Details", a + 0.4, y0 - 0.12, 0, b - 0.4, y0, 3.8, M("metal_dark"), sides={"-y": M("storefront")})
         if awn:
             awning(a + 0.8, b - 0.8, y0 - 0.6, 3.8, 1.4, 0.5, mat(awn))

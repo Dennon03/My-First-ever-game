@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -250,17 +245,6 @@
      "index": 29
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/fresh_mart",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 30
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -433,37 +417,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 63,
-      "NORMAL": 64,
-      "TEXCOORD_0": 65
-     },
-     "indices": 59,
-     "material": 13
-    },
-    {
-     "attributes": {
-      "POSITION": 66,
-      "NORMAL": 67,
-      "TEXCOORD_0": 68
-     },
-     "indices": 15,
-     "material": 3
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 69,
-      "NORMAL": 70
+      "POSITION": 63,
+      "NORMAL": 64
      },
-     "indices": 71
+     "indices": 65
     }
    ]
   }
@@ -588,10 +549,6 @@
   {
    "sampler": 0,
    "source": 8
-  },
-  {
-   "sampler": 0,
-   "source": 21
   }
  ],
  "images": [
@@ -699,11 +656,6 @@
    "mimeType": "image/png",
    "name": "garage_door_rm",
    "uri": "../textures/garage_door_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "fresh_mart",
-   "uri": "../textures/signs/fresh_mart.png"
   }
  ],
  "accessors": [
@@ -1258,62 +1210,6 @@
   {
    "bufferView": 63,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    7,
-    9.100000381469727,
-    20.579999923706055
-   ],
-   "min": [
-    -7,
-    6.900000095367432,
-    20.579999923706055
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 64,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 65,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 66,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    7,
-    9.100000381469727,
-    20.579999923706055
-   ],
-   "min": [
-    -7,
-    6.900000095367432,
-    20.399999618530273
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 67,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 68,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 69,
-   "componentType": 5126,
    "count": 240,
    "max": [
     24,
@@ -1328,13 +1224,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 70,
+   "bufferView": 64,
    "componentType": 5126,
    "count": 240,
    "type": "VEC3"
   },
   {
-   "bufferView": 71,
+   "bufferView": 65,
    "componentType": 5123,
    "count": 360,
    "type": "SCALAR"
@@ -1721,56 +1617,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 2880,
    "byteOffset": 51108,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 51156,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 51204,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 51236,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 51476,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 51716,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 2880,
-   "byteOffset": 51876,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 2880,
-   "byteOffset": 54756,
+   "byteOffset": 53988,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 720,
-   "byteOffset": 57636,
+   "byteOffset": 56868,
    "target": 34963
   }
  ],
@@ -1782,7 +1642,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 58356,
+   "byteLength": 57588,
    "uri": "grocery_store.bin"
   }
  ]

@@ -10,8 +10,7 @@
    "nodes": [
     0,
     1,
-    2,
-    3
+    2
    ]
   }
  ],
@@ -26,10 +25,6 @@
   },
   {
    "mesh": 2,
-   "name": "Details"
-  },
-  {
-   "mesh": 3,
    "name": "Collision-colonly"
   }
  ],
@@ -109,27 +104,6 @@
      "index": 9
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "painted_metal_514c47",
-   "normalTexture": {
-    "index": 10
-   },
-   "pbrMetallicRoughness": {
-    "baseColorFactor": [
-     0.3199999928474426,
-     0.30000001192092896,
-     0.2800000011920929,
-     1
-    ],
-    "baseColorTexture": {
-     "index": 11
-    },
-    "metallicRoughnessTexture": {
-     "index": 12
-    }
-   }
   }
  ],
  "meshes": [
@@ -180,28 +154,14 @@
    ]
   },
   {
-   "name": "Details",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 16,
-      "NORMAL": 17,
-      "TEXCOORD_0": 18
-     },
-     "indices": 19,
-     "material": 4
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 20,
-      "NORMAL": 21
+      "POSITION": 16,
+      "NORMAL": 17
      },
-     "indices": 22
+     "indices": 18
     }
    ]
   }
@@ -222,18 +182,6 @@
   {
    "sampler": 0,
    "source": 1
-  },
-  {
-   "sampler": 0,
-   "source": 2
-  },
-  {
-   "sampler": 0,
-   "source": 3
-  },
-  {
-   "sampler": 0,
-   "source": 4
   },
   {
    "sampler": 0,
@@ -427,40 +375,6 @@
   {
    "bufferView": 16,
    "componentType": 5126,
-   "count": 60,
-   "max": [
-    2,
-    0.02500000037252903,
-    6.599999904632568
-   ],
-   "min": [
-    -2,
-    0,
-    -11.5
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 17,
-   "componentType": 5126,
-   "count": 60,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 18,
-   "componentType": 5126,
-   "count": 60,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 19,
-   "componentType": 5123,
-   "count": 90,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 20,
-   "componentType": 5126,
    "count": 264,
    "max": [
     4,
@@ -475,13 +389,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 21,
+   "bufferView": 17,
    "componentType": 5126,
    "count": 264,
    "type": "VEC3"
   },
   {
-   "bufferView": 22,
+   "bufferView": 18,
    "componentType": 5123,
    "count": 396,
    "type": "SCALAR"
@@ -586,44 +500,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 720,
+   "byteLength": 3168,
    "byteOffset": 59060,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 720,
-   "byteOffset": 59780,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 480,
-   "byteOffset": 60500,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 180,
-   "byteOffset": 60980,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
    "byteLength": 3168,
-   "byteOffset": 61160,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 3168,
-   "byteOffset": 64328,
+   "byteOffset": 62228,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 792,
-   "byteOffset": 67496,
+   "byteOffset": 65396,
    "target": 34963
   }
  ],
@@ -635,7 +525,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 68288,
+   "byteLength": 66188,
    "uri": "river_bridge.bin"
   }
  ]

@@ -15,8 +15,6 @@ def build():
     mass(x0 - 1, y0 - 1, x0 + 8, y0 + 8, 9.0, mat("stucco_white"))
     box("Walls", x0 - 1.3, y0 - 1.3, 9.0, x0 + 8.3, y0 + 8.3, 9.6, red, M("roof"))
     box("Details", x0 + 0.5, y0 - 1.12, 0, x0 + 7, y0 - 1, 3.6, M("metal_dark"), sides={"-y": M("storefront")})
-    sign("corner_drug", x0 + 3.5, y0 - 1, 7.3, w=8, h=1.4)
-    sign("pharmacy", x0 - 1, y0 + 3.5, 7.3, w=6, h=1.0, facing="-x")
     # Shop windows along the front.
     box("Details", x0 + 10, y0 - 0.12, 0, x1 - 2, y0, 3.4, M("metal_dark"), sides={"-y": M("storefront")})
     # Drive-through on the east side.

@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -27,14 +26,10 @@
   },
   {
    "mesh": 2,
-   "name": "Signs"
-  },
-  {
-   "mesh": 3,
    "name": "Roof"
   },
   {
-   "mesh": 4,
+   "mesh": 3,
    "name": "Collision-colonly"
   }
  ],
@@ -246,20 +241,9 @@
   },
   {
    "doubleSided": true,
-   "name": "signs/fire_station",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 29
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
-  },
-  {
-   "doubleSided": true,
    "name": "painted_metal_593326",
    "normalTexture": {
-    "index": 30
+    "index": 29
    },
    "pbrMetallicRoughness": {
     "baseColorFactor": [
@@ -269,10 +253,10 @@
      1
     ],
     "baseColorTexture": {
-     "index": 31
+     "index": 30
     },
     "metallicRoughnessTexture": {
-     "index": 32
+     "index": 31
     }
    }
   }
@@ -406,7 +390,7 @@
    ]
   },
   {
-   "name": "Signs",
+   "name": "Roof",
    "primitives": [
     {
      "attributes": {
@@ -416,29 +400,6 @@
      },
      "indices": 52,
      "material": 12
-    },
-    {
-     "attributes": {
-      "POSITION": 53,
-      "NORMAL": 54,
-      "TEXCOORD_0": 55
-     },
-     "indices": 30,
-     "material": 6
-    }
-   ]
-  },
-  {
-   "name": "Roof",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 56,
-      "NORMAL": 57,
-      "TEXCOORD_0": 58
-     },
-     "indices": 59,
-     "material": 13
     }
    ]
   },
@@ -447,10 +408,10 @@
    "primitives": [
     {
      "attributes": {
-      "POSITION": 60,
-      "NORMAL": 61
+      "POSITION": 53,
+      "NORMAL": 54
      },
-     "indices": 62
+     "indices": 55
     }
    ]
   }
@@ -574,10 +535,6 @@
   },
   {
    "sampler": 0,
-   "source": 17
-  },
-  {
-   "sampler": 0,
    "source": 14
   },
   {
@@ -674,11 +631,6 @@
    "mimeType": "image/png",
    "name": "painted_metal_rm",
    "uri": "../textures/painted_metal_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "fire_station",
-   "uri": "../textures/signs/fire_station.png"
   }
  ],
  "accessors": [
@@ -1109,68 +1061,6 @@
   {
    "bufferView": 49,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    0,
-    5.650000095367432,
-    11.25
-   ],
-   "min": [
-    -9,
-    4.75,
-    11.25
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 50,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 51,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 52,
-   "componentType": 5123,
-   "count": 6,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 53,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    0,
-    5.650000095367432,
-    11.25
-   ],
-   "min": [
-    -9,
-    4.75,
-    11.199999809265137
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 54,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 55,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 56,
-   "componentType": 5126,
    "count": 18,
    "max": [
     15.399999618530273,
@@ -1185,25 +1075,25 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 57,
+   "bufferView": 50,
    "componentType": 5126,
    "count": 18,
    "type": "VEC3"
   },
   {
-   "bufferView": 58,
+   "bufferView": 51,
    "componentType": 5126,
    "count": 18,
    "type": "VEC2"
   },
   {
-   "bufferView": 59,
+   "bufferView": 52,
    "componentType": 5123,
    "count": 24,
    "type": "SCALAR"
   },
   {
-   "bufferView": 60,
+   "bufferView": 53,
    "componentType": 5126,
    "count": 72,
    "max": [
@@ -1219,13 +1109,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 61,
+   "bufferView": 54,
    "componentType": 5126,
    "count": 72,
    "type": "VEC3"
   },
   {
-   "bufferView": 62,
+   "bufferView": 55,
    "componentType": 5123,
    "count": 108,
    "type": "SCALAR"
@@ -1528,86 +1418,44 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 216,
    "byteOffset": 29744,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 29792,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 29840,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 12,
-   "byteOffset": 29872,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 29884,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 30124,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 30364,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 216,
-   "byteOffset": 30524,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 216,
-   "byteOffset": 30740,
+   "byteOffset": 29960,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 144,
-   "byteOffset": 30956,
+   "byteOffset": 30176,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 48,
-   "byteOffset": 31100,
+   "byteOffset": 30320,
    "target": 34963
   },
   {
    "buffer": 0,
    "byteLength": 864,
-   "byteOffset": 31148,
+   "byteOffset": 30368,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 864,
-   "byteOffset": 32012,
+   "byteOffset": 31232,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 216,
-   "byteOffset": 32876,
+   "byteOffset": 32096,
    "target": 34963
   }
  ],
@@ -1619,7 +1467,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 33092,
+   "byteLength": 32312,
    "uri": "fire_station.bin"
   }
  ]

@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -216,17 +211,6 @@
      "index": 23
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/platte_logistics",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 24
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -372,37 +356,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 53,
-      "NORMAL": 54,
-      "TEXCOORD_0": 55
-     },
-     "indices": 40,
-     "material": 11
-    },
-    {
-     "attributes": {
-      "POSITION": 56,
-      "NORMAL": 57,
-      "TEXCOORD_0": 58
-     },
-     "indices": 59,
-     "material": 7
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 60,
-      "NORMAL": 61
+      "POSITION": 53,
+      "NORMAL": 54
      },
-     "indices": 62
+     "indices": 55
     }
    ]
   }
@@ -503,10 +464,6 @@
   {
    "sampler": 0,
    "source": 14
-  },
-  {
-   "sampler": 0,
-   "source": 18
   }
  ],
  "images": [
@@ -599,11 +556,6 @@
    "mimeType": "image/png",
    "name": "garage_door_rm",
    "uri": "../textures/garage_door_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "platte_logistics",
-   "uri": "../textures/signs/platte_logistics.png"
   }
  ],
  "accessors": [
@@ -1068,68 +1020,6 @@
   {
    "bufferView": 53,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    16,
-    8.600000381469727,
-    18.100000381469727
-   ],
-   "min": [
-    0,
-    6.599999904632568,
-    18.100000381469727
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 54,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 55,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 56,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    16,
-    8.600000381469727,
-    18.100000381469727
-   ],
-   "min": [
-    0,
-    6.599999904632568,
-    18.020000457763672
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 57,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 58,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 59,
-   "componentType": 5123,
-   "count": 30,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 60,
-   "componentType": 5126,
    "count": 96,
    "max": [
     30,
@@ -1144,13 +1034,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 61,
+   "bufferView": 54,
    "componentType": 5126,
    "count": 96,
    "type": "VEC3"
   },
   {
-   "bufferView": 62,
+   "bufferView": 55,
    "componentType": 5123,
    "count": 144,
    "type": "SCALAR"
@@ -1477,62 +1367,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 1152,
    "byteOffset": 56256,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 56304,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 56352,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 56384,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 56624,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 56864,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 60,
-   "byteOffset": 57024,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
    "byteLength": 1152,
-   "byteOffset": 57084,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 1152,
-   "byteOffset": 58236,
+   "byteOffset": 57408,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 288,
-   "byteOffset": 59388,
+   "byteOffset": 58560,
    "target": 34963
   }
  ],
@@ -1544,7 +1392,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 59676,
+   "byteLength": 58848,
    "uri": "warehouse.bin"
   }
  ]

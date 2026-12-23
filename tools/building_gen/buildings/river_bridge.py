@@ -61,11 +61,6 @@ def build():
         y = -ends + i * PANEL
         box("Truss", -HW - 0.02, y - 0.08, TOP + 0.05, HW + 0.02, y + 0.08, TOP + 0.22, steel_dark, bottom=True)
 
-    # Steel plates bolted over holes in the road.
-    plate = mat("painted_metal", (0.32, 0.30, 0.28))
-    for x, y, w, d in ((-1.2, -6.0, 1.6, 1.2), (1.4, 3.5, 1.2, 1.8), (-0.4, 11.0, 2.0, 1.0)):
-        box("Details", x - w / 2, y - d / 2, 0.0, x + w / 2, y + d / 2, 0.025, plate)
-
     # Approach ramps: the road dips 1.2 m over 4.5 m past each end, so the bot rolls on and
     # off smoothly whatever the terrain does there (buried where the ground is higher).
     for s in (-1, 1):

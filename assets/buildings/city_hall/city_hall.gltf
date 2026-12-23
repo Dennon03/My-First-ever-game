@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -27,14 +26,10 @@
   },
   {
    "mesh": 2,
-   "name": "Signs"
-  },
-  {
-   "mesh": 3,
    "name": "Roof"
   },
   {
-   "mesh": 4,
+   "mesh": 3,
    "name": "Collision-colonly"
   }
  ],
@@ -175,20 +170,9 @@
   },
   {
    "doubleSided": true,
-   "name": "signs/city_hall",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 18
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
-  },
-  {
-   "doubleSided": true,
    "name": "painted_metal_f2f2ed",
    "normalTexture": {
-    "index": 19
+    "index": 18
    },
    "pbrMetallicRoughness": {
     "baseColorFactor": [
@@ -198,10 +182,10 @@
      1
     ],
     "baseColorTexture": {
-     "index": 20
+     "index": 19
     },
     "metallicRoughnessTexture": {
-     "index": 21
+     "index": 20
     }
    }
   },
@@ -209,7 +193,7 @@
    "doubleSided": true,
    "name": "painted_metal_4c7266",
    "normalTexture": {
-    "index": 22
+    "index": 21
    },
    "pbrMetallicRoughness": {
     "baseColorFactor": [
@@ -219,10 +203,10 @@
      1
     ],
     "baseColorTexture": {
-     "index": 23
+     "index": 22
     },
     "metallicRoughnessTexture": {
-     "index": 24
+     "index": 23
     }
    }
   }
@@ -329,7 +313,7 @@
    ]
   },
   {
-   "name": "Signs",
+   "name": "Roof",
    "primitives": [
     {
      "attributes": {
@@ -337,58 +321,35 @@
       "NORMAL": 39,
       "TEXCOORD_0": 40
      },
-     "indices": 41,
-     "material": 8
-    },
-    {
-     "attributes": {
-      "POSITION": 42,
-      "NORMAL": 43,
-      "TEXCOORD_0": 44
-     },
-     "indices": 45,
-     "material": 5
-    }
-   ]
-  },
-  {
-   "name": "Roof",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 46,
-      "NORMAL": 47,
-      "TEXCOORD_0": 48
-     },
      "indices": 3,
      "material": 2
     },
     {
      "attributes": {
-      "POSITION": 49,
-      "NORMAL": 50,
-      "TEXCOORD_0": 51
+      "POSITION": 41,
+      "NORMAL": 42,
+      "TEXCOORD_0": 43
      },
-     "indices": 41,
+     "indices": 44,
      "material": 3
     },
     {
      "attributes": {
-      "POSITION": 52,
-      "NORMAL": 53,
-      "TEXCOORD_0": 54
+      "POSITION": 45,
+      "NORMAL": 46,
+      "TEXCOORD_0": 47
      },
      "indices": 11,
-     "material": 9
+     "material": 8
     },
     {
      "attributes": {
-      "POSITION": 55,
-      "NORMAL": 56,
-      "TEXCOORD_0": 57
+      "POSITION": 48,
+      "NORMAL": 49,
+      "TEXCOORD_0": 50
      },
-     "indices": 58,
-     "material": 10
+     "indices": 51,
+     "material": 9
     }
    ]
   },
@@ -397,10 +358,10 @@
    "primitives": [
     {
      "attributes": {
-      "POSITION": 59,
-      "NORMAL": 60
+      "POSITION": 52,
+      "NORMAL": 53
      },
-     "indices": 61
+     "indices": 54
     }
    ]
   }
@@ -477,10 +438,6 @@
   {
    "sampler": 0,
    "source": 11
-  },
-  {
-   "sampler": 0,
-   "source": 12
   },
   {
    "sampler": 0,
@@ -567,11 +524,6 @@
    "mimeType": "image/png",
    "name": "painted_metal_rm",
    "uri": "../textures/painted_metal_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "city_hall",
-   "uri": "../textures/signs/city_hall.png"
   }
  ],
  "accessors": [
@@ -906,74 +858,6 @@
   {
    "bufferView": 38,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    4,
-    10.25,
-    20.049999237060547
-   ],
-   "min": [
-    -4,
-    9.350000381469727,
-    20.049999237060547
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 39,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 40,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 41,
-   "componentType": 5123,
-   "count": 6,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 42,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    4,
-    10.25,
-    20.049999237060547
-   ],
-   "min": [
-    -4,
-    9.350000381469727,
-    20
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 43,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 44,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 45,
-   "componentType": 5123,
-   "count": 30,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 46,
-   "componentType": 5126,
    "count": 16,
    "max": [
     3,
@@ -988,19 +872,19 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 47,
+   "bufferView": 39,
    "componentType": 5126,
    "count": 16,
    "type": "VEC3"
   },
   {
-   "bufferView": 48,
+   "bufferView": 40,
    "componentType": 5126,
    "count": 16,
    "type": "VEC2"
   },
   {
-   "bufferView": 49,
+   "bufferView": 41,
    "componentType": 5126,
    "count": 4,
    "max": [
@@ -1016,19 +900,25 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 50,
+   "bufferView": 42,
    "componentType": 5126,
    "count": 4,
    "type": "VEC3"
   },
   {
-   "bufferView": 51,
+   "bufferView": 43,
    "componentType": 5126,
    "count": 4,
    "type": "VEC2"
   },
   {
-   "bufferView": 52,
+   "bufferView": 44,
+   "componentType": 5123,
+   "count": 6,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 45,
    "componentType": 5126,
    "count": 80,
    "max": [
@@ -1044,19 +934,19 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 53,
+   "bufferView": 46,
    "componentType": 5126,
    "count": 80,
    "type": "VEC3"
   },
   {
-   "bufferView": 54,
+   "bufferView": 47,
    "componentType": 5126,
    "count": 80,
    "type": "VEC2"
   },
   {
-   "bufferView": 55,
+   "bufferView": 48,
    "componentType": 5126,
    "count": 18,
    "max": [
@@ -1072,25 +962,25 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 56,
+   "bufferView": 49,
    "componentType": 5126,
    "count": 18,
    "type": "VEC3"
   },
   {
-   "bufferView": 57,
+   "bufferView": 50,
    "componentType": 5126,
    "count": 18,
    "type": "VEC2"
   },
   {
-   "bufferView": 58,
+   "bufferView": 51,
    "componentType": 5123,
    "count": 24,
    "type": "SCALAR"
   },
   {
-   "bufferView": 59,
+   "bufferView": 52,
    "componentType": 5126,
    "count": 240,
    "max": [
@@ -1106,13 +996,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 60,
+   "bufferView": 53,
    "componentType": 5126,
    "count": 240,
    "type": "VEC3"
   },
   {
-   "bufferView": 61,
+   "bufferView": 54,
    "componentType": 5123,
    "count": 360,
    "type": "SCALAR"
@@ -1349,146 +1239,104 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 192,
    "byteOffset": 48648,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 48696,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 48744,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 12,
-   "byteOffset": 48776,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 48788,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 49028,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 49268,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 60,
-   "byteOffset": 49428,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
    "byteLength": 192,
-   "byteOffset": 49488,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 192,
-   "byteOffset": 49680,
+   "byteOffset": 48840,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 128,
-   "byteOffset": 49872,
+   "byteOffset": 49032,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 48,
-   "byteOffset": 50000,
+   "byteOffset": 49160,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 48,
-   "byteOffset": 50048,
+   "byteOffset": 49208,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 32,
-   "byteOffset": 50096,
+   "byteOffset": 49256,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 12,
+   "byteOffset": 49288,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 960,
+   "byteOffset": 49300,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 960,
-   "byteOffset": 50128,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 960,
-   "byteOffset": 51088,
+   "byteOffset": 50260,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 640,
-   "byteOffset": 52048,
+   "byteOffset": 51220,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 216,
-   "byteOffset": 52688,
+   "byteOffset": 51860,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 216,
-   "byteOffset": 52904,
+   "byteOffset": 52076,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 144,
-   "byteOffset": 53120,
+   "byteOffset": 52292,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 48,
-   "byteOffset": 53264,
+   "byteOffset": 52436,
    "target": 34963
   },
   {
    "buffer": 0,
    "byteLength": 2880,
-   "byteOffset": 53312,
+   "byteOffset": 52484,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 2880,
-   "byteOffset": 56192,
+   "byteOffset": 55364,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 720,
-   "byteOffset": 59072,
+   "byteOffset": 58244,
    "target": 34963
   }
  ],
@@ -1500,7 +1348,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 59792,
+   "byteLength": 58964,
    "uri": "city_hall.bin"
   }
  ]

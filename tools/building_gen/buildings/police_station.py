@@ -15,7 +15,6 @@ def build():
     mass(-5, y0 - 2.5, 5, y0, 6.0, M("concrete"))
     box("Details", -3.5, y0 - 2.62, 0, 3.5, y0 - 2.5, 3.6, M("metal_dark"), sides={"-y": M("storefront")})
     flat_canopy(-6, y0 - 6, 6, y0 - 2.5, 3.8, 0.45, mat("painted_metal", (0.15, 0.2, 0.35)), posts=[(-5.6, y0 - 5.6), (5.6, y0 - 5.6)])
-    sign("police", 0, y0 - 2.5, 4.9, w=5, h=0.9)
     bollards([(x, y0 - 7) for x in (-5, -2.5, 0, 2.5, 5)])
     # Sally port: walled yard with a gate at the back.
     yy = y1 + 12

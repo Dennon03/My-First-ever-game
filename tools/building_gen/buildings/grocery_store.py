@@ -21,7 +21,6 @@ def build():
     box("Details", -5, vy - 0.12, 0, 5, vy, 3.4, M("metal_dark"), sides={"-y": M("storefront")})
     box("Walls", -9, vy - 0.4, 4.6, 9, vy + 0.5, 10.5, mat("stucco_sage"), M("metal_dark"))
     collider(-9, vy - 0.4, 4.6, 9, vy + 0.5, 10.5)
-    sign("fresh_mart", 0, vy - 0.4, 8.0)
     cornice(-9, vy - 0.4, 9, vy + 0.5, 10.5, 0.25, 0.3, M("metal_dark"))
 
     # Covered walk along the rest of the front.

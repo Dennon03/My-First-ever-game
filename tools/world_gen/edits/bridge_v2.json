@@ -1,0 +1,1171 @@
+[
+ {
+  "op": "maps",
+  "x": 110,
+  "z": 176,
+  "w": 86,
+  "d": 121,
+  "heights": "C:/Users/alpha/Godot Projects/First Game/tools/world_gen/edits/bridge_v2_restore_heights.f32",
+  "controls": "C:/Users/alpha/Godot Projects/First Game/tools/world_gen/edits/bridge_v2_restore_controls.u8"
+ },
+ {
+  "op": "smooth",
+  "x": 166.31,
+  "z": 206.91,
+  "radius": 7,
+  "falloff": 4,
+  "strength": 0.6
+ },
+ {
+  "op": "smooth",
+  "x": 147.85,
+  "z": 255.53,
+  "radius": 7,
+  "falloff": 4,
+  "strength": 0.6
+ },
+ {
+  "op": "flatten",
+  "x": 162.41,
+  "z": 217.2,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.51
+ },
+ {
+  "op": "flatten",
+  "x": 162.76,
+  "z": 216.26,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.51
+ },
+ {
+  "op": "flatten",
+  "x": 163.12,
+  "z": 215.33,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.78
+ },
+ {
+  "op": "flatten",
+  "x": 163.47,
+  "z": 214.39,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.78
+ },
+ {
+  "op": "flatten",
+  "x": 163.83,
+  "z": 213.46,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.78
+ },
+ {
+  "op": "flatten",
+  "x": 164.18,
+  "z": 212.52,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.567
+ },
+ {
+  "op": "flatten",
+  "x": 164.54,
+  "z": 211.59,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.354
+ },
+ {
+  "op": "flatten",
+  "x": 164.89,
+  "z": 210.65,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.141
+ },
+ {
+  "op": "flatten",
+  "x": 165.25,
+  "z": 209.72,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 13.928
+ },
+ {
+  "op": "flatten",
+  "x": 165.6,
+  "z": 208.78,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 13.715
+ },
+ {
+  "op": "flatten",
+  "x": 165.96,
+  "z": 207.85,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 13.502
+ },
+ {
+  "op": "flatten",
+  "x": 166.31,
+  "z": 206.91,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 13.289
+ },
+ {
+  "op": "flatten",
+  "x": 166.67,
+  "z": 205.98,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 13.076
+ },
+ {
+  "op": "flatten",
+  "x": 167.02,
+  "z": 205.04,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 12.863
+ },
+ {
+  "op": "flatten",
+  "x": 167.38,
+  "z": 204.11,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 12.65
+ },
+ {
+  "op": "flatten",
+  "x": 167.73,
+  "z": 203.17,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 12.437
+ },
+ {
+  "op": "flatten",
+  "x": 168.09,
+  "z": 202.24,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 12.224
+ },
+ {
+  "op": "flatten",
+  "x": 168.44,
+  "z": 201.31,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 12.224
+ },
+ {
+  "op": "flatten",
+  "x": 151.75,
+  "z": 245.24,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.51
+ },
+ {
+  "op": "flatten",
+  "x": 151.4,
+  "z": 246.18,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.51
+ },
+ {
+  "op": "flatten",
+  "x": 151.04,
+  "z": 247.11,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.78
+ },
+ {
+  "op": "flatten",
+  "x": 150.69,
+  "z": 248.05,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.78
+ },
+ {
+  "op": "flatten",
+  "x": 150.33,
+  "z": 248.98,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.78
+ },
+ {
+  "op": "flatten",
+  "x": 149.98,
+  "z": 249.92,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.737
+ },
+ {
+  "op": "flatten",
+  "x": 149.62,
+  "z": 250.85,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.694
+ },
+ {
+  "op": "flatten",
+  "x": 149.27,
+  "z": 251.79,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.65
+ },
+ {
+  "op": "flatten",
+  "x": 148.91,
+  "z": 252.72,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.607
+ },
+ {
+  "op": "flatten",
+  "x": 148.56,
+  "z": 253.66,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.564
+ },
+ {
+  "op": "flatten",
+  "x": 148.2,
+  "z": 254.59,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.521
+ },
+ {
+  "op": "flatten",
+  "x": 147.85,
+  "z": 255.53,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.477
+ },
+ {
+  "op": "flatten",
+  "x": 147.49,
+  "z": 256.46,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.434
+ },
+ {
+  "op": "flatten",
+  "x": 147.14,
+  "z": 257.39,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.391
+ },
+ {
+  "op": "flatten",
+  "x": 146.78,
+  "z": 258.33,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.348
+ },
+ {
+  "op": "flatten",
+  "x": 146.43,
+  "z": 259.26,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.305
+ },
+ {
+  "op": "flatten",
+  "x": 146.07,
+  "z": 260.2,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.261
+ },
+ {
+  "op": "flatten",
+  "x": 145.72,
+  "z": 261.13,
+  "radius": 4.5,
+  "falloff": 2.0,
+  "height": 14.261
+ },
+ {
+  "op": "paint",
+  "x": 149.45,
+  "z": 251.32,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 148.98,
+  "z": 252.61,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 148.58,
+  "z": 253.87,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 148.22,
+  "z": 255.12,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.93,
+  "z": 256.35,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.69,
+  "z": 257.56,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.5,
+  "z": 258.75,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.36,
+  "z": 259.93,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.27,
+  "z": 261.09,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.22,
+  "z": 262.23,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.23,
+  "z": 263.36,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.28,
+  "z": 264.47,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.37,
+  "z": 265.57,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.51,
+  "z": 266.66,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.68,
+  "z": 267.74,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 147.9,
+  "z": 268.8,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 148.15,
+  "z": 269.86,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 148.45,
+  "z": 270.9,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 148.77,
+  "z": 271.94,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 149.14,
+  "z": 272.96,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 149.53,
+  "z": 273.98,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 149.96,
+  "z": 275.0,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 150.42,
+  "z": 276.0,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 150.9,
+  "z": 277.0,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 151.41,
+  "z": 278.0,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 151.95,
+  "z": 278.99,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 152.52,
+  "z": 279.98,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 153.11,
+  "z": 280.97,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 153.72,
+  "z": 281.95,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 154.35,
+  "z": 282.94,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 155.0,
+  "z": 283.92,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 155.67,
+  "z": 284.9,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 156.35,
+  "z": 285.89,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 157.05,
+  "z": 286.87,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 157.77,
+  "z": 287.86,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 158.49,
+  "z": 288.85,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 159.23,
+  "z": 289.85,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 159.98,
+  "z": 290.85,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 160.74,
+  "z": 291.86,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 161.5,
+  "z": 292.87,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 162.27,
+  "z": 293.89,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 163.04,
+  "z": 294.91,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 163.82,
+  "z": 295.95,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 164.6,
+  "z": 296.99,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 165.38,
+  "z": 298.05,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 166.16,
+  "z": 299.11,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 166.93,
+  "z": 300.19,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 167.7,
+  "z": 301.27,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 168.47,
+  "z": 302.37,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 169.23,
+  "z": 303.49,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 169.99,
+  "z": 304.61,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 170.73,
+  "z": 305.76,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 171.46,
+  "z": 306.91,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 172.18,
+  "z": 308.09,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 172.89,
+  "z": 309.28,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 164.72,
+  "z": 211.12,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 165.22,
+  "z": 209.82,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 165.75,
+  "z": 208.55,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 166.29,
+  "z": 207.31,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 166.84,
+  "z": 206.1,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 167.41,
+  "z": 204.93,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 167.99,
+  "z": 203.78,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 168.59,
+  "z": 202.66,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 169.21,
+  "z": 201.57,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 169.84,
+  "z": 200.51,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 170.48,
+  "z": 199.48,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 171.14,
+  "z": 198.47,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 171.82,
+  "z": 197.49,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 172.51,
+  "z": 196.53,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 173.22,
+  "z": 195.6,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 173.95,
+  "z": 194.7,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 174.69,
+  "z": 193.82,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 175.44,
+  "z": 192.96,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 176.21,
+  "z": 192.12,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 177.0,
+  "z": 191.3,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 177.81,
+  "z": 190.51,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 178.63,
+  "z": 189.74,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 179.46,
+  "z": 188.98,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 180.31,
+  "z": 188.25,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 181.18,
+  "z": 187.53,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 182.07,
+  "z": 186.84,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 182.97,
+  "z": 186.16,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 183.89,
+  "z": 185.49,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 184.82,
+  "z": 184.85,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 185.77,
+  "z": 184.21,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 186.74,
+  "z": 183.6,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 187.72,
+  "z": 183.0,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 188.72,
+  "z": 182.41,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 189.74,
+  "z": 181.83,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 190.78,
+  "z": 181.27,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 191.83,
+  "z": 180.72,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 192.9,
+  "z": 180.18,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 193.98,
+  "z": 179.65,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 195.08,
+  "z": 179.13,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 196.2,
+  "z": 178.62,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 197.34,
+  "z": 178.12,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 198.5,
+  "z": 177.62,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 199.67,
+  "z": 177.14,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 200.86,
+  "z": 176.66,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 202.06,
+  "z": 176.19,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 203.29,
+  "z": 175.72,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 204.53,
+  "z": 175.26,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 205.79,
+  "z": 174.8,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 207.06,
+  "z": 174.35,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 208.36,
+  "z": 173.89,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 209.67,
+  "z": 173.45,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ },
+ {
+  "op": "paint",
+  "x": 211.0,
+  "z": 173.0,
+  "radius": 2.6,
+  "falloff": 1.2,
+  "texture": "dirt"
+ }
+]

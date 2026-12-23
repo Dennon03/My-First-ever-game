@@ -10,7 +10,6 @@ def build():
     mass(x0, y0, x1, y1, H, siding)
     band(x0, y0, x1, y1, H - 1.2, 0.8, 0.05, blue)
     roof_units(x0, y0, x1, y1, H, 4, seed=141)
-    sign("platte_logistics", 8, y0 - 0.02, 7.6, w=16, h=2.0, depth=0.08)
     # Truck docks: raised doors with bumpers and seals, a dock apron below.
     for x in range(int(x0) + 16, int(x1) - 2, 6):
         box("Details", x - 1.8, y0 - 0.12, 1.2, x + 1.8, y0, 5.2, M("metal_dark"), sides={"-y": M("garage_door")})

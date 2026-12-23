@@ -142,7 +142,7 @@ position = Vector3(185, 12.95, 330)
 rotation = Vector3(0, -2.6127, 0)
 
 [node name="RiverBridge" parent="." instance=ExtResource("7_bridge")]
-position = Vector3(134.586, 15.2, 211.873)
-rotation = Vector3(0, -0.7101, 0)
+position = Vector3(157.081, 14.81, 231.22)
+rotation = Vector3(0, -0.363, 0)
 
 [node name="Streets" parent="." instance=ExtResource("8_streets")]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/player.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/characters/salvage_bot/salvage_bot.glb" id="2"]
 [ext_resource type="Script" path="res://scripts/player_interact.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/salvage/salvage_tool.gd" id="4"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.32
@@ -35,3 +36,6 @@ far = 3000.0
 
 [node name="Interactor" type="Node" parent="."]
 script = ExtResource("3")
+
+[node name="SalvageTool" type="Node" parent="."]
+script = ExtResource("4")

@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -251,17 +246,6 @@
      "index": 32
     }
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/summit_hardware",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 33
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -434,37 +418,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 64,
-      "NORMAL": 65,
-      "TEXCOORD_0": 66
-     },
-     "indices": 11,
-     "material": 12
-    },
-    {
-     "attributes": {
-      "POSITION": 67,
-      "NORMAL": 68,
-      "TEXCOORD_0": 69
-     },
-     "indices": 39,
-     "material": 3
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 70,
-      "NORMAL": 71
+      "POSITION": 64,
+      "NORMAL": 65
      },
-     "indices": 72
+     "indices": 66
     }
    ]
   }
@@ -601,10 +562,6 @@
   {
    "sampler": 0,
    "source": 17
-  },
-  {
-   "sampler": 0,
-   "source": 18
   }
  ],
  "images": [
@@ -697,11 +654,6 @@
    "mimeType": "image/png",
    "name": "garage_door_rm",
    "uri": "../textures/garage_door_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "summit_hardware",
-   "uri": "../textures/signs/summit_hardware.png"
   }
  ],
  "accessors": [
@@ -1262,62 +1214,6 @@
   {
    "bufferView": 64,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    9,
-    7.199999809265137,
-    22.18000030517578
-   ],
-   "min": [
-    -9,
-    4.800000190734863,
-    22.18000030517578
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 65,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 66,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 67,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    9,
-    7.199999809265137,
-    22.18000030517578
-   ],
-   "min": [
-    -9,
-    4.800000190734863,
-    22
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 68,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 69,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 70,
-   "componentType": 5126,
    "count": 504,
    "max": [
     39.68000030517578,
@@ -1332,13 +1228,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 71,
+   "bufferView": 65,
    "componentType": 5126,
    "count": 504,
    "type": "VEC3"
   },
   {
-   "bufferView": 72,
+   "bufferView": 66,
    "componentType": 5123,
    "count": 756,
    "type": "SCALAR"
@@ -1731,56 +1627,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 6048,
    "byteOffset": 92612,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 92660,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 92708,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 92740,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 92980,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 93220,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 6048,
-   "byteOffset": 93380,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 6048,
-   "byteOffset": 99428,
+   "byteOffset": 98660,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 1512,
-   "byteOffset": 105476,
+   "byteOffset": 104708,
    "target": 34963
   }
  ],
@@ -1792,7 +1652,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 106988,
+   "byteLength": 106220,
    "uri": "hardware_store.bin"
   }
  ]

@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -186,28 +181,6 @@
     "metallicFactor": 0.30000001192092896,
     "roughnessFactor": 0.05000000074505806
    }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/corner_drug",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 20
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/pharmacy",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 21
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
   }
  ],
  "meshes": [
@@ -353,46 +326,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 53,
-      "NORMAL": 54,
-      "TEXCOORD_0": 55
-     },
-     "indices": 37,
-     "material": 9
-    },
-    {
-     "attributes": {
-      "POSITION": 56,
-      "NORMAL": 57,
-      "TEXCOORD_0": 58
-     },
-     "indices": 59,
-     "material": 6
-    },
-    {
-     "attributes": {
-      "POSITION": 60,
-      "NORMAL": 61,
-      "TEXCOORD_0": 62
-     },
-     "indices": 37,
-     "material": 10
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 63,
-      "NORMAL": 64
+      "POSITION": 53,
+      "NORMAL": 54
      },
-     "indices": 65
+     "indices": 55
     }
    ]
   }
@@ -477,14 +418,6 @@
   {
    "sampler": 0,
    "source": 10
-  },
-  {
-   "sampler": 0,
-   "source": 14
-  },
-  {
-   "sampler": 0,
-   "source": 15
   }
  ],
  "images": [
@@ -557,16 +490,6 @@
    "mimeType": "image/png",
    "name": "storefront_rm",
    "uri": "../textures/storefront_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "corner_drug",
-   "uri": "../textures/signs/corner_drug.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "pharmacy",
-   "uri": "../textures/signs/pharmacy.png"
   }
  ],
  "accessors": [
@@ -1031,96 +954,6 @@
   {
    "bufferView": 53,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    -7.5,
-    8,
-    13.180000305175781
-   ],
-   "min": [
-    -15.5,
-    6.599999904632568,
-    13.180000305175781
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 54,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 55,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 56,
-   "componentType": 5126,
-   "count": 40,
-   "max": [
-    -7.5,
-    8,
-    13.180000305175781
-   ],
-   "min": [
-    -16.18000030517578,
-    6.599999904632568,
-    5.5
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 57,
-   "componentType": 5126,
-   "count": 40,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 58,
-   "componentType": 5126,
-   "count": 40,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 59,
-   "componentType": 5123,
-   "count": 60,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 60,
-   "componentType": 5126,
-   "count": 4,
-   "max": [
-    -16.18000030517578,
-    7.800000190734863,
-    11.5
-   ],
-   "min": [
-    -16.18000030517578,
-    6.800000190734863,
-    5.5
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 61,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 62,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 63,
-   "componentType": 5126,
    "count": 96,
    "max": [
     21.780000686645508,
@@ -1135,13 +968,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 64,
+   "bufferView": 54,
    "componentType": 5126,
    "count": 96,
    "type": "VEC3"
   },
   {
-   "bufferView": 65,
+   "bufferView": 55,
    "componentType": 5123,
    "count": 144,
    "type": "SCALAR"
@@ -1468,80 +1301,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 1152,
    "byteOffset": 24132,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 24180,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 24228,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 480,
-   "byteOffset": 24260,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 480,
-   "byteOffset": 24740,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 320,
-   "byteOffset": 25220,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 120,
-   "byteOffset": 25540,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 25660,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 25708,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 25756,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 1152,
-   "byteOffset": 25788,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 1152,
-   "byteOffset": 26940,
+   "byteOffset": 25284,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 288,
-   "byteOffset": 28092,
+   "byteOffset": 26436,
    "target": 34963
   }
  ],
@@ -1553,7 +1326,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 28380,
+   "byteLength": 26724,
    "uri": "pharmacy.bin"
   }
  ]

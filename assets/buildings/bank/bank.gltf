@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -31,10 +30,6 @@
   },
   {
    "mesh": 3,
-   "name": "Signs"
-  },
-  {
-   "mesh": 4,
    "name": "Collision-colonly"
   }
  ],
@@ -156,17 +151,6 @@
     "metallicRoughnessTexture": {
      "index": 14
     }
-   }
-  },
-  {
-   "doubleSided": true,
-   "name": "signs/front_range_bank",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 15
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
    }
   }
  ],
@@ -295,37 +279,14 @@
    ]
   },
   {
-   "name": "Signs",
-   "primitives": [
-    {
-     "attributes": {
-      "POSITION": 46,
-      "NORMAL": 47,
-      "TEXCOORD_0": 48
-     },
-     "indices": 7,
-     "material": 7
-    },
-    {
-     "attributes": {
-      "POSITION": 49,
-      "NORMAL": 50,
-      "TEXCOORD_0": 51
-     },
-     "indices": 27,
-     "material": 4
-    }
-   ]
-  },
-  {
    "name": "Collision",
    "primitives": [
     {
      "attributes": {
-      "POSITION": 52,
-      "NORMAL": 53
+      "POSITION": 46,
+      "NORMAL": 47
      },
-     "indices": 54
+     "indices": 48
     }
    ]
   }
@@ -390,10 +351,6 @@
   {
    "sampler": 0,
    "source": 8
-  },
-  {
-   "sampler": 0,
-   "source": 9
   }
  ],
  "images": [
@@ -441,11 +398,6 @@
    "mimeType": "image/png",
    "name": "painted_metal_rm",
    "uri": "../textures/painted_metal_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "front_range_bank",
-   "uri": "../textures/signs/front_range_bank.png"
   }
  ],
  "accessors": [
@@ -848,62 +800,6 @@
   {
    "bufferView": 46,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    5,
-    7.5,
-    13.550000190734863
-   ],
-   "min": [
-    -5,
-    6.699999809265137,
-    13.550000190734863
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 47,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 48,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 49,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    5,
-    7.5,
-    13.550000190734863
-   ],
-   "min": [
-    -5,
-    6.699999809265137,
-    13.5
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 50,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 51,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 52,
-   "componentType": 5126,
    "count": 312,
    "max": [
     20.780000686645508,
@@ -918,13 +814,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 53,
+   "bufferView": 47,
    "componentType": 5126,
    "count": 312,
    "type": "VEC3"
   },
   {
-   "bufferView": 54,
+   "bufferView": 48,
    "componentType": 5123,
    "count": 468,
    "type": "SCALAR"
@@ -1209,56 +1105,20 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 3744,
    "byteOffset": 52104,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 52152,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 52200,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 52232,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 52472,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 52712,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 3744,
-   "byteOffset": 52872,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 3744,
-   "byteOffset": 56616,
+   "byteOffset": 55848,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 936,
-   "byteOffset": 60360,
+   "byteOffset": 59592,
    "target": 34963
   }
  ],
@@ -1270,7 +1130,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 61296,
+   "byteLength": 60528,
    "uri": "bank.bin"
   }
  ]

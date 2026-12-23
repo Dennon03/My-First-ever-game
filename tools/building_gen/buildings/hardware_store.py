@@ -18,7 +18,6 @@ def build():
         collider(cx - 5, y0 - 2, -1, cx + 5, y0, 11.5)
         box("Details", cx - 3.5, y0 - 2.12, 0, cx + 3.5, y0 - 2, 4.0, M("metal_dark"), sides={"-y": M("storefront")})
         box("Details", cx - 5.2, y0 - 2.2, 9.8, cx + 5.2, y0 + 0.1, 10.6, orange, bottom=True)
-    sign("summit_hardware", 0, y0, 6.0, w=18, h=2.4)
     flat_canopy(-11, y0 - 3.5, 11, y0, 3.8, 0.4, orange, posts=[(x, y0 - 3.2) for x in (-10, -3.5, 3.5, 10)])
     # Garden centre: fenced yard on the west side with a shade roof.
     gx0, gx1, gy0, gy1 = x0 - 14, x0, y0 + 4, y1 - 8

@@ -1,6 +1,7 @@
 ## Exports the live terrain (with all hand edits) to raw maps for planning tools.
-##   Godot_console.exe --headless --path . --script res://tools/world_gen/export_maps.gd -- --out=<dir>
+##   Godot_console.exe --headless --path . --script res://tools/world_gen/export_maps.gd -- --out=<dir> [--data=<res dir>]
 ## Default <dir>: tools/city_gen/out/maps (what plan_city.py reads).
+## --data reads another terrain_data folder instead (e.g. a backup, to restore from).
 ## Writes height.f32 (float32) and texture.u8 (base texture id, overlay id, blend 0-255),
 ## both <size> x <size> row-major (z rows, x columns), plus info.json with the origin.
 extends SceneTree
@@ -15,16 +16,19 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var out := ""
+	var data_dir := WORLD + "terrain_data"
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out = a.trim_prefix("--out=")
+		elif a.begins_with("--data="):
+			data_dir = a.trim_prefix("--data=")
 	if out == "":
 		out = ProjectSettings.globalize_path("res://tools/city_gen/out/maps")
 	var terrain := Terrain3D.new()
 	terrain.assets = load(ASSETS)
 	root.add_child(terrain)
 	await process_frame
-	terrain.data_directory = WORLD + "terrain_data"
+	terrain.data_directory = data_dir
 	var data := terrain.data
 	var size := 1280
 	var half := size / 2

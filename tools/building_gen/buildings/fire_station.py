@@ -24,7 +24,6 @@ def build():
         box("Details", x - 0.9, y0 - 0.08, 1.0, x + 0.9, y0, 3.6, M("metal_white"), sides={"-y": M("glass")})
     for x in range(int(x0) + 3, int(x1), 4):       # second floor windows
         box("Details", x - 0.8, y0 - 0.08, 5.8, x + 0.8, y0, 7.8, M("metal_white"), sides={"-y": M("glass")})
-    sign("fire_station", -4.5, y0 - 0.2, 5.2 + 0.0, w=9, h=0.9, depth=0.05)
     # Hose tower at the back corner.
     mass(x1 - 6, y1 - 6, x1, y1, 16, brick)
     cornice(x1 - 6, y1 - 6, x1, y1, 16, 0.3, 0.5, stone)

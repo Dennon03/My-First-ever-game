@@ -10,7 +10,6 @@ def build():
     mass(x0, y0, x1, y1, H, block)
     box("Walls", x0, y0 - 0.3, H - 0.4, x1, y0 + 0.1, H + 1.4, blue, M("metal_dark"), bottom=True)
     collider(x0, y0 - 0.3, H - 0.4, x1, y0 + 0.1, H + 1.4)
-    sign("auto_repair", 2, y0 - 0.3, H + 0.5, w=13, h=1.3, depth=0.06)
     roof_units(x0, y0, x1, y1, H, 2, seed=151)
     # Service bays.
     for x in (-8, -2.5, 3):

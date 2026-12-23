@@ -36,7 +36,6 @@ def build():
         box("Walls", a, y0, G, b, y1, top, upper, M("roof"), fit_from=G)
         collider(a, y0, -1, b, y1, top)
         # Sign band, awning, cornice and parapet; heights vary so the row reads as separate buildings.
-        sign(name, (a + b) / 2, y0, G - 0.25 + 0.0, w=min(w * 0.55, 5.5), h=0.7, depth=0.12)
         if awn:
             awning(a + 0.8, b - 0.8, y0, G - 0.65, 1.5, 0.6, mat(awn))
         ph = 0.9 + (i % 3) * 0.45

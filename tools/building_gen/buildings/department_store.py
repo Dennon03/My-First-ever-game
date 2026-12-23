@@ -32,7 +32,6 @@ def build():
     box("Details", -7, y0 - 0.1, 0, 7, y0 + 0.05, 5.2, M("metal_dark"), sides={"-y": M("storefront")})
     cyl("Details", 0, y0 - 1.2, 0, 3.0, 1.3, M("glass"), 16, M("metal_dark"))
     flat_canopy(-8, y0 - 4.5, 8, y0, 5.4, 0.6, M("metal_dark"), posts=[(-7.5, y0 - 4.2), (7.5, y0 - 4.2)])
-    sign("halversons", 0, y0 - 0.2, 9.5, w=16, h=2.8)
     # Service yard at the back.
     for x in (-10, -4):
         box("Details", x - 2, y1, 0, x + 2, y1 + 0.1, 4.5, M("metal_dark"), sides={"+y": M("garage_door")})

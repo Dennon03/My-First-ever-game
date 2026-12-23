@@ -28,7 +28,6 @@ def build():
         collider(x - 0.45, py0 + 0.35, 0.7, x + 0.45, py0 + 1.25, 6.6)
     box("Details", -9, py0, 6.6, 9, y0, 7.6, M("concrete_plain"), bottom=True)
     extrude("Details", [(-9.2, 7.6), (9.2, 7.6), (0, 9.4)], "y", py0, y0, M("concrete_plain"))
-    sign("front_range_bank", 0, py0, 7.1, w=10, h=0.8, depth=0.05)
     door(0, y0, 2.4, 3.6)
     # Drive-through canopy over two lanes on the east side.
     flat_canopy(x1, -6, x1 + 9, 6, 4.2, 0.5, stone, posts=[(x1 + 4.5, -5.5), (x1 + 8.6, -5.5), (x1 + 4.5, 5.5), (x1 + 8.6, 5.5)])

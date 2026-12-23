@@ -10,11 +10,10 @@ hinged at the sill: its top falls outward and it lands on the apron as a ramp. T
 script builds the opening, the steel frame it seals against, the winch housings that
 lower it and the apron it lands on; Godot animates it (scripts/base/bay_door.gd).
 
-Inside: the charging dock (where the bot spawns), a lit display unit on the back wall
-for trinkets, a workbench with the upgrade terminal, racking, an overhead crane, the
-air duct and high-bay lights.
+Inside: the charging dock (where the bot spawns), a workbench with the upgrade
+terminal, racking, an overhead crane, the air duct and high-bay lights.
 
-Godot places the spawn point, the shelf slots, the door and its panels
+Godot places the spawn point, the door and its panels
 (worlds/colorado/home_base.tscn): if those move here, move them there too.
 Blender (x, y, z) = Godot (x, z, -y).
 """
@@ -72,6 +71,26 @@ def pipe_y(group, x, z, y0, y1, r, m, seg=10):
             "y", y0, y1, m)
 
 
+def tube(group, pts, r, m, seg=8):
+    """Round cable through a list of 3D points (a polyline), with a ball at each bend."""
+    from mathutils import Vector
+    for p, q in zip(pts, pts[1:]):
+        p, q = Vector(p), Vector(q)
+        ax = (q - p).normalized()
+        u = ax.cross(Vector((0, 0, 1)) if abs(ax.z) < 0.9 else Vector((1, 0, 0))).normalized()
+        v = ax.cross(u)
+        ring = [[c + (u * math.cos(a) + v * math.sin(a)) * r for a in [i * 2 * math.pi / seg for i in range(seg)]]
+                for c in (p, q)]
+        for i in range(seg):
+            j = (i + 1) % seg
+            quad = [ring[0][i], ring[0][j], ring[1][j], ring[1][i]]
+            n = (quad[1] - quad[0]).cross(quad[2] - quad[1])
+            out = (quad[0] + quad[2]) / 2 - (p + q) / 2
+            face(group, [tuple(c) for c in (quad if n.dot(out) > 0 else quad[::-1])], m)
+    for c in pts[1:-1]:
+        cyl(group, c[0], c[1], c[2] - r, c[2] + r, r * 1.05, m, seg)
+
+
 def lamp_face(group, x0, y0, x1, y1, z):
     """Downward-facing emissive panel."""
     face(group, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)][::-1], M("light"))
@@ -94,7 +113,6 @@ def build():
     glow = mat(None, (0.3, 1.0, 0.55), emit=(0.3, 1.0, 0.55), name="charge_glow")
     screen = mat(None, (0.08, 0.45, 0.38), emit=(0.05, 0.35, 0.3), name="terminal_screen")
     amber = mat(None, (1.0, 0.55, 0.05), rough=0.3, name="amber_lens")
-    led = mat(None, (0.9, 0.95, 1.0), emit=(0.85, 0.92, 1.0), name="led_strip")
 
     xi0, xi1, yi0, yi1 = -X + WT, X - WT, Y0 + WT, Y1 - WT       # inside faces
 
@@ -238,10 +256,6 @@ def build():
         a, b = sorted((s * 2.6, s * 3.8))
         box("Details", a, JF - 0.55, DH + 0.45, b, JF, DH + 1.15, dark)
         cyl("Details", s * 3.75, JF - 0.28, DH + 0.45, DH + 0.5, 0.05, galv, 8)
-    sign("depot_07", 0, Y0 - 0.02, RZ + 0.2, w=6.4, h=0.89, depth=0.08)
-    sign("bay_07", 6.0, Y0, FLOOR + 3.9, depth=0.03)
-    sign("toxic_exterior", -6.2, Y0, LOW + 0.6, w=4.6, h=0.41, depth=0.03)
-    sign("blast_door", 6.25, Y0, 0.6, w=3.6, h=0.45, depth=0.03)
     # Floodlights on the frame, looking down at the apron.
     for x in (-2.2, 2.2):
         box("Details", x - 0.35, JF - 0.45, DH + 1.2, x + 0.35, JF, DH + 1.45, dark)
@@ -286,32 +300,40 @@ def build():
     # Conduit from the pedestal into the podium.
     box("Details", px - 0.06, py + 0.15, 0.0, px + 0.06, Y0, 0.1, galv)
 
-    # --- side plant: air scrubber bank (left), generator container (right) ----
-    sx = -X - 1.9
+    # --- side plant: generator (left, behind the charging bay), air scrubbers (right) --
+    sx = X + 1.9
     box("Details", sx - 1.2, -5.5, 0.0, sx + 1.2, 3.5, 0.3, steel, conc_p)     # skid
-    for i, cy in enumerate((-4.2, -1.5, 1.2)):
-        cyl("Details", sx, cy, 0.3, 3.6, 0.85, galv, 20)
-        cyl("Details", sx, cy, 3.6, 3.9, 0.55, steel, 20)
+    for i, py_ in enumerate((-4.2, -1.5, 1.2)):
+        cyl("Details", sx, py_, 0.3, 3.6, 0.85, galv, 20)
+        cyl("Details", sx, py_, 3.6, 3.9, 0.55, steel, 20)
         for z in (1.0, 2.2, 3.3):
-            cyl("Details", sx, cy, z, z + 0.08, 0.88, steel, 20)
-        pipe_x("Details", cy, 3.2, sx + 0.8, -X, 0.16, rust)
-        box("Details", sx - 0.5, cy - 0.87, 1.4, sx + 0.1, cy - 0.85, 1.9, mat("painted_metal", (0.8, 0.8, 0.78), name="label_plate"))
+            cyl("Details", sx, py_, z, z + 0.08, 0.88, steel, 20)
+        pipe_x("Details", py_, 3.2, X, sx - 0.8, 0.16, rust)
+        box("Details", sx - 0.1, py_ - 0.87, 1.4, sx + 0.5, py_ - 0.85, 1.9, mat("painted_metal", (0.8, 0.8, 0.78), name="label_plate"))
     pipe_y("Details", sx, 4.05, -4.2, 1.2, 0.2, steel)
     collider(sx - 1.2, -5.5, 0, sx + 1.2, 3.5, 3.9)
-    # Generator in a shipping container, exhaust and radiator.
-    gx0, gx1, gy0, gy1 = X + 0.8, X + 3.3, -1.0, 5.1
+    # Diesel generator in a shipping container: radiator on the far side, exhaust stack
+    # (Godot puts smoke on it), a junction box and the power cable into the wall.
+    gx0, gx1, gy0, gy1 = -X - 3.3, -X - 0.8, -1.0, 5.1
     box("Details", gx0, gy0, 0.0, gx1, gy1, 2.6, mat("metal_siding", (0.32, 0.42, 0.36), name="container"),
         sides={"top": steel})
     for cx_ in (gx0, gx1):
         for cy_ in (gy0, gy1):
             box("Details", cx_ - 0.08, cy_ - 0.08, 0.0, cx_ + 0.08, cy_ + 0.08, 2.62, dark)
-    box("Details", gx1, gy0 + 0.6, 0.6, gx1 + 0.04, gy0 + 2.4, 2.1, dark)          # radiator grille
+    box("Details", gx0 - 0.04, gy0 + 0.6, 0.6, gx0, gy0 + 2.4, 2.1, dark)          # radiator grille
     for k in range(8):
-        box("Details", gx1 + 0.04, gy0 + 0.6, 0.7 + k * 0.18, gx1 + 0.08, gy0 + 2.4, 0.74 + k * 0.18, steel, bottom=True)
+        box("Details", gx0 - 0.08, gy0 + 0.6, 0.7 + k * 0.18, gx0 - 0.04, gy0 + 2.4, 0.74 + k * 0.18, steel, bottom=True)
     cyl("Details", gx0 + 1.2, gy1 - 0.8, 2.6, 4.6, 0.14, rust, 10)
     cyl("Details", gx0 + 1.2, gy1 - 0.8, 4.6, 4.7, 0.18, dark, 10)
     collider(gx0, gy0, 0, gx1, gy1, 2.6)
-    box("Details", X, 1.5, 0.4, gx0, 1.8, 0.6, dark)                               # power feed
+    # Junction box on the container with a "running" lamp, cable across to the wall gland.
+    PY = 3.9                                                         # cable line (Blender y)
+    box("Details", gx1, PY - 0.3, 1.0, gx1 + 0.18, PY + 0.3, 1.6, yel)
+    box("Details", gx1 + 0.18, PY + 0.12, 1.42, gx1 + 0.2, PY + 0.22, 1.52,
+        mat(None, (0.3, 1.0, 0.45), emit=(0.3, 1.0, 0.45), name="run_lamp"))
+    box("Details", -X - 0.16, PY - 0.16, FLOOR + 0.35, -X, PY + 0.16, FLOOR + 0.65, dark)    # wall gland
+    tube("Details", [(gx1 + 0.18, PY, 1.1), (gx1 + 0.3, PY, 0.95), (-X - 0.45, PY, 1.15),
+                     (-X - 0.3, PY, FLOOR + 0.5), (-X - 0.16, PY, FLOOR + 0.5)], 0.045, rubber)
 
     # Caged ladder up the back wall.
     lx0, lx1 = 4.6, 5.2
@@ -333,47 +355,73 @@ def build():
     collider(-11.0, -7.35, 0, -9.7, -6.0, 0.92)
 
     # --- inside -------------------------------------------------------------------
-    # Display unit for trinkets on the back wall: four boards, LED strips, a sign.
-    # Godot holds the slot markers at x = -2.25, -0.75, 0.75, 2.25 on the boards at
-    # FLOOR + 0.9, 1.6 and 2.3 (z = -7.2 in Godot).
-    sy0, sy1 = yi1 - 0.55, yi1 - 0.02
-    post = mat("painted_metal", (0.16, 0.18, 0.19), name="shelf_post")
-    board = mat("painted_metal", (0.55, 0.57, 0.58), name="shelf_board")
-    for sx_ in (-3.1, -1.5, 0.0, 1.5, 3.04):
-        for sy in (sy0, sy1 - 0.06):
-            box("Details", sx_, sy, FLOOR, sx_ + 0.06, sy + 0.06, FLOOR + 3.1, post)
-    for top in (0.4, 0.9, 1.6, 2.3, 3.0):
-        z = FLOOR + top
-        box("Details", -3.1, sy0, z - 0.04, 3.1, sy1, z, board, bottom=True)
-        box("Details", -3.1, sy0 - 0.03, z - 0.09, 3.1, sy0, z, yel, bottom=True)            # label lip
-        if top in (1.6, 2.3, 3.0):
-            box("Details", -3.0, sy0 + 0.1, z - 0.06, 3.0, sy0 + 0.14, z - 0.04, led, bottom=True)
-    box("Details", -3.1, sy1 - 0.02, FLOOR, 3.1, sy1, FLOOR + 3.1, mat("painted_metal", (0.3, 0.32, 0.33), name="shelf_back"))
-    collider(-3.1, sy0, FLOOR, 3.1, sy1, FLOOR + 3.1)
-    sign("items_of_interest", 0, yi1, FLOOR + 3.6, facing="+y", depth=0.04)
-    # Crates on the bottom board.
-    for cx_, w in ((-2.6, 0.7), (-1.0, 0.9), (1.9, 0.8)):
-        box("Details", cx_ - w / 2, sy0 + 0.05, FLOOR + 0.4, cx_ + w / 2, sy1 - 0.08, FLOOR + 0.82,
-            mat("painted_metal", (0.3, 0.38, 0.3), name="crate_green"))
-
-    # Charging dock (the bot spawns here): pad, gantry, cable, power cabinet.
-    cx, cy = -6.0, 1.5
-    box("Details", cx - 1.3, cy - 1.3, FLOOR, cx + 1.3, cy + 1.3, FLOOR + 0.008, chev)
-    box("Details", cx - 1.1, cy - 1.1, FLOOR, cx + 1.1, cy + 1.1, FLOOR + 0.012, dark)
-    cyl("Details", cx, cy, FLOOR, FLOOR + 0.05, 0.85, steel, 24, cap=tread)
-    cyl("Details", cx, cy, FLOOR, FLOOR + 0.06, 0.25, glow, 16)
-    sign("unit_dock", cx, cy + 1.45, FLOOR + 0.006, w=2.4, h=0.39, facing="-y", depth=0.0001)
-    for py in (cy - 1.2, cy + 1.2):
-        ibeam("Details", cx - 1.3, py, FLOOR, FLOOR + 3.4, 0.2, 0.2, yel)
-        collider(cx - 1.4, py - 0.1, FLOOR, cx - 1.2, py + 0.1, FLOOR + 3.4)
-    box("Details", cx - 1.4, cy - 1.3, FLOOR + 3.4, cx + 0.4, cy + 1.3, FLOOR + 3.65, yel, bottom=True)
-    box("Details", cx - 0.15, cy - 0.2, FLOOR + 3.0, cx + 0.15, cy + 0.2, FLOOR + 3.4, dark)     # charger head
-    cyl("Details", cx, cy, FLOOR + 2.75, FLOOR + 3.0, 0.14, glow, 10)
-    box("Details", xi0, cy - 0.7, FLOOR, xi0 + 0.5, cy + 0.7, FLOOR + 2.1, steel,
-        sides={"+x": mat("painted_metal", (0.32, 0.36, 0.38), name="cabinet")})
-    box("Details", xi0 + 0.5, cy - 0.4, FLOOR + 1.6, xi0 + 0.52, cy + 0.4, FLOOR + 1.75, dark, sides={"+x": glow})
-    collider(xi0, cy - 0.7, FLOOR, xi0 + 0.5, cy + 0.7, FLOOR + 2.1)
-    box("Details", xi0, cy - 0.06, FLOOR + 2.1, cx - 1.3, cy + 0.06, FLOOR + 2.2, dark)        # cable
+    # Charging bay against the left wall (the bot spawns here, nosed in for the night):
+    # two power towers, a back panel holding the status screen (Godot draws the screen,
+    # scripts/base/charging_station.gd), a header with a work light, and in front of it
+    # a square standing pad with a charging pad under each foot. Power comes by cord from a wall
+    # socket fed by the generator outside.
+    cy = 1.5                                   # bay centre line (Blender y)
+    bx = xi0 + 0.2                             # front of the back panel
+    cab = mat("painted_metal", (0.30, 0.34, 0.36), name="cabinet")
+    trim = mat("painted_metal", (0.12, 0.13, 0.14), name="cabinet_trim")
+    box("Details", xi0, cy - 1.6, FLOOR, bx, cy + 1.6, FLOOR + 3.4, trim)               # back panel
+    collider(xi0, cy - 1.6, FLOOR, bx, cy + 1.6, FLOOR + 3.4)
+    for s in (-1, 1):
+        t0, t1 = sorted((cy + s * 1.0, cy + s * 1.6))
+        box("Details", bx, t0, FLOOR, xi0 + 0.95, t1, FLOOR + 2.9, cab)                   # power tower
+        collider(bx, t0, FLOOR, xi0 + 0.95, t1, FLOOR + 2.9)
+        face_y = cy + s * 1.0                                                              # inner face
+        a, b = sorted((face_y, face_y - s * 0.02))
+        box("Details", bx + 0.1, a, FLOOR + 0.3, xi0 + 0.85, b, FLOOR + 2.6, trim)         # inner bezel
+        a, b = sorted((face_y - s * 0.02, face_y - s * 0.03))
+        box("Details", xi0 + 0.55, a, FLOOR + 0.5, xi0 + 0.62, b, FLOOR + 2.4, glow)       # light strip
+        # Front: breaker door with vents and a hazard plate at the bottom.
+        f = xi0 + 0.95
+        box("Details", f, t0 + 0.06, FLOOR + 0.9, f + 0.02, t1 - 0.06, FLOOR + 2.7, trim)
+        for k in range(6):
+            z = FLOOR + 1.9 + k * 0.12
+            box("Details", f + 0.02, t0 + 0.12, z, f + 0.04, t1 - 0.12, z + 0.04, cab, bottom=True)
+        box("Details", f, t0, FLOOR, f + 0.02, t1, FLOOR + 0.3, chev)
+        box("Details", f + 0.02, t0 + 0.2, FLOOR + 1.3, f + 0.05, t0 + 0.34, FLOOR + 1.6,
+            mat(None, (1.0, 0.75, 0.2), emit=(1.0, 0.6, 0.1), name="indicator_amber"))
+        # Heavy cables from the tower top into the wall conduit.
+        for k, dz in enumerate((0.0, 0.14)):
+            yy = cy + s * (1.3 + 0.12 * k)
+            box("Details", xi0, yy - 0.05, FLOOR + 2.9, xi0 + 0.1, yy + 0.05, RZ - 1.4, galv)
+    # Header over the bay with a downlight.
+    box("Details", xi0, cy - 1.6, FLOOR + 2.9, xi0 + 1.5, cy + 1.6, FLOOR + 3.4, cab, bottom=True)
+    box("Details", xi0 + 1.5, cy - 1.6, FLOOR + 2.9, xi0 + 1.52, cy + 1.6, FLOOR + 3.4, chev)
+    lamp_face("Details", xi0 + 0.5, cy - 0.8, xi0 + 1.4, cy + 0.8, FLOOR + 2.895)
+    collider(xi0, cy - 1.6, FLOOR + 2.9, xi0 + 1.5, cy + 1.6, FLOOR + 3.4)
+    # Screen bezel on the back panel (the screen itself is drawn by Godot).
+    box("Details", bx, cy - 0.85, FLOOR + 1.75, bx + 0.08, cy + 0.85, FLOOR + 2.75, trim)
+    box("Details", bx + 0.08, cy - 0.85, FLOOR + 1.68, bx + 0.12, cy + 0.85, FLOOR + 1.75, yel, bottom=True)
+    # Wall socket (fed through the wall from the generator outside) and the bay's power
+    # cord: out of the tower side, along the floor in a loose loop, up into the socket.
+    box("Details", xi0, PY - 0.22, FLOOR + 0.3, xi0 + 0.14, PY + 0.22, FLOOR + 0.75, yel)
+    box("Details", xi0 + 0.14, PY - 0.12, FLOOR + 0.38, xi0 + 0.26, PY + 0.12, FLOOR + 0.6, trim)      # plug
+    tube("Details", [(xi0 + 0.6, cy + 1.6, FLOOR + 0.35), (xi0 + 0.65, cy + 1.85, FLOOR + 0.06),
+                     (xi0 + 1.05, cy + 2.2, FLOOR + 0.06), (xi0 + 0.85, cy + 2.75, FLOOR + 0.06),
+                     (xi0 + 0.45, cy + 2.65, FLOOR + 0.06), (xi0 + 0.36, PY, FLOOR + 0.2),
+                     (xi0 + 0.26, PY, FLOOR + 0.49)], 0.04, rubber)
+    # Standing pad: a free-standing square plate in front of the station (not joined to
+    # it), hazard border, and a charging pad under each foot.
+    rx, R = xi0 + 2.1, 0.8                     # pad centre (the bot stands here), half size
+    box("Details", rx - R, cy - R, FLOOR, rx + R, cy + R, FLOOR + 0.03, steel, sides={"top": tread})
+    for q in ((rx - R, cy - R, rx + R, cy - R + 0.1), (rx - R, cy + R - 0.1, rx + R, cy + R),
+              (rx - R, cy - R + 0.1, rx - R + 0.1, cy + R - 0.1), (rx + R - 0.1, cy - R + 0.1, rx + R, cy + R - 0.1)):
+        box("Details", q[0], q[1], FLOOR + 0.03, q[2], q[3], FLOOR + 0.035, chev)
+    for s in (-1, 1):
+        # Charging pad under each foot: dark plate, glowing rim, three contact bars.
+        px0, px1 = rx - 0.25, rx + 0.25
+        a, b = sorted((cy + s * 0.05, cy + s * 0.31))
+        box("Details", px0, a, FLOOR + 0.03, px1, b, FLOOR + 0.045, trim)
+        for q in ((px0, a, px0 + 0.025, b), (px1 - 0.025, a, px1, b),
+                  (px0, a, px1, a + 0.025), (px0, b - 0.025, px1, b)):
+            box("Details", q[0], q[1], FLOOR + 0.045, q[2], q[3], FLOOR + 0.05, glow)
+        for k in range(3):
+            x = px0 + 0.1 + k * 0.13
+            box("Details", x, a + 0.05, FLOOR + 0.045, x + 0.05, b - 0.05, FLOOR + 0.052, galv)
 
     # Inside door control box next to the opening (lit in Godot).
     box("Details", -4.9, yi0, FLOOR + 0.9, -4.3, yi0 + 0.18, FLOOR + 1.7, yel)

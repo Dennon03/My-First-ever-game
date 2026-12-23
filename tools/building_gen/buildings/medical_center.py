@@ -23,12 +23,10 @@ def build():
     cornice(-9, my0 - 4, 3, my0, 9.0, 0.2, 0.4, M("metal_dark"))
     door(-3, my0 - 4.02, 3.0, 2.8)
     flat_canopy(-7, my0 - 8, 1, my0 - 4, 3.6, 0.4, M("metal_white"), posts=[(-6.6, my0 - 7.6), (0.6, my0 - 7.6)])
-    sign("medical_center", -3, my0 - 4.05, 7.6, w=11, h=1.1)
     # Emergency entrance on the east side of the wing, with ambulance canopy.
     ey = 10
     flat_canopy(wx1, ey - 6, wx1 + 9, ey + 6, 4.6, 0.6, mat("painted_metal", (0.75, 0.15, 0.15)),
                 posts=[(wx1 + 8.5, ey - 5.5), (wx1 + 8.5, ey + 5.5)])
-    sign("emergency", wx1 + 9, ey, 5.0, w=6, h=0.6, facing="+x", depth=0.1)
     door(wx1 + 0.02, ey, 3.0, 2.8, "+x")
     # Back doors and a generator.
     door(-15, my1, 1.2, 2.4, "+y")

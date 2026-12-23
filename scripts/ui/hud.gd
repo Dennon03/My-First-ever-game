@@ -1,18 +1,24 @@
-## On-screen text: an interaction prompt (bottom centre), short messages (top centre)
-## and a trinket counter (top left). Built in code; player_interact.gd creates it.
+## On-screen text: an interaction prompt (bottom centre), short messages (top centre),
+## money (top right) and the backpack gauge (bottom left). Built in code;
+## player_interact.gd creates it.
 extends CanvasLayer
+
+const BAR_W := 220.0
+const GREEN := Color(0.4, 1.0, 0.55)
+const RED := Color(1.0, 0.3, 0.2)
+const MONEY := Color(0.9, 1.0, 0.85)
 
 var _prompt: Label
 var _toast: Label
-var _counter: Label
 var _toast_time := 0.0
+var _money: Label
+var _money_shown := 0.0
+var _money_flash := 0.0
+var _pack_bar: ColorRect
+var _pack_label: Label
 
 
 func _ready() -> void:
-	_counter = _label(16, Color(0.95, 0.85, 0.55))
-	_counter.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_counter.position = Vector2(16, 12)
 	_prompt = _label(20, Color.WHITE)
 	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_prompt.offset_top = -90
@@ -25,8 +31,45 @@ func _ready() -> void:
 	_toast.offset_bottom = 120
 	_toast.offset_left = -500
 	_toast.offset_right = 500
-	BaseState.changed.connect(_update_counter)
-	_update_counter()
+
+	_money = _label(30, MONEY)
+	_money.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_money.offset_left = -300
+	_money.offset_right = -30
+	_money.offset_top = 20
+	_money.offset_bottom = 70
+
+	# Backpack gauge: a label above a bar, bottom left.
+	var box := Control.new()
+	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	box.offset_left = 30
+	box.offset_top = -78
+	box.offset_right = 30 + BAR_W
+	box.offset_bottom = -30
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(box)
+	_pack_label = _label(16, Color(0.85, 0.9, 0.85))
+	_pack_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_pack_label.reparent(box, false)
+	_pack_label.position = Vector2.ZERO
+	_pack_label.size = Vector2(BAR_W, 24)
+	var back := ColorRect.new()
+	back.color = Color(0, 0, 0, 0.55)
+	back.position = Vector2(0, 28)
+	back.size = Vector2(BAR_W, 14)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(back)
+	_pack_bar = ColorRect.new()
+	_pack_bar.position = Vector2(2, 30)
+	_pack_bar.size = Vector2(0, 10)
+	_pack_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(_pack_bar)
+
+	_money_shown = Salvage.money
+	Salvage.changed.connect(_refresh)
+	Salvage.money_earned.connect(func(_a): _money_flash = 1.0)
+	_refresh()
 
 
 func _label(size: int, color: Color) -> Label:
@@ -52,12 +95,20 @@ func toast(text: String, seconds := 4.0) -> void:
 	_toast_time = seconds
 
 
+func _refresh() -> void:
+	var k := float(Salvage.pack) / Salvage.PACK_CAPACITY
+	_pack_bar.size.x = (BAR_W - 4) * k
+	_pack_bar.color = GREEN.lerp(RED, smoothstep(0.6, 1.0, k))
+	_pack_label.text = "BACKPACK  %d / %d" % [Salvage.pack, Salvage.PACK_CAPACITY]
+
+
 func _process(delta: float) -> void:
 	if _toast_time > 0.0:
 		_toast_time -= delta
 		_toast.modulate.a = clampf(_toast_time / 0.6, 0.0, 1.0)
-
-
-func _update_counter() -> void:
-	_counter.text = "Depot 07 - Level %d\nCarrying: %d    Shelf: %d / %d" % [
-		BaseState.level, BaseState.carried.size(), BaseState.shelf.size(), BaseState.shelf_capacity()]
+	# Money counts up to the new total, with a green flash when it is earned.
+	var gap := absf(Salvage.money - _money_shown)
+	_money_shown = move_toward(_money_shown, Salvage.money, maxf(gap * 4.0, 8.0) * delta)
+	_money.text = "$ %d" % roundi(_money_shown)
+	_money_flash = maxf(_money_flash - delta, 0.0)
+	_money.add_theme_color_override("font_color", MONEY.lerp(Color(0.35, 1.0, 0.35), _money_flash))

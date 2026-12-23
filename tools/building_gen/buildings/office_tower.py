@@ -17,7 +17,6 @@ def build():
         box("Details", x - 0.6, y0, 0, x + 0.6, y0 + 1.2, lobby, stone)
         collider(x - 0.6, y0, 0, x + 0.6, y0 + 1.2, lobby)
     door(0, y0 + 2.95, 3.6, 3.0)
-    sign("summit_tower", 0, y0 - 0.02, lobby + 0.7, w=8, h=1.0, depth=0.1)
     band(x0, y0, x1, y1, lobby, 0.6, 0.25, stone)
     # Tower shaft: glass curtain wall on every side.
     top = lobby + 0.6 + (N - 2) * FL

@@ -11,8 +11,7 @@
     0,
     1,
     2,
-    3,
-    4
+    3
    ]
   }
  ],
@@ -27,14 +26,10 @@
   },
   {
    "mesh": 2,
-   "name": "Signs"
-  },
-  {
-   "mesh": 3,
    "name": "Roof"
   },
   {
-   "mesh": 4,
+   "mesh": 3,
    "name": "Collision-colonly"
   }
  ],
@@ -163,20 +158,9 @@
   },
   {
    "doubleSided": true,
-   "name": "signs/alpine_plaza",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 18
-    },
-    "metallicFactor": 0,
-    "roughnessFactor": 0.6000000238418579
-   }
-  },
-  {
-   "doubleSided": true,
    "name": "painted_metal_bfc1c1",
    "normalTexture": {
-    "index": 19
+    "index": 18
    },
    "pbrMetallicRoughness": {
     "baseColorFactor": [
@@ -186,10 +170,10 @@
      1
     ],
     "baseColorTexture": {
-     "index": 20
+     "index": 19
     },
     "metallicRoughnessTexture": {
-     "index": 21
+     "index": 20
     }
    }
   }
@@ -287,7 +271,7 @@
    ]
   },
   {
-   "name": "Signs",
+   "name": "Roof",
    "primitives": [
     {
      "attributes": {
@@ -295,23 +279,18 @@
       "NORMAL": 34,
       "TEXCOORD_0": 35
      },
-     "indices": 3,
+     "indices": 36,
      "material": 8
     },
     {
      "attributes": {
-      "POSITION": 36,
-      "NORMAL": 37,
-      "TEXCOORD_0": 38
+      "POSITION": 37,
+      "NORMAL": 38,
+      "TEXCOORD_0": 39
      },
-     "indices": 39,
-     "material": 7
-    }
-   ]
-  },
-  {
-   "name": "Roof",
-   "primitives": [
+     "indices": 3,
+     "material": 2
+    },
     {
      "attributes": {
       "POSITION": 40,
@@ -319,24 +298,6 @@
       "TEXCOORD_0": 42
      },
      "indices": 43,
-     "material": 9
-    },
-    {
-     "attributes": {
-      "POSITION": 44,
-      "NORMAL": 45,
-      "TEXCOORD_0": 46
-     },
-     "indices": 3,
-     "material": 2
-    },
-    {
-     "attributes": {
-      "POSITION": 47,
-      "NORMAL": 48,
-      "TEXCOORD_0": 49
-     },
-     "indices": 50,
      "material": 7
     }
    ]
@@ -346,10 +307,10 @@
    "primitives": [
     {
      "attributes": {
-      "POSITION": 51,
-      "NORMAL": 52
+      "POSITION": 44,
+      "NORMAL": 45
      },
-     "indices": 53
+     "indices": 46
     }
    ]
   }
@@ -426,10 +387,6 @@
   {
    "sampler": 0,
    "source": 17
-  },
-  {
-   "sampler": 0,
-   "source": 18
   },
   {
    "sampler": 0,
@@ -534,11 +491,6 @@
    "mimeType": "image/png",
    "name": "painted_metal_rm",
    "uri": "../textures/painted_metal_rm.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "alpine_plaza",
-   "uri": "../textures/signs/alpine_plaza.png"
   }
  ],
  "accessors": [
@@ -833,68 +785,6 @@
   {
    "bufferView": 33,
    "componentType": 5126,
-   "count": 4,
-   "max": [
-    3.5,
-    4.599999904632568,
-    13.100000381469727
-   ],
-   "min": [
-    -3.5,
-    3.700000047683716,
-    13.100000381469727
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 34,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 35,
-   "componentType": 5126,
-   "count": 4,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 36,
-   "componentType": 5126,
-   "count": 20,
-   "max": [
-    3.5,
-    4.599999904632568,
-    13.100000381469727
-   ],
-   "min": [
-    -3.5,
-    3.700000047683716,
-    13.020000457763672
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 37,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 38,
-   "componentType": 5126,
-   "count": 20,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 39,
-   "componentType": 5123,
-   "count": 30,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 40,
-   "componentType": 5126,
    "count": 56,
    "max": [
     7.777151107788086,
@@ -909,25 +799,25 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 41,
+   "bufferView": 34,
    "componentType": 5126,
    "count": 56,
    "type": "VEC3"
   },
   {
-   "bufferView": 42,
+   "bufferView": 35,
    "componentType": 5126,
    "count": 56,
    "type": "VEC2"
   },
   {
-   "bufferView": 43,
+   "bufferView": 36,
    "componentType": 5123,
    "count": 84,
    "type": "SCALAR"
   },
   {
-   "bufferView": 44,
+   "bufferView": 37,
    "componentType": 5126,
    "count": 4,
    "max": [
@@ -943,19 +833,19 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 45,
+   "bufferView": 38,
    "componentType": 5126,
    "count": 4,
    "type": "VEC3"
   },
   {
-   "bufferView": 46,
+   "bufferView": 39,
    "componentType": 5126,
    "count": 4,
    "type": "VEC2"
   },
   {
-   "bufferView": 47,
+   "bufferView": 40,
    "componentType": 5126,
    "count": 100,
    "max": [
@@ -971,25 +861,25 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 48,
+   "bufferView": 41,
    "componentType": 5126,
    "count": 100,
    "type": "VEC3"
   },
   {
-   "bufferView": 49,
+   "bufferView": 42,
    "componentType": 5126,
    "count": 100,
    "type": "VEC2"
   },
   {
-   "bufferView": 50,
+   "bufferView": 43,
    "componentType": 5123,
    "count": 168,
    "type": "SCALAR"
   },
   {
-   "bufferView": 51,
+   "bufferView": 44,
    "componentType": 5126,
    "count": 240,
    "max": [
@@ -1005,13 +895,13 @@
    "type": "VEC3"
   },
   {
-   "bufferView": 52,
+   "bufferView": 45,
    "componentType": 5126,
    "count": 240,
    "type": "VEC3"
   },
   {
-   "bufferView": 53,
+   "bufferView": 46,
    "componentType": 5123,
    "count": 360,
    "type": "SCALAR"
@@ -1218,128 +1108,86 @@
   },
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 672,
    "byteOffset": 20472,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 20520,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 20568,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 20600,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 240,
-   "byteOffset": 20840,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 160,
-   "byteOffset": 21080,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 60,
-   "byteOffset": 21240,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
    "byteLength": 672,
-   "byteOffset": 21300,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 672,
-   "byteOffset": 21972,
+   "byteOffset": 21144,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 448,
-   "byteOffset": 22644,
+   "byteOffset": 21816,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 168,
-   "byteOffset": 23092,
+   "byteOffset": 22264,
    "target": 34963
   },
   {
    "buffer": 0,
    "byteLength": 48,
-   "byteOffset": 23260,
+   "byteOffset": 22432,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 48,
-   "byteOffset": 23308,
+   "byteOffset": 22480,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 32,
-   "byteOffset": 23356,
+   "byteOffset": 22528,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 1200,
-   "byteOffset": 23388,
+   "byteOffset": 22560,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 1200,
-   "byteOffset": 24588,
+   "byteOffset": 23760,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 800,
-   "byteOffset": 25788,
+   "byteOffset": 24960,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 336,
-   "byteOffset": 26588,
+   "byteOffset": 25760,
    "target": 34963
   },
   {
    "buffer": 0,
    "byteLength": 2880,
-   "byteOffset": 26924,
+   "byteOffset": 26096,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 2880,
-   "byteOffset": 29804,
+   "byteOffset": 28976,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 720,
-   "byteOffset": 32684,
+   "byteOffset": 31856,
    "target": 34963
   }
  ],
@@ -1351,7 +1199,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 33404,
+   "byteLength": 32576,
    "uri": "office_tower_b.bin"
   }
  ]

@@ -16,7 +16,6 @@ def build():
         box("Details", x - 0.4, y0, -0.5, x + 0.4, y0 + 0.8, FL, stone)
         collider(x - 0.4, y0, -0.5, x + 0.4, y0 + 0.8, FL)
     door(0, y0 + 2.95, 3.0, 2.8)
-    sign("alpine_plaza", 0, y0 - 0.02, FL + 0.55, w=7, h=0.9, depth=0.08)
     cornice(x0, y0, x1, y1, base_h, 0.3, 0.5, stone)
     # Tower, inset 3 m, ribbon windows.
     t0, t1, ty0, ty1 = x0 + 3, x1 - 3, y0 + 3, y1 - 3

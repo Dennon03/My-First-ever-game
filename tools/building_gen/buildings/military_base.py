@@ -75,8 +75,6 @@ def build():
     for x in (-4.5, 4.5):                                   # gate posts
         box("Details", x - 0.3, fy0 - 0.3, -0.3, x + 0.3, fy0 + 0.3, 3.2, concrete)
         collider(x - 0.3, fy0 - 0.3, 0, x + 0.3, fy0 + 0.3, 3.2)
-    sign("restricted", -12.5, fy0 - 0.06, 1.6, w=6, h=0.9, depth=0.04)
-    sign("restricted", 12.5, fy0 - 0.06, 1.6, w=6, h=0.9, depth=0.04)
 
     # Guardhouse, barrier arm, chicane and sandbags at the gate.
     gx0, gx1, gy0, gy1 = 5.5, 10, fy0 + 1, fy0 + 5
@@ -103,7 +101,6 @@ def build():
     flat_canopy(-5, hy0 - 4, 5, hy0, 3.4, 0.6, concrete, posts=[(-4.6, hy0 - 3.6), (4.6, hy0 - 3.6)])
     box("Walls", -6, hy0 - 7.5, -0.5, 6, hy0 - 6.9, 2.4, concrete, M("concrete_plain"))      # blast wall
     collider(-6, hy0 - 7.5, -0.5, 6, hy0 - 6.9, 2.4)
-    sign("defense_command", 0, hy0, 8.6, w=14, h=1.3, depth=0.12)
     for x in (-8.5, 8.5):                                    # flagpoles
         cyl("Details", x, hy0 - 5, -0.5, 11, 0.1, M("metal"), 8)
         box("Details", x + 0.1, hy0 - 5.02, 9.2, x + 2.5, hy0 - 4.98, 10.8, olive if x < 0 else mat("painted_metal", (0.2, 0.25, 0.5)))
