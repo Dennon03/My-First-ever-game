@@ -10,8 +10,9 @@ hinged at the sill: its top falls outward and it lands on the apron as a ramp. T
 script builds the opening, the steel frame it seals against, the winch housings that
 lower it and the apron it lands on; Godot animates it (scripts/base/bay_door.gd).
 
-Inside: the charging dock (where the bot spawns), a workbench with the upgrade
-terminal, racking, an overhead crane, the air duct and high-bay lights.
+Inside: the charging dock (where the bot spawns and upgrades are bought), the vacuum's
+wall mount, the reconstruction chamber (where the bot is rebuilt when it is destroyed),
+the air duct and high-bay lights.
 
 Godot places the spawn point, the door and its panels
 (worlds/colorado/home_base.tscn): if those move here, move them there too.
@@ -124,11 +125,8 @@ def build():
     # Steel sill across the doorway: the leaf hinges on its front edge.
     box("Details", -DW, HINGE_Y, FLOOR - 0.14, DW, yi0, FLOOR + 0.006, steel, sides={"top": tread})
     collider(-DW, HINGE_Y, FLOOR - 0.14, DW, yi0, FLOOR)
-    # Floor markings: chevron band inside the door, yellow walkway lines.
+    # Floor marking: chevron band inside the door.
     box("Details", -DW, yi0, FLOOR, DW, yi0 + 0.6, FLOOR + 0.008, chev)
-    for s in (-1, 1):
-        box("Details", s * DW - 0.06, yi0 + 0.6, FLOOR, s * DW + 0.06, yi1 - 1.2, FLOOR + 0.007, yel)
-    box("Details", -DW, yi1 - 1.32, FLOOR, DW, yi1 - 1.2, FLOOR + 0.007, yel)
 
     # --- walls ------------------------------------------------------------------
     def wall(x0, y0, x1, y1, inner, z0=-1.0, z1=RZ - 0.4):
@@ -412,15 +410,17 @@ def build():
               (rx - R, cy - R + 0.1, rx - R + 0.1, cy + R - 0.1), (rx + R - 0.1, cy - R + 0.1, rx + R, cy + R - 0.1)):
         box("Details", q[0], q[1], FLOOR + 0.03, q[2], q[3], FLOOR + 0.035, chev)
     for s in (-1, 1):
-        # Charging pad under each foot: dark plate, glowing rim, three contact bars.
-        px0, px1 = rx - 0.25, rx + 0.25
-        a, b = sorted((cy + s * 0.05, cy + s * 0.31))
+        # Charging pad under each foot (centred on the bot's feet, 0.135 either side of
+        # the pad centre): dark plate, glowing rim, three contact bars.
+        fx = rx - 0.065                         # the bot's boots stand 6.5 cm toward the station
+        px0, px1 = fx - 0.22, fx + 0.22
+        a, b = sorted((cy + s * 0.035, cy + s * 0.235))
         box("Details", px0, a, FLOOR + 0.03, px1, b, FLOOR + 0.045, trim)
         for q in ((px0, a, px0 + 0.025, b), (px1 - 0.025, a, px1, b),
                   (px0, a, px1, a + 0.025), (px0, b - 0.025, px1, b)):
             box("Details", q[0], q[1], FLOOR + 0.045, q[2], q[3], FLOOR + 0.05, glow)
         for k in range(3):
-            x = px0 + 0.1 + k * 0.13
+            x = px0 + 0.07 + k * 0.125
             box("Details", x, a + 0.05, FLOOR + 0.045, x + 0.05, b - 0.05, FLOOR + 0.052, galv)
 
     # Inside door control box next to the opening (lit in Godot).
@@ -432,82 +432,129 @@ def build():
         x = -DW + 0.4 + k * (2 * DW - 0.8) / 8
         box("Details", x - 0.03, yi0 + 0.22, DH + 0.02, x + 0.03, yi0 + 0.28, DH + 0.1, dark)
 
-    # Workbench with the upgrade terminal on the right wall, pegboard, lockers.
-    bx0, bx1, by0, by1 = xi1 - 0.85, xi1, -2.2, 1.0
-    box("Details", bx0, by0, FLOOR + 0.88, bx1, by1, FLOOR + 0.95, mat("painted_metal", (0.55, 0.52, 0.48), name="bench_top"),
-        bottom=True)
-    for lx in (bx0 + 0.05, bx1 - 0.1):
-        for ly in (by0 + 0.05, by1 - 0.1):
-            box("Details", lx, ly, FLOOR, lx + 0.05, ly + 0.05, FLOOR + 0.88, dark)
-    box("Details", bx0 + 0.05, by0 + 0.05, FLOOR + 0.3, bx1 - 0.05, by1 - 0.05, FLOOR + 0.33, dark)
-    collider(bx0, by0, FLOOR, bx1, by1, FLOOR + 0.95)
-    box("Details", bx1 - 0.45, -0.6, FLOOR + 0.95, bx1 - 0.05, 0.4, FLOOR + 1.7, dark, sides={"-x": screen})
-    box("Details", xi1 - 0.03, by0, FLOOR + 1.2, xi1, by1, FLOOR + 2.4,
-        mat("painted_metal", (0.42, 0.36, 0.28), name="pegboard"))
+    # Vacuum wall mount on the right wall (Godot hangs the real backpack and wand on it,
+    # scripts/salvage/vacuum_rack.gd): a steel backboard in a painted yellow frame, a ledge
+    # the pack sits on, two hooks for the wand and a lamp on top.
+    vy0, vy1 = -1.35, 0.15
+    board = mat("painted_metal", (0.24, 0.27, 0.29), name="rack_board")
+    box("Details", xi1 - 0.04, vy0, FLOOR + 0.6, xi1, vy1, FLOOR + 2.3, board)
+    for (a, b, c, d) in ((vy0 - 0.08, vy0 - 0.03, FLOOR + 0.52, FLOOR + 2.38), (vy1 + 0.03, vy1 + 0.08, FLOOR + 0.52, FLOOR + 2.38),
+                         (vy0 - 0.08, vy1 + 0.08, FLOOR + 0.52, FLOOR + 0.57), (vy0 - 0.08, vy1 + 0.08, FLOOR + 2.33, FLOOR + 2.38)):
+        box("Details", xi1 - 0.005, a, c, xi1, b, d, yel)                               # painted frame
+    for (yy, zz) in ((vy0 + 0.06, FLOOR + 0.66), (vy1 - 0.06, FLOOR + 0.66), (vy0 + 0.06, FLOOR + 2.24), (vy1 - 0.06, FLOOR + 2.24)):
+        cyl("Details", xi1 - 0.05, yy, zz - 0.02, zz + 0.02, 0.025, galv, 8)            # bolts
+    # Ledge under the pack, on two brackets.
+    box("Details", xi1 - 0.34, -0.52, FLOOR + 1.16, xi1 - 0.04, -0.16, FLOOR + 1.21, steel, bottom=True)
+    for yy in (-0.5, -0.2):
+        box("Details", xi1 - 0.28, yy - 0.015, FLOOR + 1.1, xi1 - 0.04, yy + 0.015, FLOOR + 1.16, steel, bottom=True)
+        box("Details", xi1 - 0.1, yy - 0.015, FLOOR + 0.95, xi1 - 0.04, yy + 0.015, FLOOR + 1.1, steel, bottom=True)
+    # Wand hooks: arms out from the board with upturned tips, either side of the tube.
+    for zz in (FLOOR + 1.12, FLOOR + 1.55):
+        box("Details", xi1 - 0.25, -1.03, zz, xi1 - 0.04, -0.97, zz + 0.03, dark, bottom=True)
+        box("Details", xi1 - 0.25, -1.03, zz, xi1 - 0.22, -0.97, zz + 0.09, dark, bottom=True)
+    # Lamp on top of the board.
+    box("Details", xi1 - 0.12, -0.75, FLOOR + 2.3, xi1 - 0.02, -0.45, FLOOR + 2.36, dark)
+    box("Details", xi1 - 0.13, -0.72, FLOOR + 2.302, xi1 - 0.12, -0.48, FLOOR + 2.34,
+        mat(None, (0.2, 0.9, 1.0), emit=(0.15, 0.75, 0.9), name="terminal_cyan"))
+
+    # Reconstruction chamber against the right wall, where the bot is rebuilt when it is
+    # destroyed (Godot adds the glass tube and its sliding door, the scanner ring and the
+    # light show: scripts/base/reconstruction_chamber.gd, its node sits on the deck at
+    # (rcx, rcy)): a round plinth with a glowing rim, a cap with an emitter ring, a ribbed
+    # back panel between two pillars, a side console, a beacon and power conduits.
+    rcx, rcy = xi1 - 1.0, 2.55
+    rcab = mat("painted_metal", (0.27, 0.31, 0.33), name="terminal_cabinet")
+    rtrim = mat("painted_metal", (0.11, 0.12, 0.13), name="terminal_trim")
+    rcyan = mat(None, (0.2, 0.9, 1.0), emit=(0.15, 0.75, 0.9), name="terminal_cyan")
+    ramb = mat(None, (1.0, 0.65, 0.15), emit=(1.0, 0.5, 0.05), name="terminal_amber")
+    cyl("Details", rcx, rcy, FLOOR, FLOOR + 0.05, 0.86, rtrim, 32)                    # plinth
+    cyl("Details", rcx, rcy, FLOOR + 0.04, FLOOR + 0.066, 0.76, rcyan, 32)             # glowing rim
+    cyl("Details", rcx, rcy, FLOOR + 0.03, FLOOR + 0.08, 0.72, galv, 32)               # deck
+    collider(rcx - 0.5, rcy - 0.5, FLOOR, rcx + 0.5, rcy + 0.5, FLOOR + 0.08)
+    box("Details", rcx - 1.25, rcy - 0.86, FLOOR, rcx - 0.95, rcy + 0.86, FLOOR + 0.01, chev)    # keep-clear strip (clear of the epoxy floor face at FLOOR + 0.004)
+    # Cap over the tube with the emitter ring underneath, a beacon on top.
+    cyl("Details", rcx, rcy, FLOOR + 2.53, FLOOR + 2.85, 0.84, rcab, 32)
+    cyl("Details", rcx, rcy, FLOOR + 2.85, FLOOR + 2.9, 0.62, rtrim, 24)
+    cyl("Details", rcx, rcy, FLOOR + 2.512, FLOOR + 2.54, 0.6, rcyan, 32)
+    cyl("Details", rcx, rcy, FLOOR + 2.505, FLOOR + 2.515, 0.45, rtrim, 32)
+    cyl("Details", rcx, rcy, FLOOR + 2.9, FLOOR + 2.98, 0.1, rtrim, 12)
+    cyl("Details", rcx, rcy, FLOOR + 2.98, FLOOR + 3.15, 0.075, ramb, 12)
+    # Ribbed back panel behind the glass with a light strip, between two pillars.
+    box("Details", rcx + 0.7, rcy - 0.75, FLOOR, xi1, rcy + 0.75, FLOOR + 2.85, rtrim)
+    collider(rcx + 0.7, rcy - 0.75, FLOOR, xi1, rcy + 0.75, FLOOR + 2.85)
     for k in range(7):
-        ty = by0 + 0.3 + k * 0.4
-        box("Details", xi1 - 0.08, ty - 0.03, FLOOR + 1.5 + (k % 3) * 0.25, xi1 - 0.03, ty + 0.03,
-            FLOOR + 1.8 + (k % 3) * 0.25, rust if k % 2 else galv)
-    box("Details", bx0 + 0.15, -1.9, FLOOR + 0.95, bx0 + 0.5, -1.6, FLOOR + 1.1, mat("painted_metal", (0.7, 0.15, 0.1), name="toolbox"))
-    for i in range(4):
-        ly = by1 + 0.3 + i * 0.62
-        box("Details", xi1 - 0.6, ly, FLOOR, xi1, ly + 0.6, FLOOR + 2.0, mat("painted_metal", (0.3, 0.38, 0.34), name="locker"))
-        box("Details", xi1 - 0.61, ly + 0.08, FLOOR + 1.6, xi1 - 0.6, ly + 0.52, FLOOR + 1.75, dark)
-    collider(xi1 - 0.6, by1 + 0.3, FLOOR, xi1, by1 + 2.8, FLOOR + 2.0)
-    # Pallet racking with crates in the back right corner.
-    rx0, rx1, ry0, ry1 = 4.2, xi1, yi1 - 1.1, yi1
-    for x in (rx0, (rx0 + rx1) / 2, rx1 - 0.08):
-        for y in (ry0, ry1 - 0.08):
-            box("Details", x, y, FLOOR, x + 0.08, y + 0.08, FLOOR + 4.2, mat("painted_metal", (0.15, 0.3, 0.55), name="rack_blue"))
-    for z in (0.15, 1.5, 2.85, 4.1):
-        box("Details", rx0, ry0, FLOOR + z, rx1, ry0 + 0.1, FLOOR + z + 0.12, mat("painted_metal", (0.9, 0.45, 0.1), name="rack_beam"))
-        box("Details", rx0, ry1 - 0.1, FLOOR + z, rx1, ry1, FLOOR + z + 0.12, mat("painted_metal", (0.9, 0.45, 0.1), name="rack_beam"))
-    import random
-    r = random.Random(7)
-    for z in (0.27, 1.62, 2.97):
-        x = rx0 + 0.15
-        while x < rx1 - 0.9:
-            w = r.uniform(0.6, 1.1)
-            h = r.uniform(0.4, 0.9)
-            m = r.choice([mat("painted_metal", (0.3, 0.38, 0.3), name="crate_green"), galv, drum_m])
-            box("Details", x, ry0 + 0.1, FLOOR + z, x + w, ry1 - 0.1, FLOOR + z + h, m)
-            x += w + 0.15
-    collider(rx0, ry0, FLOOR, rx1, ry1, FLOOR + 4.3)
-    # Scrap bins by the left wall (sorted salvage).
-    for i, by in enumerate((-5.6, -3.7)):
-        m = mat("painted_metal", (0.85, 0.55, 0.1), name="bin_orange") if i == 0 else mat("painted_metal", (0.25, 0.45, 0.3), name="bin_green")
-        box("Details", xi0, by - 0.85, FLOOR, xi0 + 1.3, by + 0.85, FLOOR + 1.1, m)
-        box("Details", xi0 + 0.05, by - 0.8, FLOOR + 1.1, xi0 + 1.25, by + 0.8, FLOOR + 1.12, M("dark"))
-        collider(xi0, by - 0.85, FLOOR, xi0 + 1.3, by + 0.85, FLOOR + 1.1)
+        z = FLOOR + 0.35 + k * 0.3
+        box("Details", rcx + 0.66, rcy - 0.45, z, rcx + 0.7, rcy + 0.45, z + 0.06, rcab)
+    box("Details", rcx + 0.69, rcy - 0.025, FLOOR + 0.3, rcx + 0.7, rcy + 0.025, FLOOR + 2.4, rcyan)
+    for s_ in (-1, 1):
+        p0, p1 = sorted((rcy + s_ * 0.75, rcy + s_ * 1.0))
+        box("Details", rcx + 0.35, p0, FLOOR, xi1, p1, FLOOR + 2.85, rcab)              # pillar
+        collider(rcx + 0.35, p0, FLOOR, xi1, p1, FLOOR + 2.85)
+        box("Details", rcx + 0.348, p0, FLOOR, rcx + 0.35, p1, FLOOR + 0.25, chev)
+        for k in range(3):                                                              # status lamps
+            z = FLOOR + 1.6 + k * 0.12
+            box("Details", rcx + 0.33, (p0 + p1) / 2 - 0.04, z, rcx + 0.35, (p0 + p1) / 2 + 0.04, z + 0.06,
+                (rcyan, ramb, rcyan)[k])
+    # Side console with a small status screen.
+    c0, c1 = rcy + 1.1, rcy + 1.45
+    box("Details", xi1 - 0.4, c0, FLOOR, xi1, c1, FLOOR + 1.45, rcab)
+    collider(xi1 - 0.4, c0, FLOOR, xi1, c1, FLOOR + 1.45)
+    face("Details", [(xi1 - 0.401, c0 + 0.04, FLOOR + 0.95), (xi1 - 0.401, c1 - 0.04, FLOOR + 0.95),
+                     (xi1 - 0.401, c1 - 0.04, FLOOR + 1.35), (xi1 - 0.401, c0 + 0.04, FLOOR + 1.35)], screen)
+    for k in range(4):
+        box("Details", xi1 - 0.42, c0 + 0.06 + k * 0.065, FLOOR + 0.8, xi1 - 0.4, c0 + 0.1 + k * 0.065, FLOOR + 0.86,
+            (rcyan, ramb, rcyan, rcyan)[k])
+    # Power conduits from the cap up the wall.
+    for yy in (rcy - 0.45, rcy, rcy + 0.45):
+        box("Details", xi1 - 0.12, yy - 0.05, FLOOR + 2.85, xi1 - 0.02, yy + 0.05, RZ - 1.4, galv)
     # Fire extinguisher and first-aid box by the door.
     cyl("Details", 4.3, yi0 + 0.15, FLOOR + 0.5, FLOOR + 1.1, 0.09, mat("painted_metal", (0.75, 0.1, 0.08), name="extinguisher"), 10)
     box("Details", 4.0, yi0, FLOOR + 1.3, 4.6, yi0 + 0.04, FLOOR + 1.9, mat("painted_metal", (0.75, 0.1, 0.08), name="extinguisher"))
-
-    # Overhead crane: runway beams along the side walls, bridge girder, hoist.
-    CZ = RZ - 1.9
-    for s in (-1, 1):
-        beam_y("Details", s * (xi1 - 0.35), CZ, yi0 + 0.3, yi1 - 0.3, 0.22, 0.4, steel)
-        for y in (-5.25, -1.75, 1.75, 5.25):
-            a, b = sorted((s * (xi1 - 0.45), s * xi1))
-            box("Details", a, y - 0.1, CZ - 0.7, b, y + 0.1, CZ - 0.2, steel, bottom=True)     # wall bracket
-    beam_x("Details", 2.5, CZ + 0.45, -xi1 + 0.2, xi1 - 0.2, 0.35, 0.5, yel)
-    box("Details", 0.6, 2.25, CZ - 0.15, 1.3, 2.75, CZ + 0.2, dark)                    # hoist
-    for k in range(12):
-        z = CZ - 0.2 - k * 0.15
-        box("Details", 0.93, 2.47, z - 0.12, 0.97, 2.53, z, galv)
-    box("Details", 0.85, 2.4, CZ - 2.1, 1.05, 2.6, CZ - 1.9, yel)                     # hook block
 
     # Ventilation duct along the ceiling from the roof units.
     pipe_y("Details", -5.2, RZ - 0.95, yi0 + 1.0, yi1 - 0.2, 0.42, galv, 14)
     for y in (-4.5, -1.0, 2.5):
         box("Details", -5.55, y - 0.25, RZ - 1.5, -4.85, y + 0.25, RZ - 1.35, dark)
-    # High-bay lights hanging from the trusses (Godot adds the light).
-    for x in (-4.0, 0.0, 4.0):
+    # Industrial high-bay lights, one over each of Godot's lamps (HighBay1-4 in
+    # worlds/colorado/home_base.tscn): a plate on the roof deck, a chain and a power cord
+    # down to a finned driver housing, an aluminium reflector dome with the lit face
+    # underneath and a guard ring round its rim.
+    alu = mat("painted_metal", (0.7, 0.72, 0.72), name="aluminium")
+    refl = mat(None, (0.85, 0.85, 0.82), rough=0.3, name="reflector")
+    cord = mat(None, (0.03, 0.03, 0.03), rough=0.9, name="rubber")
+    ceil = RZ - 0.41
+    def dome(x, y, z0, z1, r0, r1, seg=16):
+        """Frustum wall from radius r0 at z0 down to r1 at z1: aluminium outside, reflector inside."""
+        ring = lambda r, z: [(x + r * math.cos(i * math.tau / seg), y + r * math.sin(i * math.tau / seg), z)
+                             for i in range(seg)]
+        a_, b_ = ring(r0, z0), ring(r1, z1)
+        for i in range(seg):
+            j = (i + 1) % seg
+            face("Details", [a_[i], b_[i], b_[j], a_[j]], alu)
+            face("Details", [a_[j], b_[j], b_[i], a_[i]], refl)
+    for x in (-4.0, 4.0):
         for y in (-3.5, 3.5):
-            cyl("Details", x, y, RZ - 2.1, RZ - 1.9, 0.4, dark, 14)
-            cyl("Details", x, y, RZ - 2.11, RZ - 2.1, 0.33, M("light"), 14)
-            box("Details", x - 0.01, y - 0.01, RZ - 1.9, x + 0.01, y + 0.01, RZ - 1.3, dark)
-    # Pipework along the back wall.
-    pipe_x("Details", yi1 - 0.15, FLOOR + 4.2, xi0, 3.8, 0.08, rust)
-    pipe_x("Details", yi1 - 0.15, FLOOR + 4.45, xi0, 3.8, 0.05, galv)
+            top, hz = RZ - 1.75, RZ - 1.95                        # driver housing top / bottom
+            box("Details", x - 0.12, y - 0.12, ceil - 0.03, x + 0.12, y + 0.12, ceil, dark)     # ceiling plate
+            box("Details", x - 0.02, y - 0.02, ceil - 0.08, x + 0.02, y + 0.02, ceil - 0.03, dark)
+            z = ceil - 0.08
+            k = 0
+            while z > top + 0.07:                                  # chain
+                if k % 2:
+                    box("Details", x - 0.004, y - 0.016, z - 0.055, x + 0.004, y + 0.016, z, galv)
+                else:
+                    box("Details", x - 0.016, y - 0.004, z - 0.055, x + 0.016, y + 0.004, z, galv)
+                z -= 0.045
+                k += 1
+            box("Details", x - 0.03, y - 0.008, top, x + 0.03, y + 0.008, top + 0.07, dark)  # hook eye
+            box("Details", x + 0.07, y - 0.008, top, x + 0.086, y + 0.008, ceil - 0.03, cord)  # power cord
+            cyl("Details", x, y, hz, top, 0.15, dark, 16)                                       # driver housing
+            for f in range(8):                                                                   # cooling fins
+                ang = f * math.tau / 8
+                fx, fy = x + 0.16 * math.cos(ang), y + 0.16 * math.sin(ang)
+                box("Details", fx - 0.02, fy - 0.02, hz + 0.02, fx + 0.02, fy + 0.02, top - 0.02, dark)
+            dome(x, y, hz, RZ - 2.22, 0.17, 0.44)
+            cyl("Details", x, y, hz - 0.01, hz, 0.17, dark, 16)
+            cyl("Details", x, y, RZ - 2.15, RZ - 2.14, 0.36, M("light"), 20)                     # lit face
+            dome(x, y, RZ - 2.2, RZ - 2.25, 0.45, 0.45, 24)                                     # rim band
     return {"label": "Home base (level 1)", "prop": True}

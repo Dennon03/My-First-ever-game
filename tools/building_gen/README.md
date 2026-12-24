@@ -26,23 +26,27 @@ Every building is its own Blender file, so each can be detailed by hand later.
 | Police | police_station | sally port, radio mast |
 | Plains Cinema | movie_theater | marquee, blade sign |
 | Platte Logistics | warehouse | truck docks, office |
-| Gear & Gasket Auto | auto_repair | three service bays |
-| Burger Barn | fast_food | drive-through, pole sign |
+| Gear & Gasket Auto | auto_repair | three service bays; abandoned, half wrecked and enterable (car on a lift, caved-in roof, office) - cleaned up in game by `scripts/salvage/store_zone.gd` |
+| Burger Barn | fast_food | drive-through; abandoned, half wrecked and enterable (booths, counter, kitchen, fallen ceiling) - cleaned up in game by `scripts/salvage/store_zone.gd` |
 | (prop) | lot_light | parking lot light pole |
 | Reclamation Depot 07 | home_base_1 | the player's home base, level 1: sealed hangar on a podium (placed by `worlds/colorado/home_base.tscn`) |
 | (prop) | home_base_door | the depot's blast door leaf, origin on the hinge; animated by `scripts/base/bay_door.gd` |
 | (prop) | trash_grinder | grinds junk into large trash cubes; `scripts/salvage/grinder.gd` adds rollers, gauge, dust |
 | (prop) | incinerator | burns trash cubes for money, flue through the depot roof; `scripts/salvage/incinerator.gd` |
 | (prop) | trash_cart | push cart for junk; `scripts/salvage/cart.gd` |
-| (prop) | salvage_backpack | the bot's vacuum backpack (hose outlet low on the right); `scripts/salvage/backpack.gd` |
+| (prop) | salvage_truck, salvage_truck_wheel | small cab-over flatbed the bot drives cubes home in: 4 large cubes in the bed, 3 small ones on each side rack, a tow ball at the back; wheels instanced separately; `scripts/salvage/salvage_truck.gd` |
+| (prop) | salvage_trailer | single-axle trailer the truck tows: a field grinder on the back (added by the game), a tray for two small cubes between it and the backpack mount across the front, drawbar and jockey wheel; `scripts/salvage/salvage_trailer.gd` |
+| (prop) | truck_shelter | run-down tin lean-to by the depot apron: a concrete slab and a tin roof on posts, bays for the truck and the trailer (placed by `worlds/colorado/home_base.tscn`) |
+| (prop) | salvage_backpack | the bot's vacuum backpack, white and gold to match it (hose outlet low on the right, cube hatch underneath); `scripts/salvage/backpack.gd` |
 | (prop) | vacuum_wand | the hand-held vacuum wand (origin at the grip); `scripts/salvage/vacuum_wand.gd` |
 | (prop) | trash_cube_small, trash_cube_large | compacted trash cubes (origin at the centre) |
-| (prop) | junk_* | leftovers of the depot's last residents (mattress, table, chair, crate, cardboard box, tyre, suitcase, cooler, TV, sleeping bag, jerrycan, camp stove, bucket, drum); `scripts/salvage/junk_catalog.gd` |
+| (prop) | junk_* | leftovers of the depot's last residents (mattress, table, chair, crate, cardboard box, tyre, suitcase, cooler, TV, sleeping bag, jerrycan, camp stove, bucket, drum) and of the wrecked shops (rubble, car door); `scripts/salvage/junk_catalog.gd` |
 | (prop) | river_bridge | steel truss bridge over the river, south-west of the city |
 
 ## Files
 
-- `buildings/<name>.py` - the script that first built the building (uses `kit.py`).
+- `buildings/<name>.py` - the script that first built the building (uses `kit.py`; walk-in
+  interiors also use `buildings/_interior.py`: walls with openings, wreckage, ceilings).
 - `blend/<name>.blend` - **the editable source**. Open it in Blender to detail it.
 - `assets/buildings/<name>/<name>.gltf` - what Godot uses. Textures are shared from
   `assets/buildings/textures/` (made by `make_building_textures.py`).

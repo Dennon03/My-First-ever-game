@@ -10,6 +10,11 @@ const DOOR_OPEN := Vector3(0, 2.07, 0.845)
 const LIP := Vector3(0, 0.7, 0.95)
 const INSIDE := Vector3(0, 0.85, -0.1)
 const FLUE := Vector3(0, 9.55, -0.45)
+## The round status lamp over the feed door (the "fire_glow" window in the model):
+## orange, pulsing, while a cube burns; green when it is ready for the next one.
+const LAMP := Vector3(0, 1.98, 0.86)
+const COOKING := Color(1.0, 0.42, 0.06)
+const READY := Color(0.2, 1.0, 0.35)
 
 var interact_radius := 2.9
 var busy := false
@@ -18,6 +23,9 @@ var _door: MeshInstance3D
 var _back_mat: StandardMaterial3D
 var _peep_mat: StandardMaterial3D
 var _light: OmniLight3D
+var _lamp_light: OmniLight3D
+var _halo_mat: StandardMaterial3D
+var _lamp_col := READY
 var _flames: GPUParticles3D
 var _smoke: GPUParticles3D
 var _heat := 0.0            # 0 idle .. 1 roaring
@@ -73,6 +81,26 @@ func _ready() -> void:
 	_light.omni_range = 5.0
 	_light.light_energy = 0.0
 	add_child(_light)
+
+	# Status lamp: a soft halo in front of the window and a small light on the machine.
+	_lamp_light = OmniLight3D.new()
+	_lamp_light.position = LAMP + Vector3(0, 0, 0.12)
+	_lamp_light.omni_range = 2.2
+	add_child(_lamp_light)
+	var halo := MeshInstance3D.new()
+	var hq := QuadMesh.new()
+	hq.size = Vector2(0.6, 0.6)
+	halo.mesh = hq
+	halo.position = LAMP + Vector3(0, 0, 0.03)
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_halo_mat = StandardMaterial3D.new()
+	_halo_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_halo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_halo_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_halo_mat.albedo_texture = SalvageFX.soft_texture()
+	_halo_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	halo.material_override = _halo_mat
+	add_child(halo)
 
 	_flames = _particles(Vector3(0, 0.75, 0.2), 50, 0.7, Vector3(0.4, 0.05, 0.2), 1.2,
 			Color(1.0, 0.75, 0.2, 0.9), Color(0.9, 0.2, 0.05, 0.0), Vector2(0.18, 0.18), true)
@@ -194,5 +222,13 @@ func _process(delta: float) -> void:
 	var h := _heat * flicker
 	_light.light_energy = h * 3.5
 	_back_mat.albedo_color = Color(0.25, 0.06, 0.02).lerp(Color(1.0, 0.55, 0.15), h)
+	# Status lamp: fade to the state's colour; pulse while cooking.
+	_lamp_col = _lamp_col.lerp(COOKING if busy else READY, 1.0 - exp(-8.0 * delta))
+	var pulse := 0.6 + 0.4 * absf(sin(_t * 4.0)) if busy else 1.0
 	if _peep_mat:
-		_peep_mat.emission_energy_multiplier = 0.6 + h * 4.0
+		_peep_mat.albedo_color = _lamp_col
+		_peep_mat.emission = _lamp_col
+		_peep_mat.emission_energy_multiplier = 4.0 * pulse
+	_halo_mat.albedo_color = Color(_lamp_col, 0.9 * pulse)
+	_lamp_light.light_color = _lamp_col
+	_lamp_light.light_energy = 1.4 * pulse

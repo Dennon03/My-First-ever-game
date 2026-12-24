@@ -7,8 +7,8 @@
 ## The litter adds up to whole backpacks (72 = 6 x 12) so none is left over.
 ## Positions are in this node's space (a child of the home base at its origin; the depot
 ## floor is at y = 1.2). Ids are the list index, so keep the order when editing: add new
-## entries at the end.
-extends Node3D
+## entries at the end. The spawning itself is in salvage_zone.gd.
+extends SalvageZone
 
 const FLOOR := 1.2
 
@@ -56,95 +56,41 @@ const LITTER_CLUSTERS := [
 	[-6.0, 2.4, 1.9, 14], [-3.4, -1.3, 2.0, 16], [5.8, 4.9, 1.9, 14], [5.0, -3.2, 1.5, 7],
 	[-6.5, -5.8, 1.4, 5], [0.0, 0.0, 6.5, 16],
 ]
-## Keep litter off these (x0, x1, z0, z1): charging bay, machines, racking, bench, bins.
+## Keep litter off these (x0, x1, z0, z1): charging bay, machines, the back-right and
+## left-wall corners, workbench and upgrade terminal. (Changing them moves the litter.)
 const KEEP_CLEAR := [
 	[-8.7, -5.5, -3.3, 0.3], [1.1, 4.1, -7.6, -4.6], [-3.2, -0.0, -7.7, -4.9],
 	[4.0, 8.7, -7.6, -6.2], [7.5, 8.7, -4.0, 2.4], [-8.7, -7.1, 3.5, 6.7],
 ]
 const INSIDE := [-8.2, 8.2, -7.1, 7.0]
-## Rough footprint radius of junk (litter is not hidden under it).
-const FOOTPRINT := {"mattress": 1.0, "table": 0.75, "barrel": 0.35}
-
 const CART_START := [0.9, 0.6, 0.0]   # x, z, yaw degrees
 const SPAWN_CART := false
 
-var _litter_total := 0
+
+func _init() -> void:
+	zone_name = "home"
+	id_prefix = ""
+	floor_y = FLOOR
+	junk = JUNK
+	litter_clusters = LITTER_CLUSTERS
+	keep_clear = KEEP_CLEAR
+	inside = INSIDE
+	litter_seed = 4207
 
 
 func _ready() -> void:
 	add_to_group("salvage_world")
-	_spawn_junk()
-	_spawn_litter()
+	super._ready()
 	_spawn_cart_and_cubes()
-	Salvage.zone_total = JUNK.size() + _litter_total
-	Salvage.changed.emit()
 
 
-func _spawn_junk() -> void:
-	for i in JUNK.size():
-		var e: Array = JUNK[i]
-		var id := "j%d" % i
-		if Salvage.is_cleared(id):
-			continue
-		var item := JunkItem.new().setup(id, e[0])
-		var saved: Dictionary = Salvage.junk_saved.get(id, {})
-		if not saved.is_empty() and int(saved.get("cart", -1)) >= 0:
-			if SPAWN_CART:
-				item.set_meta("cart_slot", int(saved["cart"]))
-			else:
-				saved = {}                    # was in the cart: back to where it lay
-		add_child(item)
-		if not saved.is_empty() and not item.has_meta("cart_slot"):
-			item.global_position = Salvage.vec(saved["p"])
-			item.global_rotation = Salvage.vec(saved["r"])
+func _adjust_saved(item: JunkItem, saved: Dictionary) -> Dictionary:
+	if not saved.is_empty() and int(saved.get("cart", -1)) >= 0:
+		if SPAWN_CART:
+			item.set_meta("cart_slot", int(saved["cart"]))
 		else:
-			item.position = Vector3(e[1], FLOOR + float(e[4]), e[2])
-			item.rotation.y = deg_to_rad(e[3])
-		item.home_transform = item.global_transform
-		item.sleeping = true
-
-
-func _spawn_litter() -> void:
-	var r := RandomNumberGenerator.new()
-	r.seed = 4207
-	var n := 0
-	for c in LITTER_CLUSTERS:
-		var placed := 0
-		var tries := 0
-		while placed < int(c[3]) and tries < 400:
-			tries += 1
-			var a := r.randf() * TAU
-			var d := sqrt(r.randf()) * float(c[2])
-			var p := Vector2(c[0] + cos(a) * d, c[1] + sin(a) * d)
-			var kind: String = JunkCatalog.SMALL[r.randi() % JunkCatalog.SMALL.size()]
-			if not _litter_ok(p):
-				continue
-			var id := "s%d" % n
-			n += 1
-			placed += 1
-			_litter_total += 1
-			if Salvage.is_cleared(id):
-				continue
-			var t := SmallTrash.new().setup(id, kind)
-			t.position = Vector3(p.x, FLOOR, p.y)
-			add_child(t)
-
-
-func _litter_ok(p: Vector2) -> bool:
-	if p.x < INSIDE[0] or p.x > INSIDE[1] or p.y < INSIDE[2] or p.y > INSIDE[3]:
-		return false
-	for k in KEEP_CLEAR:
-		if p.x > k[0] and p.x < k[1] and p.y > k[2] and p.y < k[3]:
-			return false
-	for e in JUNK:
-		var rad: float = FOOTPRINT.get(e[0], 0.3)
-		if e[0] == "mattress":
-			# Long along z (yaw 90): check along its length.
-			if absf(p.x - e[1]) < 0.55 and absf(p.y - e[2]) < 1.05:
-				return false
-		elif p.distance_to(Vector2(e[1], e[2])) < rad:
-			return false
-	return true
+			return {}                    # was in the cart: back to where it lay
+	return saved
 
 
 func _spawn_cart_and_cubes() -> void:

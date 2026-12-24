@@ -13,15 +13,15 @@
   "name": "apartments"
  },
  "auto_repair": {
-  "height": 7.0,
+  "height": 7.199999809265137,
   "label": "Auto repair",
   "max": [
-   14.550000190734863,
-   7.079999923706055
+   13.0,
+   7.144710540771484
   ],
   "min": [
    -13.0,
-   -7.300000190734863
+   -7.989433288574219
   ],
   "name": "auto_repair"
  },
@@ -86,7 +86,7 @@
   ],
   "min": [
    -9.399999618530273,
-   -7.400000095367432
+   -7.899270534515381
   ],
   "name": "fast_food"
  },
@@ -226,6 +226,20 @@
   "name": "junk_camp_stove",
   "prop": true
  },
+ "junk_car_door": {
+  "height": 0.11999999731779099,
+  "label": "Junk: car door",
+  "max": [
+   0.550000011920929,
+   0.7566558122634888
+  ],
+  "min": [
+   -0.550000011920929,
+   -0.3100000023841858
+  ],
+  "name": "junk_car_door",
+  "prop": true
+ },
  "junk_cardboard_box": {
   "height": 0.5600000023841858,
   "label": "Junk: cardboard box",
@@ -308,6 +322,20 @@
    -0.5
   ],
   "name": "junk_mattress",
+  "prop": true
+ },
+ "junk_rubble": {
+  "height": 0.45657849311828613,
+  "label": "Junk: rubble",
+  "max": [
+   0.3707398474216461,
+   0.3400055766105652
+  ],
+  "min": [
+   -0.33515727519989014,
+   -0.23216941952705383
+  ],
+  "name": "junk_rubble",
   "prop": true
  },
  "junk_sleeping_bag": {
@@ -542,14 +570,56 @@
   "height": 0.3100000023841858,
   "label": "Vacuum backpack",
   "max": [
-   0.2549999952316284,
-   0.27549999952316284
+   0.25999999046325684,
+   0.27300000190734863
   ],
   "min": [
    -0.3089999854564667,
    -0.029999999329447746
   ],
   "name": "salvage_backpack",
+  "prop": true
+ },
+ "salvage_trailer": {
+  "height": 1.7400000095367432,
+  "label": "Salvage trailer",
+  "max": [
+   1.2999999523162842,
+   1.1399999856948853
+  ],
+  "min": [
+   -1.2999999523162842,
+   -2.9800000190734863
+  ],
+  "name": "salvage_trailer",
+  "prop": true
+ },
+ "salvage_truck": {
+  "height": 2.2699999809265137,
+  "label": "Salvage truck",
+  "max": [
+   1.4500000476837158,
+   1.892797589302063
+  ],
+  "min": [
+   -1.4500000476837158,
+   -2.2799999713897705
+  ],
+  "name": "salvage_truck",
+  "prop": true
+ },
+ "salvage_truck_wheel": {
+  "height": 0.38651740550994873,
+  "label": "Salvage truck wheel",
+  "max": [
+   0.1599999964237213,
+   0.38651740550994873
+  ],
+  "min": [
+   -0.11999999731779099,
+   -0.38651740550994873
+  ],
+  "name": "salvage_truck_wheel",
   "prop": true
  },
  "shopping_center": {
@@ -632,6 +702,20 @@
    -1.4500000476837158
   ],
   "name": "trash_grinder",
+  "prop": true
+ },
+ "truck_shelter": {
+  "height": 4.059999942779541,
+  "label": "Truck shelter",
+  "max": [
+   6.440000057220459,
+   3.299999952316284
+  ],
+  "min": [
+   -3.0,
+   -3.4000000953674316
+  ],
+  "name": "truck_shelter",
   "prop": true
  },
  "vacuum_wand": {

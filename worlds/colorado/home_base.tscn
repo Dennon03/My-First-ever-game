@@ -10,6 +10,11 @@
 [ext_resource type="Script" path="res://scripts/salvage/grinder.gd" id="9_grinder"]
 [ext_resource type="Script" path="res://scripts/salvage/incinerator.gd" id="10_incin"]
 [ext_resource type="Script" path="res://scripts/salvage/salvage_world.gd" id="11_salvage"]
+[ext_resource type="Script" path="res://scripts/base/reconstruction_chamber.gd" id="12_chamber"]
+[ext_resource type="Script" path="res://scripts/salvage/vacuum_rack.gd" id="13_rack"]
+[ext_resource type="PackedScene" path="res://assets/buildings/truck_shelter/truck_shelter.gltf" id="14_shelter"]
+[ext_resource type="Script" path="res://scripts/salvage/salvage_truck.gd" id="15_truck"]
+[ext_resource type="Script" path="res://scripts/salvage/salvage_trailer.gd" id="16_trailer"]
 
 [sub_resource type="BoxShape3D" id="leaf_shape"]
 size = Vector3(7, 5.5, 0.35)
@@ -98,11 +103,14 @@ omni_range = 1.8
 position = Vector3(-11.1, 4.75, -4.3)
 script = ExtResource("8_gen")
 
-[node name="TerminalGlow" type="OmniLight3D" parent="Level1"]
-position = Vector3(7.7, 2.6, 0.1)
-light_color = Color(0.2, 0.9, 0.75, 1)
-light_energy = 0.5
-omni_range = 2.0
+[node name="VacuumRack" type="Node3D" parent="Level1"]
+position = Vector3(8.65, 1.2, 0.6)
+script = ExtResource("13_rack")
+
+[node name="ReconstructionChamber" type="Node3D" parent="Level1"]
+position = Vector3(7.65, 1.28, -2.55)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("12_chamber")
 
 [node name="DoorFloodL" type="SpotLight3D" parent="Level1"]
 position = Vector3(-2.2, 7.6, 8.95)
@@ -151,3 +159,14 @@ script = ExtResource("10_incin")
 
 [node name="SalvageWorld" type="Node3D" parent="."]
 script = ExtResource("11_salvage")
+
+[node name="TruckShelter" parent="." instance=ExtResource("14_shelter")]
+position = Vector3(11.5, 0, 13.5)
+
+[node name="Truck" type="CharacterBody3D" parent="."]
+position = Vector3(11.5, 0.05, 13.2)
+script = ExtResource("15_truck")
+
+[node name="Trailer" type="AnimatableBody3D" parent="."]
+position = Vector3(15.9, 0.04, 13.5)
+script = ExtResource("16_trailer")

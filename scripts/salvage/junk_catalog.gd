@@ -22,6 +22,8 @@ const JUNK := {
 	"camp_stove":    {"name": "Camp stove",    "model": "junk_camp_stove",    "units": 1},
 	"bucket":        {"name": "Bucket",        "model": "junk_bucket",        "units": 1},
 	"barrel":        {"name": "Drum",          "model": "junk_barrel",        "units": 4},
+	"rubble":        {"name": "Rubble",        "model": "junk_rubble",        "units": 2},
+	"car_door":      {"name": "Car door",      "model": "junk_car_door",      "units": 3},
 }
 
 const SMALL := ["can", "can", "can", "bottle", "bottle", "wrapper", "wrapper", "paper", "paper",

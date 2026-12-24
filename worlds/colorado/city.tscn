@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://assets/buildings/fast_food/fast_food.gltf" id="24_olmfd"]
 [ext_resource type="ArrayMesh" path="res://worlds/colorado/city_parking_stripes.res" id="25_tfl7w"]
 [ext_resource type="PackedScene" path="res://assets/buildings/lot_light/lot_light.gltf" id="26_jne3k"]
+[ext_resource type="Script" path="res://scripts/salvage/store_zone.gd" id="27_store"]
 
 [node name="City" type="Node3D" unique_id=2021079983]
 
@@ -249,3 +250,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337.875, 10.982579, 155.9)
 
 [node name="LotLight47" type="Node3D" parent="LotLights" unique_id=770656040 instance=ExtResource("26_jne3k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.875, 10.982579, 155.9)
+
+[node name="CleanupZone" type="Node3D" parent="Buildings/FastFood"]
+script = ExtResource("27_store")
+store = "fast_food"
+
+[node name="CleanupZone" type="Node3D" parent="Buildings/AutoRepair"]
+script = ExtResource("27_store")
+store = "auto_repair"

@@ -16,6 +16,8 @@ const GAUGE_SIZE := Vector2(0.33, 0.78)
 const PRESS_TIME := 2.4
 
 var interact_radius := 3.9
+## Which grinder's fill this is in the save ("" = the depot's; the shops name theirs).
+var key := ""
 var busy := false
 
 var _rollers: Array[Node3D] = []
@@ -38,8 +40,12 @@ func _ready() -> void:
 	_build_dust()
 	Salvage.changed.connect(_update_gauge)
 	_update_gauge()
-	if Salvage.grinder >= Salvage.GRINDER_CUBE:
+	if _fill() >= Salvage.GRINDER_CUBE:
 		press.call_deferred()
+
+
+func _fill() -> int:
+	return Salvage.grinder_units(key)
 
 
 func _build_rollers() -> void:
@@ -85,7 +91,7 @@ func _build_gauge() -> void:
 
 
 func _update_gauge() -> void:
-	var k := clampf(float(Salvage.grinder) / Salvage.GRINDER_CUBE, 0.0, 1.0)
+	var k := clampf(float(_fill()) / Salvage.GRINDER_CUBE, 0.0, 1.0)
 	var h := maxf(GAUGE_SIZE.y * k, 0.001)
 	(_gauge.mesh as QuadMesh).size = Vector2(GAUGE_SIZE.x, h)
 	_gauge.position = GAUGE + Vector3(0, h / 2.0, 0.001)
@@ -133,7 +139,7 @@ func can_target() -> bool:
 		return true
 	if tool.cart:
 		return true
-	return tool.hands_free() and Salvage.grinder > 0 and not busy and _feeding == 0
+	return tool.hands_free() and _fill() > 0 and not busy and _feeding == 0
 
 
 func get_prompt() -> String:
@@ -144,7 +150,7 @@ func get_prompt() -> String:
 		return "E  Throw %s in the grinder" % (tool.held as JunkItem).display_name()
 	if tool.cart:
 		return "Cart is empty" if tool.cart.items.is_empty() else "E  Tip the cart into the grinder"
-	return "E  Press a cube now (%d/%d)" % [Salvage.grinder, Salvage.GRINDER_CUBE]
+	return "E  Press a cube now (%d/%d)" % [_fill(), Salvage.GRINDER_CUBE]
 
 
 func interact() -> String:
@@ -157,7 +163,7 @@ func interact() -> String:
 		var batch := tool.cart.take_all()
 		for i in batch.size():
 			feed(batch[i], i * 0.22)
-	elif Salvage.grinder > 0:
+	elif _fill() > 0:
 		press()
 	return ""
 
@@ -195,20 +201,20 @@ func _swallowed(item: JunkItem) -> void:
 	_feeding -= 1
 	_chew = maxf(_chew, 1.2)
 	Salvage.clear(item.id)
-	Salvage.add_grinder(item.units)
+	Salvage.add_grinder(item.units, key)
 	item.queue_free()
-	if Salvage.grinder >= Salvage.GRINDER_CUBE and not busy:
+	if _fill() >= Salvage.GRINDER_CUBE and not busy:
 		press()
 
 
 ## Presses up to one cube's worth into a large cube and pushes it out onto the tray.
 func press() -> void:
-	if busy or Salvage.grinder <= 0:
+	if busy or _fill() <= 0:
 		return
 	busy = true
 	while _feeding > 0:
 		await get_tree().process_frame
-	var units := Salvage.take_grinder(Salvage.GRINDER_CUBE)
+	var units := Salvage.take_grinder(Salvage.GRINDER_CUBE, key)
 	_chew = PRESS_TIME
 	await get_tree().create_timer(PRESS_TIME).timeout
 	# Wait for the tray to be clear of the last cube.
@@ -227,7 +233,7 @@ func press() -> void:
 		cube.freeze = false
 		cube.sleeping = false
 		busy = false
-		if Salvage.grinder >= Salvage.GRINDER_CUBE:
+		if _fill() >= Salvage.GRINDER_CUBE:
 			press())
 
 

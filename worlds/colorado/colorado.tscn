@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://worlds/colorado/home_base.tscn" id="6_base"]
 [ext_resource type="PackedScene" path="res://assets/buildings/river_bridge/river_bridge.gltf" id="7_bridge"]
 [ext_resource type="PackedScene" path="res://worlds/colorado/streets.tscn" id="8_streets"]
+[ext_resource type="Script" path="res://scripts/world/toxic_water.gd" id="9_toxic"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_nuipp"]
 _shader_parameters = {
@@ -146,3 +147,6 @@ position = Vector3(157.081, 14.81, 231.22)
 rotation = Vector3(0, -0.363, 0)
 
 [node name="Streets" parent="." instance=ExtResource("8_streets")]
+
+[node name="ToxicWater" type="Node" parent="."]
+script = ExtResource("9_toxic")

@@ -1,4 +1,10 @@
-"""Builds the salvage bot: model, rig, baked textures, animations, .blend and .glb.
+"""Builds the player: a robot scientist left behind in the wasteland - once-white armour,
+now grimy, chipped to rust and patched with salvage (a hazard-striped knee cap,
+tape, a bolted plate), tarnished brass accents
+(pens in a breast pocket, an ID badge, a belt of sample vials and a wrist computer),
+a visor helmet and a scientist's goggles up on top (files keep the salvage_bot
+name). Model, rig, baked textures, animations,
+.blend and .glb.
 
 Run from the project folder (REPLACES salvage_bot.blend and salvage_bot.glb,
 including any edits made by hand in Blender):
@@ -22,7 +28,7 @@ scene = bpy.context.scene
 scene.render.fps = 30
 
 # --- Materials: painted metal with edge wear and grime, baked to textures later ---
-def make_mat(name, color, metal, rough, under=None, stripes=False):
+def make_mat(name, color, metal, rough, under=None, stripes=False, dirt=0.75):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -37,11 +43,15 @@ def make_mat(name, color, metal, rough, under=None, stripes=False):
             else: L(v, n.inputs[i])
         return n.outputs[0]
 
-    def noise(scale, detail=6):
+    def noise(scale, detail=6, stretch=None):
         n = N("ShaderNodeTexNoise")
         n.inputs["Scale"].default_value = scale
         n.inputs["Detail"].default_value = detail
-        L(coord.outputs["Object"], n.inputs["Vector"])
+        v = coord.outputs["Object"]
+        if stretch:                                   # e.g. (1, 1, 0.06): long vertical streaks
+            mp = N("ShaderNodeMapping"); mp.inputs["Scale"].default_value = stretch
+            L(v, mp.inputs["Vector"]); v = mp.outputs["Vector"]
+        L(v, n.inputs["Vector"])
         return n.outputs["Fac"]
 
     def ramp(v, lo, hi):
@@ -79,6 +89,9 @@ def make_mat(name, color, metal, rough, under=None, stripes=False):
         base = mix(ramp(w.outputs["Fac"], 0.48, 0.52), (0.025, 0.025, 0.025), base)
     if under:
         bare = mix(rust, under, (0.16, 0.055, 0.018))
+        # Rust run-off: long vertical streaks, only in patches.
+        streaks = math_node("MULTIPLY", ramp(noise(26, 3, (1, 1, 0.07)), 0.56, 0.74), ramp(noise(2.5, 2), 0.42, 0.62))
+        base = mix(math_node("MULTIPLY", streaks, 0.55), base, (0.21, 0.1, 0.035))
         col = mix(chips, base, bare)
         metal_out = math_node("MULTIPLY", chips, math_node("SUBTRACT", 0.85, math_node("MULTIPLY", rust, 0.7)))
         metal_out = math_node("ADD", metal_out, metal, True)
@@ -89,7 +102,7 @@ def make_mat(name, color, metal, rough, under=None, stripes=False):
     else:
         col = base
         metal_out = math_node("ADD", metal, 0.0)
-    col = mix(math_node("MULTIPLY", grime, 0.75), col, (0.035, 0.026, 0.017))
+    col = mix(math_node("MULTIPLY", grime, dirt), col, (0.035, 0.026, 0.017))
     rough_out = math_node("ADD", rough, math_node("ADD",
         math_node("MULTIPLY", grime, 0.25), math_node("MULTIPLY", math_node("SUBTRACT", noise(30), 0.5), 0.3)), True)
     orm = N("ShaderNodeCombineColor")
@@ -105,12 +118,22 @@ BAKE = {}
 STEEL = (0.36, 0.34, 0.31)
 make_mat("orange", (0.50, 0.135, 0.028), 0.0, 0.55, STEEL)
 make_mat("teal", (0.075, 0.20, 0.19), 0.0, 0.55, STEEL)
-make_mat("cream", (0.48, 0.42, 0.29), 0.0, 0.6, STEEL)
-make_mat("hazard", (0.62, 0.36, 0.03), 0.0, 0.55, STEEL, stripes=True)
 make_mat("steel", (0.34, 0.33, 0.31), 0.85, 0.42)
 make_mat("dark", (0.085, 0.085, 0.09), 0.6, 0.5)
 make_mat("rubber", (0.022, 0.022, 0.024), 0.0, 0.8)
 make_mat("glass", (0.012, 0.012, 0.014), 0.2, 0.08)
+make_mat("lens", (0.02, 0.06, 0.07), 0.3, 0.06)
+make_mat("shell", (0.6, 0.57, 0.5), 0.0, 0.45, STEEL, dirt=1.0)   # worn white armour, chipped to rusty steel
+make_mat("gold", (0.48, 0.35, 0.15), 0.3, 0.55, STEEL)     # tarnished brass accents
+make_mat("tape", (0.3, 0.3, 0.28), 0.0, 0.85)              # duct-tape repairs
+make_mat("rustplate", (0.3, 0.15, 0.06), 0.4, 0.8)         # salvaged patch plate
+make_mat("hazard", (0.62, 0.46, 0.05), 0.0, 0.6, STEEL, stripes=True)  # scavenged knee cap
+make_mat("paper", (0.9, 0.9, 0.86), 0.0, 0.7)              # ID card
+make_mat("blue", (0.05, 0.16, 0.5), 0.0, 0.45)             # badge header, pen
+make_mat("red", (0.55, 0.05, 0.04), 0.0, 0.45)             # pen
+make_mat("leather", (0.16, 0.1, 0.06), 0.0, 0.65)          # sample belt
+make_mat("vial_g", (0.25, 0.85, 0.2), 0.0, 0.15)           # sample liquids
+make_mat("vial_p", (0.5, 0.15, 0.8), 0.0, 0.15)
 
 def glow_mat(name, color, strength):
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -120,7 +143,7 @@ def glow_mat(name, color, strength):
     b.inputs["Emission Strength"].default_value = strength
     b.inputs["Roughness"].default_value = 0.3
     return m
-GLOW = {"eye": glow_mat("EyeGlow", (1.0, 0.27, 0.02), 1.8),
+GLOW = {"eye": glow_mat("EyeGlow", (0.25, 0.85, 1.0), 2.2),
         "light": glow_mat("LampGlow", (1.0, 0.06, 0.015), 1.8)}
 MATS = {k: v[0] for k, v in BAKE.items()} | GLOW
 
@@ -158,7 +181,7 @@ def cyl(a, b, r, mat, bone, bevel=0.006, n=24, r2=None):
     return finish(o, mat, bone, bevel)
 
 def ball(c, r, mat, bone, scale=(1, 1, 1)):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=r)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=r)
     o = bpy.context.object; o.location = c; o.scale = scale
     return finish(o, mat, bone, 0)
 
@@ -168,10 +191,11 @@ def ring(c, axis, R, r, mat, bone):
     o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector(axis).to_track_quat("Z", "Y")
     return finish(o, mat, bone, 0)
 
-def tube(pts, r, mat, bone):
+def tube(pts, r, mat, bone, cyclic=False):
     cu = bpy.data.curves.new("tube", "CURVE"); cu.dimensions = "3D"
     cu.bevel_depth = r; cu.bevel_resolution = 2; cu.resolution_u = 8
     sp = cu.splines.new("BEZIER"); sp.bezier_points.add(len(pts) - 1)
+    sp.use_cyclic_u = cyclic
     for p, co in zip(sp.bezier_points, pts):
         p.co = co; p.handle_left_type = p.handle_right_type = "AUTO"
     o = bpy.data.objects.new("tube", cu); scene.collection.objects.link(o)
@@ -185,122 +209,161 @@ def bolts(pts, axis, bone, r=0.009):
     for p in pts:
         p = Vector(p); cyl(p - ax * 0.004, p + ax * 0.007, r, "steel", bone, 0.002, 6)
 
-# --- Pelvis and torso ---
-box((0, 0, 0.93), (0.27, 0.19, 0.12), "dark", "hips", 0.02)
-box((0, -0.095, 0.915), (0.13, 0.04, 0.15), "hazard", "hips", 0.01, rot=(0, 0, 0))
-box((0, 0.10, 0.925), (0.16, 0.035, 0.12), "steel", "hips")
-for s in (1, -1):
-    cyl((s * 0.10, 0, 0.92), (s * 0.20, 0, 0.92), 0.066, "steel", "hips")
-for z, r in ((0.995, 0.088), (1.025, 0.095), (1.055, 0.10)):
-    cyl((0, 0, z - 0.011), (0, 0, z + 0.011), r, "rubber", "spine", 0.008)
-cyl((0, 0, 0.96), (0, 0, 1.10), 0.07, "dark", "spine")
-box((0, 0, 1.245), (0.31, 0.24, 0.32), "orange", "spine", 0.03, top=(1.32, 1.08))
-box((-0.085, -0.134, 1.30), (0.17, 0.03, 0.15), "teal", "spine", 0.008, rot=(-2, 0, 0))   # patched plate
-bolts([(-0.155, -0.152, 1.36), (-0.015, -0.152, 1.36), (-0.155, -0.150, 1.24), (-0.015, -0.150, 1.24)], (0, -1, 0), "spine")
-cyl((0.10, -0.10, 1.295), (0.10, -0.142, 1.295), 0.062, "dark", "spine")                   # power gauge
-ring((0.10, -0.142, 1.295), (0, 1, 0), 0.057, 0.010, "steel", "spine")
-cyl((0.10, -0.13, 1.295), (0.10, -0.146, 1.295), 0.036, "eye", "spine", 0.003)
-for a in (0, 60, 120):
-    d = Vector((math.cos(math.radians(a)), 0, math.sin(math.radians(a)))) * 0.052
-    c = Vector((0.10, -0.149, 1.295)); cyl(c - d, c + d, 0.005, "dark", "spine", 0, 6)
-for i in range(4):
-    box((0, -0.122, 1.205 - i * 0.032), (0.19, 0.028, 0.014), "dark", "spine", 0.004)      # vents
-box((0, 0, 1.412), (0.30, 0.20, 0.035), "steel", "spine", 0.012)
-box((0.03, -0.01, 1.425), (0.10, 0.205, 0.03), "hazard", "spine", 0.006)
-# --- Backpack ---
-box((0, 0.20, 1.27), (0.30, 0.16, 0.30), "cream", "spine", 0.025)
-box((0, 0.285, 1.31), (0.20, 0.02, 0.15), "dark", "spine", 0.006)
-for i in range(4): box((0, 0.297, 1.355 - i * 0.03), (0.17, 0.014, 0.012), "steel", "spine", 0.003)
-for s, m in ((1, "teal"), (-1, "orange")):
-    cyl((s * 0.095, 0.235, 1.03), (s * 0.095, 0.235, 1.155), 0.062, m, "spine", 0.02)
-    ring((s * 0.095, 0.235, 1.10), (0, 0, 1), 0.062, 0.007, "steel", "spine")
-cyl((-0.10, 0.19, 1.40), (-0.10, 0.19, 1.52), 0.030, "steel", "spine")                     # exhaust
-cyl((-0.10, 0.19, 1.515), (-0.10, 0.19, 1.535), 0.036, "dark", "spine")
-tube([(0.12, 0.16, 1.40), (0.17, 0.10, 1.50), (0.10, 0.05, 1.47), (0.06, 0.03, 1.43)], 0.013, "rubber", "spine")
-tube([(0.14, 0.22, 1.18), (0.205, 0.12, 1.11), (0.15, 0.02, 1.10)], 0.014, "rubber", "spine")
-cyl((-0.15, 0.07, 1.455), (0.15, 0.07, 1.455), 0.016, "dark", "spine")                     # roll bar
-cyl((0.10, 0.22, 1.41), (0.10, 0.22, 1.46), 0.022, "dark", "spine")
-cyl((0.10, 0.22, 1.45), (0.10, 0.25, 1.90), 0.006, "steel", "antenna", 0, 8, 0.003)
-ball((0.10, 0.25, 1.90), 0.015, "light", "antenna")
-# --- Head ---
-cyl((0, 0, 1.40), (0, 0, 1.52), 0.048, "rubber", "head")
-for z in (1.445, 1.475): ring((0, 0, z), (0, 0, 1), 0.05, 0.010, "dark", "head")
-box((0, 0, 1.635), (0.30, 0.25, 0.25), "cream", "head", 0.035, top=(0.88, 0.88))
-box((0, -0.105, 1.63), (0.26, 0.06, 0.19), "dark", "head", 0.02)
-box((0, 0.0, 1.765), (0.22, 0.19, 0.03), "orange", "head", 0.01)
-box((0, -0.125, 1.728), (0.27, 0.10, 0.025), "orange", "head", 0.008, rot=(10, 0, 0))      # brow
-box((0, -0.10, 1.525), (0.20, 0.07, 0.045), "steel", "head", 0.012)                        # jaw
-for i in range(5): box((-0.06 + i * 0.03, -0.137, 1.525), (0.012, 0.012, 0.028), "dark", "head", 0.002)
-EX, EZ = 0.025, 1.632
-cyl((EX, -0.10, EZ), (EX, -0.175, EZ), 0.082, "steel", "head")
-ring((EX, -0.175, EZ), (0, 1, 0), 0.072, 0.011, "dark", "head")
-cyl((EX, -0.16, EZ), (EX, -0.178, EZ), 0.063, "glass", "head", 0.003)
-ball((EX, -0.172, EZ), 0.047, "eye", "head", (1, 0.45, 1))
-cyl((-0.095, -0.12, 1.655), (-0.095, -0.15, 1.655), 0.024, "steel", "head")                # small sensor
-ball((-0.095, -0.148, 1.655), 0.015, "light", "head", (1, 0.6, 1))
-cyl((0.12, 0, 1.63), (0.172, 0, 1.63), 0.06, "steel", "head"); cyl((0.16, 0, 1.63), (0.182, 0, 1.63), 0.035, "dark", "head")
-cyl((-0.12, 0, 1.63), (-0.165, 0, 1.63), 0.06, "orange", "head"); cyl((-0.15, 0, 1.63), (-0.176, 0, 1.63), 0.035, "dark", "head")
-box((0.10, 0.02, 1.71), (0.09, 0.13, 0.025), "teal", "head", 0.005, rot=(0, 64, 0))        # welded patch
-tube([(-0.12, 0.09, 1.58), (-0.15, 0.14, 1.51), (-0.09, 0.12, 1.43)], 0.012, "rubber", "head")
-# --- Arms (hang straight down at rest) ---
-SX = 0.285
+# --- Futuristic humanoid: glossy white armour shells with gold accent stripes over dark
+# mechanical joints, a sensor-cluster head (scientist's goggles pushed up on top) and a
+# glowing chest light. Every part is rigid on one bone. ---
+# --- Pelvis ---
+box((0, 0, 0.94), (0.28, 0.19, 0.12), "shell", "hips", 0.035, top=(1.05, 1.0))
+box((0, -0.097, 0.95), (0.08, 0.006, 0.06), "gold", "hips", 0.003, top=(1.5, 1))
+for s_ in (1, -1):
+    cyl((s_ * 0.1, 0, 0.92), (s_ * 0.19, 0, 0.92), 0.058, "dark", "hips", 0.004)             # hip joint
+# --- Torso: mechanical abdomen, armoured chest, chest light ---
+cyl((0, 0, 0.97), (0, 0, 1.12), 0.085, "dark", "spine", 0.004, 24)                          # abdomen
+for z in (1.0, 1.04, 1.08):
+    cyl((0, 0, z - 0.006), (0, 0, z + 0.006), 0.091, "steel", "spine", 0.003, 24)
+box((0, 0, 1.275), (0.30, 0.20, 0.33), "shell", "spine", 0.06, top=(1.35, 1.08))            # chest
+box((0, 0.004, 1.448), (0.36, 0.17, 0.035), "dark", "spine", 0.014)                         # yoke
+for s_ in (1, -1):
+    box((s_ * 0.048, -0.106, 1.322), (0.012, 0.006, 0.17), "gold", "spine", 0.002, rot=(0, s_ * -22, 0))
+cyl((0, -0.098, 1.32), (0, -0.112, 1.32), 0.04, "steel", "spine", 0.003, 28)               # chest light
+cyl((0, -0.108, 1.32), (0, -0.116, 1.32), 0.03, "eye", "spine", 0.002, 28)
+box((0, 0.105, 1.26), (0.2, 0.012, 0.22), "dark", "spine", 0.006)                          # back plate
+# Rusty plate bolted over a hole low on the chest (robot's right).
+box((-0.095, -0.104, 1.175), (0.075, 0.006, 0.058), "rustplate", "spine", 0.002, rot=(0, 6, 0))
+for (bx, bz) in ((-0.124, 1.152), (-0.066, 1.152), (-0.124, 1.198), (-0.066, 1.198)):
+    cyl((bx, -0.106, bz), (bx, -0.111, bz), 0.005, "steel", "spine", 0.001, 8)
+# Scientist kit: a breast pocket of pens (robot's right), a clipped-on ID badge (left),
+# a sample belt with test-tube vials and a pouch.
+box((-0.115, -0.110, 1.320), (0.066, 0.01, 0.072), "shell", "spine", 0.004)                  # pocket
+box((-0.115, -0.116, 1.354), (0.066, 0.004, 0.006), "gold", "spine", 0.001)                # pocket hem
+for (px, pm) in ((-0.132, "blue"), (-0.117, "red"), (-0.102, "dark")):
+    cyl((px, -0.108, 1.33), (px, -0.108, 1.382), 0.0055, pm, "spine", 0.001, 12)           # pen
+    cyl((px, -0.108, 1.382), (px, -0.108, 1.39), 0.0045, "steel", "spine", 0.001, 12)
+    box((px, -0.115, 1.365), (0.003, 0.003, 0.03), "steel", "spine", 0.0)                   # pen clip
+box((0.112, -0.107, 1.355), (0.014, 0.012, 0.012), "steel", "spine", 0.002)                # badge clip
+box((0.112, -0.112, 1.305), (0.054, 0.004, 0.08), "paper", "spine", 0.003, rot=(0, -4, 0)) # ID card
+box((0.112, -0.115, 1.332), (0.054, 0.002, 0.022), "blue", "spine", 0.0, rot=(0, -4, 0))   # card header
+box((0.098, -0.115, 1.300), (0.02, 0.002, 0.024), "dark", "spine", 0.0, rot=(0, -4, 0))     # photo
+for i in range(3):
+    box((0.124, -0.115, 1.307 - i * 0.007), (0.018, 0.002, 0.003), "dark", "spine", 0.0, rot=(0, -4, 0))
+for i in range(7):
+    box((0.096 + i * 0.005, -0.115, 1.277), (0.0025 if i % 2 else 0.0015, 0.002, 0.012), "dark", "spine", 0.0)  # barcode
+cyl((0, 0, 0.996), (0, 0, 1.032), 0.097, "leather", "spine", 0.002, 32)                    # sample belt
+cyl((0, -0.096, 1.006), (0, -0.104, 1.006), 0.018, "gold", "spine", 0.002, 20)             # buckle
+a_ = math.radians(42)
+t_ = Vector((math.cos(a_), -math.sin(a_), 0)); o_ = Vector((-math.sin(a_), -math.cos(a_), 0))
+hc = o_ * 0.104 + Vector((0, 0, 1.014))
+box(hc, (0.066, 0.016, 0.03), "dark", "spine", 0.004, rot=(0, 0, -42))                     # vial holder
+for i, vm in enumerate(("vial_g", "eye", "vial_p")):
+    v = hc + t_ * (i - 1) * 0.02 + o_ * 0.004
+    cyl(v + Vector((0, 0, -0.012)), v + Vector((0, 0, 0.07)), 0.0075, vm, "spine", 0.002, 12)   # vial
+    cyl(v + Vector((0, 0, 0.068)), v + Vector((0, 0, 0.08)), 0.0085, "steel", "spine", 0.002, 12)
+pc = Vector((math.sin(a_), -math.cos(a_), 0)) * 0.108 + Vector((0, 0, 1.0))
+box(pc, (0.05, 0.026, 0.05), "leather", "spine", 0.008, rot=(0, 0, 42))                    # pouch
+box(pc + Vector((math.sin(a_), -math.cos(a_), 0)) * 0.012 + Vector((0, 0, 0.02)),
+    (0.052, 0.008, 0.018), "leather", "spine", 0.004, rot=(0, 0, 42))                        # flap
+# --- Head: a smooth, elongated white helmet with a wraparound black glass visor, a white
+# jaw piece jutting out below it, big round ear sensors with a camera lens in the middle,
+# and a slim exposed mechanical neck with orange and black cables; goggles up on top. ---
+cyl((0, 0.005, 1.42), (0, 0.005, 1.54), 0.02, "dark", "head", 0.003)                         # neck spine
+for s_ in (1, -1):
+    box((s_ * 0.026, 0.012, 1.49), (0.012, 0.028, 0.1), "dark", "head", 0.003)            # neck strut
+    cyl((s_ * 0.034, 0.012, 1.505), (s_ * 0.022, 0.012, 1.505), 0.01, "steel", "head", 0.002)
+cyl((0, 0.005, 1.432), (0, 0.005, 1.442), 0.032, "steel", "head", 0.002)                   # neck collar
+for k, (a, m) in enumerate(((0.4, "orange"), (1.0, "orange"), (2.3, "rubber"), (3.6, "orange"),
+                            (4.6, "rubber"), (5.4, "orange"))):
+    cyl((0.036 * math.cos(a), 0.036 * math.sin(a) + 0.005, 1.425),
+        (0.024 * math.cos(a + 0.5), 0.024 * math.sin(a + 0.5) + 0.005, 1.54),
+        0.0045, m, "head", 0.0, 8)                                                           # neck cables
+HZ = 1.615
+# Motorcycle-style helmet: a round dome, fuller at the back and sides, a chin bar with
+# vents under a visor shield that stands proud of the shell, visor pivots on the sides
+# (with small sensor lenses), a brow vent, a rear spoiler and a rubber trim round the
+# bottom edge.
+ball((0, 0.01, HZ + 0.012), 0.122, "shell", "head", (0.88, 1.08, 1.0))                     # dome
+ball((0, 0.028, HZ - 0.035), 0.104, "shell", "head", (0.92, 1.0, 0.85))                    # lower back and sides
+ball((0, -0.035, HZ), 0.11, "glass", "head", (0.92, 1.0, 0.62))                            # visor shield
+ball((0, -0.04, HZ - 0.066), 0.08, "shell", "head", (0.95, 1.3, 0.5))                      # chin bar
+for i in (-1, 0, 1):
+    box((i * 0.02, -0.14, HZ - 0.066), (0.009, 0.012, 0.022), "dark", "head", 0.002)       # chin vents
+tube([Vector((0.062 * math.sin(t), 0.028 - 0.066 * math.cos(t), HZ - 0.105)) for t in [k * math.tau / 24 for k in range(24)]],
+     0.008, "rubber", "head", cyclic=True)                                                   # bottom trim
+for s_ in (1, -1):
+    cyl((s_ * 0.098, -0.005, HZ + 0.006), (s_ * 0.11, -0.005, HZ + 0.006), 0.03, "dark", "head", 0.004, 24)  # visor pivot
+    cyl((s_ * 0.108, -0.005, HZ + 0.006), (s_ * 0.114, -0.005, HZ + 0.006), 0.014, "steel", "head", 0.002, 16)
+    cyl((s_ * 0.113, -0.005, HZ + 0.006), (s_ * 0.116, -0.005, HZ + 0.006), 0.008, "lens", "head", 0.0, 16)
+box((0, -0.057, HZ + 0.118), (0.045, 0.02, 0.01), "dark", "head", 0.003, rot=(33, 0, 0))     # brow vent
+box((0, 0.11, HZ + 0.085), (0.07, 0.035, 0.014), "shell", "head", 0.006, rot=(-40, 0, 0))   # rear spoiler
+# Goggles pushed up onto the forehead, the strap running all the way round the helmet
+# (higher at the front than the back), hugging the shell.
+HC, HA = Vector((0, 0.01, HZ + 0.012)), Vector((0.122 * 0.88, 0.122 * 1.08, 0.122))  # helmet dome ellipsoid
+def on_helmet(th, z, off):
+    f = math.sqrt(max(0.0, 1 - ((z - HC.z) / HA.z) ** 2))
+    return Vector(((HA.x * f + off) * math.sin(th), HC.y - (HA.y * f + off) * math.cos(th), z))
+strap = [on_helmet(k * math.tau / 24, HZ + 0.075 + 0.014 * math.cos(k * math.tau / 24), 0.004) for k in range(24)]
+tube(strap, 0.0065, "rubber", "head", cyclic=True)
+for s_ in (1, -1):
+    th = s_ * math.radians(27)
+    c = on_helmet(th, HZ + 0.075 + 0.014 * math.cos(th), 0.006)
+    d = Vector(((c.x - HC.x) / HA.x ** 2, (c.y - HC.y) / HA.y ** 2, (c.z - HC.z) / HA.z ** 2)).normalized()
+    cyl(c - d * 0.004, c + d * 0.02, 0.02, "steel", "head", 0.004, 20)                     # goggle frame
+    cyl(c + d * 0.016, c + d * 0.022, 0.0155, "lens", "head", 0.0, 20)                     # goggle lens
+bc = on_helmet(0.0, HZ + 0.089, 0.012)
+box(bc, (0.03, 0.008, 0.008), "steel", "head", 0.002)                                       # goggle bridge
+# Head lamp on the left side under the ear sensor, on a bracket, shining forward; the beam
+# and the lit lens are added in Godot (scripts/salvage/head_lamp.gd, toggled with F).
+box((0.099, 0.0, HZ - 0.045), (0.02, 0.02, 0.016), "steel", "head", 0.003)                 # bracket
+cyl((0.114, 0.02, HZ - 0.045), (0.114, -0.056, HZ - 0.045), 0.017, "dark", "head", 0.003, 20)   # lamp body
+cyl((0.114, -0.052, HZ - 0.045), (0.114, -0.06, HZ - 0.045), 0.02, "steel", "head", 0.002, 20)  # bezel
+cyl((0.114, -0.058, HZ - 0.045), (0.114, -0.0605, HZ - 0.045), 0.014, "glass", "head", 0.0, 20) # lens
+# --- Arms: shoulder pods with gold caps, armoured upper arms and bulky forearms over
+# dark joints, dark mechanical hands (hang straight down at rest) ---
+SX = 0.23
 for s, n in ((1, "L"), (-1, "R")):
     x = s * SX
     ua, fa, ha = "upper_arm_" + n, "forearm_" + n, "hand_" + n
-    cyl((s * 0.16, 0, 1.355), (s * 0.25, 0, 1.355), 0.052, "dark", "spine")
-    ball((x, 0, 1.355), 0.078, "steel", ua)
-    cyl((x, 0, 1.34), (x, 0, 1.10), 0.038, "dark", ua)
-    if n == "R":   # oversized salvaged pauldron on one side only
-        box((x - 0.025, 0, 1.385), (0.19, 0.22, 0.13), "orange", ua, 0.03, top=(0.72, 0.8))
-        box((x - 0.112, 0, 1.335), (0.02, 0.16, 0.10), "hazard", ua, 0.006)
-        bolts([(x - 0.124, sy * 0.06, 1.36) for sy in (1, -1)], (-1, 0, 0), ua)
-    else:
-        box((x + 0.02, 0, 1.385), (0.14, 0.16, 0.085), "teal", ua, 0.025, top=(0.7, 0.8))
-    box((x, 0, 1.215), (0.092, 0.10, 0.13), "teal" if n == "L" else "cream", ua, 0.018)
-    cyl((x - 0.052, 0, 1.085), (x + 0.052, 0, 1.085), 0.052, "steel", ua)
-    cyl((x, 0, 1.08), (x, 0, 0.83), 0.034, "dark", fa)
-    if n == "R":
-        box((x, 0, 0.945), (0.13, 0.14, 0.19), "orange", fa, 0.022, top=(0.85, 0.85))
-        box((x - 0.07, 0, 0.945), (0.02, 0.075, 0.13), "steel", fa, 0.005)
-    else:
-        box((x, 0, 0.945), (0.105, 0.115, 0.18), "cream", fa, 0.02, top=(0.85, 0.85))
-        cyl((x + 0.02, -0.06, 0.88), (x + 0.02, -0.06, 1.01), 0.018, "steel", fa)
-    tube([(x, 0.045, 1.16), (x, 0.085, 1.085), (x, 0.06, 1.0)], 0.011, "rubber", fa)
-    ring((x, 0, 0.835), (0, 0, 1), 0.042, 0.012, "rubber", fa)
-    box((x, -0.005, 0.775), (0.062, 0.105, 0.09), "dark", ha, 0.015)
-    for i in range(3):
-        fy = -0.045 + i * 0.038
-        box((x, fy, 0.71), (0.034, 0.030, 0.065), "steel", ha, 0.008)
-        box((x - s * 0.012, fy, 0.66), (0.030, 0.027, 0.055), "dark", ha, 0.008, rot=(0, s * 18, 0))
-    box((x - s * 0.035, -0.055, 0.745), (0.03, 0.032, 0.08), "steel", ha, 0.008, rot=(0, s * 22, 0))
-# --- Legs ---
+    ball((x, 0, 1.37), 0.07, "shell", ua, (1.05, 1.0, 0.95))                               # shoulder pod
+    cyl((x + s * 0.062, 0, 1.37), (x + s * 0.076, 0, 1.37), 0.045, "gold", ua, 0.003, 24)  # gold cap
+    cyl((x, 0, 1.33), (x, 0, 1.1), 0.045, "shell", ua, 0.006, 20, 0.04)                    # upper arm
+    if s == 1:                                                                               # taped-up crack
+        for z in (1.27, 1.245, 1.22):
+            cyl((x, 0, z), (x, 0, z - 0.02), 0.0465, "tape", ua, 0.002, 20)
+    box((x + s * 0.04, 0, 1.22), (0.008, 0.04, 0.1), "gold", ua, 0.002)
+    ball((x, 0, 1.085), 0.04, "dark", ua)                                                    # elbow
+    cyl((x - 0.045, 0, 1.085), (x + 0.045, 0, 1.085), 0.026, "steel", ua, 0.003)
+    cyl((x, 0, 1.07), (x, 0, 0.86), 0.056, "shell", fa, 0.008, 20, 0.046)                  # forearm
+    box((x + s * 0.047, -0.01, 0.97), (0.01, 0.055, 0.09), "gold", fa, 0.003)
+    cyl((x, 0, 0.866), (x, 0, 0.846), 0.048, "gold", fa, 0.003, 20)                        # wrist ring
+    cyl((x, 0, 0.85), (x, 0, 0.815), 0.026, "steel", fa, 0.003)                             # wrist
+    if s == 1:                                                                               # wrist computer
+        box((x, -0.054, 0.935), (0.052, 0.014, 0.078), "dark", fa, 0.005)
+        box((x, -0.0615, 0.94), (0.04, 0.002, 0.052), "eye", fa, 0.0)
+        box((x, -0.0615, 0.905), (0.03, 0.002, 0.006), "light", fa, 0.0)
+    box((x, -0.004, 0.77), (0.03, 0.084, 0.085), "dark", ha, 0.012)                         # palm
+    box((x + s * 0.016, -0.004, 0.775), (0.004, 0.06, 0.05), "steel", ha, 0.002)            # back plate
+    for i in range(4):
+        fy = -0.03 + i * 0.02
+        ln = (0.040, 0.046, 0.044, 0.036)[i]
+        box((x, fy, 0.727 - ln / 2), (0.017, 0.016, ln), "dark", ha, 0.006)
+        box((x - s * 0.005, fy, 0.727 - ln - 0.014), (0.015, 0.015, 0.03), "dark", ha, 0.006, rot=(0, s * 14, 0))
+        box((x, fy, 0.727 - ln - 0.001), (0.0175, 0.0165, 0.004), "steel", ha, 0.0)         # knuckle
+    box((x - s * 0.016, -0.05, 0.75), (0.016, 0.018, 0.05), "dark", ha, 0.006, rot=(0, s * 22, -s * 10))  # thumb
+# --- Legs: armoured thighs and shins with gold strips, dark knees, white boots ---
 LX, HIP, KNEE, ANK = 0.135, 0.92, 0.52, 0.12
 for s, n in ((1, "L"), (-1, "R")):
     x = s * LX
     th, sh, ft = "thigh_" + n, "shin_" + n, "foot_" + n
-    cyl((x, 0, 0.91), (x, 0, KNEE), 0.044, "dark", th)
-    cyl((x + s * 0.058, 0, 0.92), (x + s * 0.085, 0, 0.92), 0.05, "dark", th)
-    box((x, -0.005, 0.74), (0.135, 0.145, 0.22), "orange" if n == "L" else "cream", th, 0.025, top=(1.1, 1.1))
-    if n == "R":
-        box((x - 0.078, 0, 0.74), (0.02, 0.09, 0.15), "teal", th, 0.006)
-        bolts([(x - 0.09, 0, z) for z in (0.69, 0.79)], (-1, 0, 0), th)
-    else:
-        box((x + 0.085, 0.0, 0.72), (0.05, 0.11, 0.13), "dark", th, 0.012)                 # tool pouch
-        box((x + 0.087, 0.0, 0.775), (0.056, 0.116, 0.03), "steel", th, 0.008)
-    cyl((x - 0.062, 0, KNEE), (x + 0.062, 0, KNEE), 0.058, "steel", th)
-    box((x, -0.062, KNEE), (0.10, 0.035, 0.12), "hazard" if n == "L" else "steel", sh, 0.012)
-    cyl((x, 0, KNEE), (x, 0, ANK), 0.038, "dark", sh)
-    box((x, 0.0, 0.32), (0.135, 0.15, 0.24), "orange" if n == "R" else "steel", sh, 0.025, top=(0.85, 0.88))
-    box((x, -0.076, 0.31), (0.07, 0.02, 0.17), "cream" if n == "R" else "orange", sh, 0.006)
-    cyl((x, 0.085, 0.20), (x, 0.085, 0.36), 0.020, "steel", sh)                            # piston
-    cyl((x, 0.085, 0.34), (x, 0.06, 0.46), 0.011, "steel", sh, 0.002)
-    ring((x, 0, 0.175), (0, 0, 1), 0.058, 0.016, "rubber", sh)
-    cyl((x - 0.07, 0, ANK), (x + 0.07, 0, ANK), 0.046, "steel", ft)
-    box((x, -0.02, 0.085), (0.155, 0.20, 0.11), "dark", ft, 0.02, top=(0.85, 0.8))
-    box((x, -0.135, 0.075), (0.165, 0.15, 0.09), "orange" if n == "L" else "teal", ft, 0.03, top=(0.9, 0.75))
-    box((x, 0.085, 0.075), (0.14, 0.05, 0.085), "steel", ft, 0.012)
-    box((x, -0.05, 0.018), (0.175, 0.34, 0.036), "rubber", ft, 0.008)
-    for i in range(5): box((x, -0.185 + i * 0.066, 0.012), (0.185, 0.03, 0.024), "rubber", ft, 0.004)
+    cyl((x, 0, 0.93), (x, 0, 0.55), 0.072, "shell", th, 0.008, 20, 0.056)                  # thigh
+    box((x + s * 0.066, -0.01, 0.75), (0.008, 0.05, 0.2), "gold", th, 0.002)
+    ball((x, 0, KNEE), 0.05, "dark", th)                                                     # knee
+    cyl((x - 0.058, 0, KNEE), (x + 0.058, 0, KNEE), 0.032, "steel", th, 0.003)
+    box((x, -0.052, KNEE + 0.01), (0.07, 0.03, 0.075), "hazard" if s == 1 else "shell", sh, 0.012)  # knee cap (left one scavenged)
+    cyl((x, 0, 0.5), (x, 0, 0.165), 0.06, "shell", sh, 0.008, 20, 0.048)                   # shin
+    box((x, -0.058, 0.34), (0.018, 0.008, 0.2), "gold", sh, 0.002, rot=(4, 0, 0))
+    cyl((x, 0, 0.17), (x, 0, 0.1), 0.03, "dark", sh, 0.003)                                # ankle
+    box((x, -0.04, 0.062), (0.11, 0.28, 0.10), "shell", ft, 0.035, top=(0.85, 0.65))       # boot
+    box((x, -0.04, 0.012), (0.115, 0.29, 0.024), "dark", ft, 0.008)                         # sole
+    box((x, -0.075, 0.1), (0.012, 0.12, 0.012), "gold", ft, 0.002, rot=(-14, 0, 0))
 
 # --- Join, unwrap, bake ---
 bpy.ops.object.select_all(action="DESELECT")

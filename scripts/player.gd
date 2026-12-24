@@ -1,8 +1,10 @@
 ## Third-person controller for the salvage bot.
 ##   WASD: run    Shift: sprint    Ctrl: walk    Space: jump
 ##   Mouse: look (click to capture, Esc to release)    Wheel: zoom
-##   E: interact    Q: set down / let go    F (or left mouse): vacuum    C: compact
+##   E: interact    Q: set down / let go    left mouse: vacuum    F: head lamp    C: compact
 ##   F1: robot / fly camera    (salvage controls: scripts/salvage/salvage_tool.gd)
+## In the truck (scripts/salvage/salvage_truck.gd) the bot is hidden and rides along; the
+## truck takes the keys and the camera follows it.
 ## Starts on the "player_spawn" marker (the charging pad in the home base) if there is one.
 extends CharacterBody3D
 
@@ -25,6 +27,8 @@ const WALK_CLIP_SPEED := 1.17
 const RUN_CLIP_SPEED := 5.0
 
 var controlling := true
+## Held still with no input (dissolving in toxic water, being rebuilt): see set_frozen().
+var frozen := false
 ## Carrying slows the bot down (set by the salvage tool).
 var speed_scale := 1.0
 ## Which clip family plays: "" (hands free), "Carry" (item at the chest) or "Overhead".
@@ -32,6 +36,11 @@ var carry_style := ""
 var _action_time := 0.0          # a one-shot clip (pickup / set down) is playing: no moving
 var _air_time := 0.0
 var _zoom := 3.4
+## The vehicle the bot is driving, or null.
+var vehicle: Node3D = null
+var _walk_zoom := 3.4
+var _camera_skip: Array = []     # bodies the camera arm passes through while driving
+var _look_time := 0.0          # since the mouse last moved (the car camera swings back)
 
 @onready var _model: Node3D = $Model
 @onready var _pivot: Node3D = $CameraPivot
@@ -71,6 +80,79 @@ func _go_to_spawn() -> void:
 	_model.rotation.y = yaw + PI
 
 
+## Teleports onto a marker, facing where it looks (its -Z). look_back turns the camera
+## round to look at the bot from the front.
+func respawn_at(marker: Node3D, look_back := false) -> void:
+	if vehicle:
+		if vehicle.has_method("eject"):
+			vehicle.eject()
+		_leave_vehicle()
+	global_position = marker.global_position
+	velocity = Vector3.ZERO
+	var yaw := marker.global_rotation.y
+	_pivot.rotation.y = yaw + (PI if look_back else 0.0)
+	_model.rotation.y = yaw + PI
+
+
+## Frozen: no input, no movement, idling in place.
+func set_frozen(on: bool) -> void:
+	frozen = on
+	velocity = Vector3.ZERO
+	_action_time = 0.0
+	if on:
+		_play(carry_style + "Idle", 1.0)
+
+
+## True when the player's keys and mouse drive the bot (not the fly camera, not frozen).
+func accepts_input() -> bool:
+	return controlling and not frozen and vehicle == null
+
+
+## Gets in: hidden, no collision, riding the vehicle's seat_position(); the camera pulls
+## back behind it and the terrain builds collision round the vehicle instead.
+func enter_vehicle(v: Node3D) -> void:
+	vehicle = v
+	velocity = Vector3.ZERO
+	collision_layer = 0
+	collision_mask = 0
+	_model.visible = false
+	_walk_zoom = _zoom
+	_zoom = 8.0
+	_pivot.rotation.y = v.global_rotation.y + PI
+	_camera_skip = v.camera_exclusions() if v.has_method("camera_exclusions") else [v.get_rid()]
+	if _camera_skip.size() > 1:
+		_zoom = 10.0                   # towing: pull back to see the trailer too
+	for rid in _camera_skip:
+		_arm.add_excluded_object(rid)
+	if _terrain:
+		_terrain.set_collision_target(v)
+
+
+## Gets out at `spot`, facing yaw (the vehicle's heading).
+func exit_vehicle(spot: Vector3, yaw: float) -> void:
+	_leave_vehicle()
+	global_position = spot
+	_model.rotation.y = yaw
+
+
+func _leave_vehicle() -> void:
+	for rid in _camera_skip:
+		_arm.remove_excluded_object(rid)
+	_camera_skip = []
+	vehicle = null
+	velocity = Vector3.ZERO
+	collision_layer = 1
+	collision_mask = 1
+	_model.visible = true
+	_zoom = _walk_zoom
+	if _terrain:
+		_terrain.set_collision_target(self)
+
+
+func ground_height_at(p: Vector3) -> float:
+	return _terrain.data.get_height(p) if _terrain else NAN
+
+
 func _set_controlling(on: bool) -> void:
 	controlling = on
 	if _fly_camera:
@@ -103,9 +185,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_pivot.rotation.y -= event.relative.x * mouse_sensitivity
 		_arm.rotation.x = clampf(_arm.rotation.x - event.relative.y * mouse_sensitivity, -1.3, 0.6)
+		_look_time = 0.0
 
 
 func _physics_process(delta: float) -> void:
+	if vehicle:
+		_ride(delta)
+		return
+	if frozen:
+		return
 	var input := Vector2.ZERO
 	var speed := run_speed
 	if _action_time > 0.0:
@@ -138,6 +226,7 @@ func _physics_process(delta: float) -> void:
 		_air_time = 1.0
 
 	move_and_slide()
+	_slide_off_vehicles()
 	_keep_in_world()
 
 	if dir != Vector3.ZERO:
@@ -145,6 +234,18 @@ func _physics_process(delta: float) -> void:
 	_arm.spring_length = lerpf(_arm.spring_length, _zoom, 1.0 - exp(-10.0 * delta))
 	if _action_time <= 0.0:
 		_animate()
+
+
+func _ride(delta: float) -> void:
+	global_position = vehicle.seat_position()
+	velocity = Vector3.ZERO
+	_look_time += delta
+	# Once the mouse has been still a moment, swing the camera round behind the vehicle.
+	var spd: float = absf(vehicle.speed) if "speed" in vehicle else 0.0
+	if _look_time > 1.2 and spd > 1.5:
+		var behind: float = vehicle.global_rotation.y + PI
+		_pivot.rotation.y = lerp_angle(_pivot.rotation.y, behind, 1.0 - exp(-1.8 * delta))
+	_arm.spring_length = lerpf(_arm.spring_length, _zoom, 1.0 - exp(-6.0 * delta))
 
 
 ## The way the bot faces, flat on the ground.
@@ -157,6 +258,35 @@ func facing() -> Vector3:
 ## Turns the bot to face a world yaw (the model looks along +Z).
 func face_yaw(yaw: float) -> void:
 	_model.global_rotation.y = yaw
+
+
+## Standing on a high part of the truck or trailer (the cab roof, the grinder top): slide
+## off, so the bot can't climb on top of them (and wedge itself under the shelter roof).
+## The truck's bed and racks stay walkable.
+const VEHICLE_STAND_MAX := 1.5     # m above the vehicle's origin (its ground)
+func _slide_off_vehicles() -> void:
+	if not is_on_floor():
+		return
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		if c.get_normal().y < 0.6:
+			continue
+		var n := c.get_collider() as Node
+		while n and not (n.is_in_group("salvage_truck") or n.is_in_group("salvage_trailer")):
+			n = n.get_parent()
+		if n == null:
+			continue
+		var v := n as Node3D
+		if global_position.y - v.global_position.y < VEHICLE_STAND_MAX:
+			continue
+		var away := global_position - v.global_position
+		away.y = 0.0
+		away = away.normalized() if away.length() > 0.05 else facing()
+		velocity.x = away.x * 4.0
+		velocity.z = away.z * 4.0
+		velocity.y = 1.5
+		global_position += away * 0.06
+		return
 
 
 func _keep_in_world() -> void:

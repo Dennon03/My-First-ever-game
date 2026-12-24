@@ -1,5 +1,5 @@
 ## On-screen text: an interaction prompt (bottom centre), short messages (top centre),
-## money (top right) and the backpack gauge (bottom left). Built in code;
+## money (top right), the area being cleaned (top left) and the backpack gauge (bottom left). Built in code;
 ## player_interact.gd creates it.
 extends CanvasLayer
 
@@ -15,10 +15,14 @@ var _money: Label
 var _money_shown := 0.0
 var _money_flash := 0.0
 var _pack_bar: ColorRect
+var _pack_box: Control
 var _pack_label: Label
+var _zone: Label
+var _zone_owner: Object
 
 
 func _ready() -> void:
+	add_to_group("hud")
 	_prompt = _label(20, Color.WHITE)
 	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_prompt.offset_top = -90
@@ -48,6 +52,7 @@ func _ready() -> void:
 	box.offset_right = 30 + BAR_W
 	box.offset_bottom = -30
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pack_box = box                  # shown once the bot has the vacuum
 	add_child(box)
 	_pack_label = _label(16, Color(0.85, 0.9, 0.85))
 	_pack_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -65,6 +70,14 @@ func _ready() -> void:
 	_pack_bar.size = Vector2(0, 10)
 	_pack_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(_pack_bar)
+
+	_zone = _label(18, Color(0.85, 0.95, 0.8))
+	_zone.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_zone.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_zone.offset_left = 30
+	_zone.offset_top = 24
+	_zone.offset_right = 600
+	_zone.offset_bottom = 54
 
 	_money_shown = Salvage.money
 	Salvage.changed.connect(_refresh)
@@ -85,6 +98,15 @@ func _label(size: int, color: Color) -> Label:
 	return l
 
 
+## The area the bot is in and how clean it is (store_zone.gd); "" hides it. Only the
+## area that set the text can clear it.
+func set_zone(source: Object, text: String) -> void:
+	if text == "" and source != _zone_owner:
+		return
+	_zone_owner = source if text != "" else null
+	_zone.text = text
+
+
 func set_prompt(text: String) -> void:
 	_prompt.text = text
 
@@ -100,6 +122,7 @@ func _refresh() -> void:
 	_pack_bar.size.x = (BAR_W - 4) * k
 	_pack_bar.color = GREEN.lerp(RED, smoothstep(0.6, 1.0, k))
 	_pack_label.text = "BACKPACK  %d / %d" % [Salvage.pack, Salvage.PACK_CAPACITY]
+	_pack_box.visible = Salvage.has_vacuum
 
 
 func _process(delta: float) -> void:

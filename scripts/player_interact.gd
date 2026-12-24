@@ -23,7 +23,7 @@ func _physics_process(_delta: float) -> void:
 	_target = null
 	var prompt := ""
 	var tool_busy := SalvageTool.find(self) != null and SalvageTool.find(self).busy
-	if _player.controlling and not tool_busy:
+	if _player.accepts_input() and not tool_busy:
 		var me := _player.global_position + Vector3(0, 0.9, 0)
 		var fwd: Vector3 = _player.facing()
 		var best := INF
@@ -47,6 +47,8 @@ func _physics_process(_delta: float) -> void:
 				prompt = "Q  Set down"
 			elif tool and tool.cart:
 				prompt = "Q  Let go of the cart"
+	if _player.vehicle and _player.vehicle.has_method("drive_prompt"):
+		prompt = _player.vehicle.drive_prompt()
 	_hud.set_prompt(prompt)
 
 

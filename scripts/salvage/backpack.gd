@@ -1,5 +1,6 @@
 ## The vacuum backpack on the bot's back (model: tools/building_gen/buildings/salvage_backpack.py).
-## Shows the fill level in its window and shudders while it compacts a cube; the hose
+## Shows the fill level in its window, shudders while it compacts a cube and swings the two
+## flaps of the hatch underneath open to drop it (open_hatch / close_hatch); the hose
 ## to the hand-held wand (scripts/salvage/vacuum_wand.gd) leaves from its outlet.
 ## Parent: a BoneAttachment3D on "spine".
 class_name Backpack
@@ -7,11 +8,16 @@ extends Node3D
 
 const MODEL := "res://assets/buildings/salvage_backpack/salvage_backpack.gltf"
 ## Where the pack sits relative to the spine bone (tuned to the bot's body).
-const MOUNT := Vector3(0.0, 0.1, -0.19)
+const MOUNT := Vector3(0.0, 0.2, -0.12)
 ## Model-space points (Blender (x, y, z) = Godot (x, z, -y)).
 const OUTLET := Vector3(-0.245, -0.42, -0.1)
 const DOCK := Vector3(-0.31, 0.0, -0.12)            # wand grip, mouth pointing up
 const HATCH := Vector3(0.0, -0.36, -0.13)
+## Hatch flaps (model space): the opening is x -0.15..0.15, z -0.03..-0.23 at this height;
+## one flap hinges on each long edge and swings down.
+const FLAP_Y := -0.334
+const FLAP_HINGES := [-0.03, -0.23]
+const FLAP_OPEN := deg_to_rad(105.0)
 const WINDOW_BOTTOM := -0.2
 const WINDOW_HEIGHT := 0.34
 
@@ -21,6 +27,8 @@ var _fill_mat: StandardMaterial3D
 var _outlet: Marker3D
 var _hatch: Marker3D
 var _shake := 0.0
+var _flaps: Array[Node3D] = []
+var _hatch_tween: Tween
 
 
 func _ready() -> void:
@@ -47,6 +55,22 @@ func _ready() -> void:
 	_hatch = Marker3D.new()
 	_hatch.position = HATCH
 	_model.add_child(_hatch)
+	var flap_mat := StandardMaterial3D.new()
+	flap_mat.albedo_texture = load("res://assets/buildings/textures/worn_paint.png")
+	flap_mat.uv1_scale = Vector3(0.4, 0.15, 1)
+	flap_mat.roughness = 0.6
+	for z in FLAP_HINGES:
+		var hinge := Node3D.new()
+		hinge.position = Vector3(0, FLAP_Y, z)
+		_model.add_child(hinge)
+		var flap := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.3, 0.008, 0.1)
+		flap.mesh = bm
+		flap.material_override = flap_mat
+		flap.position = Vector3(0, -0.004, -0.05 if z > -0.13 else 0.05)
+		hinge.add_child(flap)
+		_flaps.append(hinge)
 	set_fill(0.0)
 
 
@@ -66,6 +90,25 @@ func dock_transform() -> Transform3D:
 
 func hatch_position() -> Vector3:
 	return _hatch.global_position
+
+
+## Swing the hatch flaps open (down) or shut.
+func open_hatch(seconds := 0.18) -> void:
+	_swing_flaps(1.0, seconds)
+
+
+func close_hatch(seconds := 0.3) -> void:
+	_swing_flaps(0.0, seconds)
+
+
+func _swing_flaps(k: float, seconds: float) -> void:
+	if _hatch_tween:
+		_hatch_tween.kill()
+	_hatch_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
+	_hatch_tween.set_ease(Tween.EASE_OUT if k > 0.0 else Tween.EASE_IN_OUT)
+	for i in _flaps.size():
+		var sign := -1.0 if i == 0 else 1.0          # both free edges swing downward
+		_hatch_tween.tween_property(_flaps[i], "rotation:x", sign * FLAP_OPEN * k, seconds)
 
 
 func set_fill(k: float) -> void:
